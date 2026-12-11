@@ -1,0 +1,124 @@
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='mm34-planner-v1'; // separate from the Specialist page's key so the two plans keep their own progress
+let S={start:'',done:{},wrong:{},redo:{}};
+let canStore=true;
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){canStore=false}
+const save=()=>{if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;note()}};
+const note=()=>{$('#msg').textContent=canStore?'':'Browser storage is unavailable here, so progress lives in memory only. Use Export progress before closing this page.'};
+const DAYS=DATA.days, CONS=DAYS.filter(d=>d.type==='consol').map(d=>d.d);
+const TYPE={learn:'New content',review:'Part review',consol:'Consolidation',revise:'Revision',exam:'Practice exam'};
+const KIND={drill:'Routine',worded:'Worded',mc:'Multiple choice',proof:'Proof',ext:'Extended response'};
+const qid=(d,i)=>'d'+d+'q'+(i+1);
+const qmin=q=>q.min||(q.kind==='drill'?4*Math.max(1,(q.parts||[]).length):q.kind==='mc'?4:10);
+const base={learn:20,review:10,consol:15,revise:10,exam:0};
+const dayMin=d=>d.qs.length?base[d.type]+d.qs.reduce((a,q)=>a+qmin(q),0):d.est;
+const parse=s=>{const[y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const dateOf=n=>{if(!S.start)return null;const t=parse(S.start);t.setDate(t.getDate()+n-1);return t};
+const fmt=t=>t?t.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=d=>d.type==='learn'||d.type==='review'?'Part '+d.ch+' · '+DATA.chapters[d.ch]:d.type==='revise'?'Parts '+d.secs.join(', '):TYPE[d.type];
+let cur=1;
+
+function flaggedFor(c){ // flagged questions from days after the previous consolidation day and before day c
+  const prev=Math.max(0,...CONS.filter(x=>x<c));const out=[];
+  for(const d of DAYS){if(d.d<=prev||d.d>=c)continue;d.qs.forEach((q,i)=>{if(S.wrong[qid(d.d,i)])out.push([d,q,i])})}
+  return out;
+}
+function allQ(){const a=[];DAYS.forEach(d=>d.qs.forEach((q,i)=>a.push([d,qid(d.d,i)])));return a}
+
+function todayN(){if(!S.start)return 0;const t=new Date();t.setHours(0,0,0,0);return Math.round((t-parse(S.start))/864e5)+1}
+function renderList(){ // every day as its own link, grouped by week
+  const tn=todayN();
+  $('#list').innerHTML=Array.from({length:9},(_,i)=>{
+    const ds=DAYS.slice(i*7,i*7+7);const chs=[...new Set(ds.filter(d=>d.ch).map(d=>d.ch))];
+    const qs=ds.flatMap(d=>d.qs.map((q,j)=>qid(d.d,j)));const done=qs.filter(id=>S.done[id]).length;
+    const when=S.start?fmt(dateOf(i*7+1))+' to '+fmt(dateOf(i*7+7)):'Days '+(i*7+1)+' to '+(i*7+7);
+    const what=i===8?'Revision and practice exams':chs.map(c=>'Part '+c+' '+DATA.chapters[c]).join(' · ')||'Revision of all three topics';
+    return '<section class="wkblk"><div class="wkh"><h3>Week '+(i+1)+'</h3><span>'+esc(when)+'</span><span>'+esc(what)+'</span><span>'+done+'/'+qs.length+' done</span></div><div class="bar"><i style="width:'+(qs.length?100*done/qs.length:0)+'%"></i></div><div class="dl">'+
+      ds.map(d=>{const k=d.qs.filter((q,j)=>S.done[qid(d.d,j)]).length;
+        return '<a class="day" href="#day-'+d.d+'"'+(d.d===tn?' aria-current="date"':'')+'><b>Day '+d.d+(d.d===tn?' · today':'')+'</b><span class="t t-'+d.type+'">'+TYPE[d.type]+'</span><span>'+esc(label(d))+'</span><small>'+(S.start?esc(fmt(dateOf(d.d)))+' · ':'')+dayMin(d)+' min · '+k+'/'+d.qs.length+' done</small></a>'}).join('')+
+      '</div></section>'}).join('');
+}
+
+function qHTML(d,q,i,redoOf){
+  const id=redoOf||qid(d.d,i);
+  const parts=q.parts?'<ol class="parts">'+q.parts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+  const opts=q.opts?'<ol class="parts opts">'+q.opts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+  const ctl=redoOf?'<label class="chk"><input type="checkbox" data-k="redo" data-id="'+id+'"'+(S.redo[id]?' checked':'')+'> Redone</label>'
+   :'<label class="chk"><input type="checkbox" data-k="done" data-id="'+id+'"'+(S.done[id]?' checked':'')+'> Done</label><label class="chk wr"><input type="checkbox" data-k="wrong" data-id="'+id+'"'+(S.wrong[id]?' checked':'')+'> Got wrong / redo</label>';
+  const num=redoOf?'Day '+d.d+' Q'+(i+1):'Q'+(i+1);
+  return '<article class="q'+(!redoOf&&S.wrong[id]?' flag':'')+'"><div class="qh"><span class="n">'+num+'</span><span class="tag">'+esc(q.sec)+'</span><span class="tag">'+KIND[q.kind]+'</span><span class="tag '+(q.tech==='CAS'?'cas':'tf')+'">'+(q.tech==='CAS'?'CAS-active':'Technology-free')+'</span><span class="tag">'+qmin(q)+' min</span></div>'+
+   '<div>'+q.q+'</div>'+parts+opts+'<div class="acts">'+ctl+'<button data-sol="'+id+(redoOf?'r':'')+'" aria-expanded="false">Show answer</button></div><div class="sol" id="s-'+id+(redoOf?'r':'')+'" hidden>'+q.s+'</div></article>';
+}
+
+function dayQs(d){return (d.type==='consol'?flaggedFor(d.d).map(([dd,q,i])=>[dd,q,i,qid(dd.d,i)]):[]).concat(d.qs.map((q,i)=>[d,q,i]))}
+const link=(href,t,c)=>'<a'+(c?' class="'+c+'"':'')+' href="'+href+'">'+t+'</a>';
+const btn=(n,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-qn="'+n+'">'+t+'</button>';
+function qBox(d,qn){ // one question at a time; Previous/Next swap it in place
+  const qs=dayQs(d);if(!qs.length)return '<p class="empty">No questions for this day.</p>';
+  qn=Math.min(qs.length,Math.max(1,qn));const [dd,q,i,redo]=qs[qn-1];
+  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Day '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+
+    '<nav class="dnav bot" aria-label="Question navigation"><span>'+(qn>1?btn(qn-1,'← Previous'):'')+'</span><span>'+(qn<qs.length?btn(qn+1,'Next →','pri'):link('#days','Finished: all days','back'))+'</span></nav>';
+}
+function renderDay(qn){ // the day screen: preview, then its questions one at a time
+  const d=DAYS[cur-1];
+  let h='<h2>Day '+d.d+(S.start?' · '+esc(fmt(dateOf(d.d))):'')+'</h2>';
+  h+='<div class="meta"><span class="t-'+d.type+'"><b>'+TYPE[d.type]+'</b></span><span>'+esc(label(d))+'</span>'+(d.type==='learn'?'<span>Sections '+d.secs.map(s=>esc(s+' '+DATA.sections[s])).join('; ')+'</span>':'')+'<span><b>'+dayMin(d)+' min</b> estimated</span></div>';
+  let pv='<section class="block sum"><h3>What this day covers</h3><p class="focus">'+d.focus+'</p>'+(d.summary||'')+'</section>';
+  if(d.examples.length)pv+='<section class="block"><h3>Worked examples</h3>'+d.examples.map((e,i)=>'<div class="ex"><p><b>Example '+(i+1)+'.</b> '+e.q+'</p>'+e.s+'</div>').join('')+'</section>';
+  if(d.refs)pv+='<p class="refs">Extra practice in book: '+esc(d.refs)+'</p>';
+  if(!(qn>1))h+='<div id="preview">'+pv+'</div>'; // the preview shows once, on arrival; moving between questions removes it
+  h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
+  h+='<nav class="dnav bot" aria-label="Day navigation">'+link('#days','← All days','back')+'<span>'+(d.d>1?link('#day-'+(d.d-1),'← Day '+(d.d-1)):'')+(d.d<63?link('#day-'+(d.d+1),'Day '+(d.d+1)+' →'):'')+'</span></nav>';
+  $('#page').innerHTML=h;math($('#page'));
+  if(qn)$('#qbox').scrollIntoView({block:'start'});
+}
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+
+function renderProgress(){
+  const a=allQ();const done=a.filter(([,id])=>S.done[id]).length;
+  $('#ob').style.width=(a.length?100*done/a.length:0)+'%';$('#ot').textContent=done+' / '+a.length+' questions';
+  const chs=Object.keys(DATA.chapters);
+  $('#chs').innerHTML=chs.map(c=>{const q=a.filter(([d])=>String(d.ch)===c);const k=q.filter(([,id])=>S.done[id]).length;
+    return '<div><span>Part '+c+' '+esc(DATA.chapters[c])+'</span><span>'+(q.length?k+'/'+q.length:'later')+'</span><div class="bar"><i style="width:'+(q.length?100*k/q.length:0)+'%"></i></div></div>'}).join('')+
+   (()=>{const q=a.filter(([d])=>!d.ch);const k=q.filter(([,id])=>S.done[id]).length;return '<div><span>Consolidation and revision</span><span>'+k+'/'+q.length+'</span><div class="bar"><i style="width:'+(q.length?100*k/q.length:0)+'%"></i></div></div>'})();
+}
+
+function route(){
+  const m=location.hash.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(63,Math.max(1,+m[1])):0;
+  $('#list').hidden=!!cur;$('#page').hidden=!cur;$('#chblock').hidden=!!cur;document.body.classList.toggle('dayview',!!cur);
+  if(cur){scrollTo(0,0);renderDay(/-q/.test(location.hash)?Math.max(1,+m[2]||1):0)}else renderList();
+}
+const go=n=>{location.hash='#day-'+Math.min(63,Math.max(1,n))};
+function all(){renderProgress();route()}
+
+$('#page').addEventListener('click',e=>{const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
+  const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
+$('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
+  const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
+$('#start').addEventListener('change',e=>{S.start=e.target.value;save();all()});
+$('#today').addEventListener('click',()=>{if(!S.start){$('#msg').textContent='Set a start date first.';$('#start').focus();return}
+  const n=todayN();
+  $('#msg').textContent=n<1?'Your plan starts on '+fmt(parse(S.start))+'. Showing Day 1.':n>63?'The plan has finished. Showing Day 63.':'';go(n)});
+let dl=null;try{window.claude?.use?.('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+$('#exp').addEventListener('click',async()=>{const j=JSON.stringify(S,null,1);$('#io').hidden=false;$('#io').open=true;$('#iotext').value=j;
+  $('#msg').textContent='Progress text is below: copy it somewhere safe, or paste it back later with Load.';
+  if(dl){try{await dl.save({filename:'methods-planner-progress.json',data:j});$('#msg').textContent='Progress file saved.'}catch(e){}}
+  else{const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='methods-planner-progress.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}); // plain website: normal file download
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#iotext').value);$('#msg').textContent='Copied.'}catch(e){$('#iotext').select();$('#msg').textContent='Select the text and copy it manually.'}});
+const load=txt=>{try{const o=JSON.parse(txt);if(typeof o!=='object'||!o)throw 0;S={start:typeof o.start==='string'?o.start:'',done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};save();$('#start').value=S.start;all();$('#msg').textContent='Progress loaded.'}catch(e){$('#msg').textContent='That file is not a valid progress file.'}};
+$('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
+$('#load').addEventListener('click',()=>load($('#iotext').value));
+addEventListener('hashchange',route);
+
+$('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
+$('#start').value=S.start;note();
+all();
+}
+</script>
+</body>
+</html>

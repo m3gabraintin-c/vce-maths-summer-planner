@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods Maths 3&amp;4 summer planner</title>
+<meta name="claude:search" content="A 63-day self-study planner for VCE Mathematical Methods Units 3 and 4, covering differentiation, integration and probability from the fundamentals up, laid out like a maths exercise book on grid paper. Pick a start date, open any day to read a concept summary, step-by-step methods, common mistakes and worked examples, then tick off practice questions with hidden step-by-step solutions. Wrong answers are flagged into the weekly consolidation day. Also known as a study timetable or revision schedule.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/* Same design as the Specialist page (index.html): exercise book on grid paper, ink blue, margin red. */
+:root{color-scheme:light;
+ --bg:light-dark(#f7f8fb,#0e1428);--paper:light-dark(#ffffff,#151d38);--grid:light-dark(#e6ebf5,#1d2747);
+ --ink:light-dark(#1a2340,#e7ebf7);--soft:light-dark(#5a6482,#a4adc8);--blue:light-dark(#1f3a8a,#8fb0ff);
+ --red:light-dark(#d8402f,#ff7a68);--yel:light-dark(#fff3a6,#5a4c00);--ok:light-dark(#1d7a46,#6fd69c);
+ --line:light-dark(#d7ddeb,#2a355c);--chip:light-dark(#eef2fb,#1c2650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance;color:var(--blue)}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:26px}h3{font-size:19px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;cursor:pointer}
+button.pri{background:var(--blue);color:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+input[type=date]{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+header{display:grid;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-weight:600}
+.bar{height:12px;border-radius:6px;background:var(--chip);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok);transition:width .4s}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+.overall{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:600}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+.list{margin:22px 0 14px;display:grid;gap:22px}
+.wkh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}
+.wkh span{font-size:14px;color:var(--soft)}
+.wkblk>.bar{height:8px;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.day{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.day:hover{border-color:var(--blue)}
+.day b{font-family:"Zilla Slab",serif;font-size:18px;color:var(--blue)}
+.day .t{font-size:13px;font-weight:700}
+.day small{color:var(--soft);font-size:13px}
+.day[aria-current=date]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.dnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:16px}
+.dnav.bot{margin:24px 0 0}
+.dnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
+.dnav a.back{background:var(--blue);color:var(--paper)}
+.dnav span{display:flex;gap:8px}
+.list[hidden],.page[hidden],#chblock[hidden]{display:none}
+.sol pre,.ex pre{white-space:pre-wrap;overflow-wrap:anywhere}
+body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-top:0}
+.qbox{scroll-margin-top:12px}
+.t-learn{color:var(--blue)}.t-review{color:var(--red)}.t-consol,.t-revise,.t-exam{color:var(--ok)}
+.page{position:relative;margin-top:14px;background:var(--paper);border-radius:14px;border:1px solid var(--line);
+ padding:clamp(18px,3vw,34px) clamp(16px,3vw,34px) clamp(18px,3vw,34px) clamp(30px,5vw,64px);box-shadow:0 10px 30px -18px #1f3a8a55}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,3.2vw,44px);border-left:2px solid var(--red);opacity:.55}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--soft);font-size:15px;margin:8px 0 12px}
+.meta b{color:var(--ink)}
+.focus{font-size:18px;margin:0 0 18px;max-width:70ch}
+.block{margin:22px 0}
+.sum ul{padding-left:20px}.sum li{margin:6px 0}
+.ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.qh .n{font-family:"Zilla Slab",serif;font-size:20px;color:var(--blue);margin-right:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.tag.cas{background:var(--blue);color:var(--paper)}.tag.tf{border:1px solid var(--blue);background:transparent}
+.parts{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:p}
+.parts li{counter-increment:p;padding-left:30px;position:relative;margin:6px 0}
+.parts li::before{content:counter(p,lower-alpha);position:absolute;left:4px;font-weight:700;color:var(--blue)}
+.opts li::before{content:counter(p,upper-alpha)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.chk.wr input{accent-color:var(--red)}
+.q.flag{background:linear-gradient(90deg,var(--yel),transparent 70%)}
+.sol{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--chip);overflow-x:auto}
+.sol[hidden]{display:none}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.refs{margin-top:18px;font-size:15px;color:var(--soft)}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--soft)}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 24px;margin-top:12px}
+.chs div{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;font-size:14px;align-items:center}
+.chs .bar{grid-column:1/-1;height:8px}
+.chs span:nth-child(2){text-align:right;color:var(--soft)}
+details.io{margin-top:12px}details.io textarea{width:100%;min-height:110px;margin:8px 0;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
+.msg{font-size:14px;color:var(--red);min-height:1em}
+footer{margin:30px 0 10px}
+@media(max-width:600px){.overall{grid-template-columns:minmax(0,1fr) auto}.overall .bar{grid-column:1/-1;grid-row:2}}
+.subj{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.subj a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
+.subj a[aria-current=page]{background:var(--blue);color:var(--paper)}
+.sum ol{padding-left:22px}.sum ol li{margin:6px 0}
+.sum .warn{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="subj" aria-label="Subject"><a href="./" aria-current="page">Methods</a><a href="https://m3gabraintin-c.github.io/specialist-maths-planner/">Specialist</a></nav>
+<header>
+ <h1>Methods Units 3&amp;4 in 63 days</h1>
+ <div class="ctl">
+  <label for="start">Start date</label><input type="date" id="start">
+  <button class="pri" id="today">Today</button>
+  <button id="exp">Export progress</button>
+  <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
+ </div>
+ <div class="overall"><span>Overall</span><div class="bar"><i id="ob"></i></div><span id="ot"></span></div>
+ <p class="msg" id="msg" role="status"></p>
+ <details class="io" id="io" hidden><summary>Progress file</summary>
+  <textarea id="iotext" aria-label="Progress JSON"></textarea>
+  <div class="ctl"><button id="copy">Copy</button><button id="load">Load pasted progress</button></div>
+ </details>
+</header>
+
+<main class="list" id="list" aria-label="All days"></main>
+<main class="page" id="page" hidden></main>
+
+<section class="block" id="chblock">
+ <h3>Progress by part</h3>
+ <div class="chs" id="chs"></div>
+</section>
+<footer class="note" id="notes"></footer>
+</div>
+
