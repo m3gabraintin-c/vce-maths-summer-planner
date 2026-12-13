@@ -1098,3 +1098,122 @@ X.append(dict(ch=7, focus="Second extra set for Chapter 7: more set and Boolean 
   chk=[("simplify_logic(p|(q&s))","p|(q&s)")],
   s=r"<p>a \(\boxed{L=x(y+z)}\)</p><p>b \(x=1\) and not \(y=z=0\): \(\boxed{3}\).</p><p>c Feed \(y,z\) into an OR gate, then that output and \(x\) into an AND gate.</p><p>d \(\boxed{L=x+yz}\): the 4 patterns with \(x=1\) plus \(x=0,y=z=1\), so \(\boxed{5}\).</p>"),
 ]))
+
+# ---------------- Chapter 8, set 2 ----------------
+X.append(dict(ch=8, focus="Second extra set for Chapter 8: tracing while loops, ordering conditions, finding a maximum, functions, iteration for square roots and converting to binary.", qs=[
+ dict(id="d88q1",sec="8A",kind="drill",tech="TF",q=r"Trace the algorithm for \(a=48\), \(b=18\). What does it compute?"+PRE("""
+input a, b
+while a ≠ b
+    if a > b then
+        a ← a − b
+    else
+        b ← b − a
+    end if
+end while
+print a"""),chk=[("gcd(48,18)","6")],
+  s=r"<p>\((48,18)\to(30,18)\to(12,18)\to(12,6)\to(6,6)\). Output \(\boxed{6}\): the highest common factor, found by repeated subtraction.</p>"),
+ dict(id="d88q2",sec="8B",kind="drill",tech="TF",q=r"A grading algorithm:"+PRE("""
+input mark
+if mark ≥ 80 then grade ← "A"
+else if mark ≥ 65 then grade ← "B"
+else if mark ≥ 50 then grade ← "C"
+else grade ← "N"
+end if
+print grade"""),parts=[r"Find the output for marks 79, 50 and 49.",r"What goes wrong if the test “mark ≥ 50” is moved to the top?"],
+  s=r"<p>a B, C, N.</p><p>b Every mark of 50 or more would get C, because the first true branch is the only one that runs.</p>"),
+ dict(id="d88q3",sec="8C",kind="worded",tech="TF",q=r"Write pseudocode that inputs a list \(L\) of \(n\) numbers and prints the largest. Trace it for \(L=[4,9,2,9,7]\).",
+  s=PRE("""
+input L, n
+max ← L[1]
+for i from 2 to n
+    if L[i] > max then
+        max ← L[i]
+    end if
+end for
+print max""")+r"<p>Trace: max \(=4\to9\) (stays 9 for 2, 9, 7). Output \(\boxed{9}\).</p>"),
+ dict(id="d88q4",sec="8C",kind="drill",tech="TF",q=r"Find the output."+PRE("""
+s ← 0
+k ← 1
+while s < 50
+    s ← s + k²
+    k ← k + 1
+end while
+print k − 1, s"""),chk=[("1+4+9+16+25","55")],
+  s=r"<p>\(s=1,5,14,30,55\). The loop stops with \(k=6\). Output \(\boxed{5,\ 55}\).</p>"),
+ dict(id="d88q5",sec="8D",kind="drill",tech="TF",q=r"A function is defined below."+PRE("""
+define g(n)
+    c ← 0
+    while n mod 2 = 0
+        n ← n / 2
+        c ← c + 1
+    end while
+    return c"""),parts=[r"Find \(g(48)\) and \(g(40)\).",r"Describe what \(g\) returns. What happens for \(n=0\)?"],chk=[("multiplicity(2,48)","4"),("multiplicity(2,40)","3")],
+  s=r"<p>a \(48\to24\to12\to6\to3\): \(\boxed{4}\). \(40\to20\to10\to5\): \(\boxed{3}\).</p><p>b The number of times 2 divides \(n\) (the power of 2 in \(n\)). For \(n=0\), \(0\bmod2=0\) forever, so the loop never ends.</p>"),
+ dict(id="d88q6",sec="8D",kind="worded",tech="TF",q=r"The rule \(x_{n+1}=\tfrac12\left(x_n+\dfrac2{x_n}\right)\), with \(x_0=1\), is iterated.",parts=[r"Find \(x_1,x_2,x_3\), to five decimal places where needed.",r"What number do the values approach, and why?"],
+  chk=[("(1+2)/Rational(2)","Rational(3,2)"),("(Rational(3,2)+2/Rational(3,2))/2","Rational(17,12)"),("N((Rational(17,12)+2/Rational(17,12))/2)","1.41422")],
+  s=A(r"x_1&=1.5,\quad x_2=\tfrac{17}{12}\approx1.41667,\quad x_3\approx1.41422")+r"<p>b \(\sqrt2\approx1.41421\). If the values settle at \(L\), then \(L=\tfrac12\left(L+\tfrac2L\right)\), so \(L^2=2\).</p>"),
+ dict(id="d88q7",sec="8B",kind="drill",tech="TF",q=r"Find the output."+PRE("""
+s ← 0
+for i from 1 to 10
+    if i mod 3 = 0 then
+        s ← s + i
+    end if
+end for
+print s"""),chk=[("3+6+9","18")],s=r"<p>Adds 3, 6 and 9: \(\boxed{18}\).</p>"),
+ dict(id="d88q8",sec="Mixed",kind="mc",tech="TF",q=r"What is printed?"+PRE("""
+n ← 1
+while n < 100
+    n ← 3n
+end while
+print n"""),opts=[r"\(81\)",r"\(99\)",r"\(100\)",r"\(243\)",r"\(729\)"],chk=[("3**5","243")],
+  s=r"<p>\(n=3,9,27,81,243\); the loop stops once \(n\ge100\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d88q9",sec="Mixed",kind="mc",tech="TF",q=r"In the nested loops “for i from 1 to 10, for j from 1 to i, count ← count + 1”, with count starting at 0, the final count is",opts=[r"\(10\)",r"\(45\)",r"\(55\)",r"\(100\)",r"\(110\)"],chk=[("summation(k,(k,1,10))","55")],
+  s=r"<p>\(1+2+\dots+10=55\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d88q10",sec="Mixed",kind="mc",tech="TF",q=r"What is printed?"+PRE("""
+x ← 10
+y ← 4
+if x mod y = 2 then x ← x + y else x ← x − y
+print x"""),opts=[r"\(2\)",r"\(6\)",r"\(10\)",r"\(14\)",r"\(40\)"],chk=[("10 % 4","2")],
+  s=r"<p>\(10\bmod4=2\), so \(x=14\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d88q11",sec="Mixed",kind="ext",tech="TF",min=18,q=r"A natural number can be written in binary by repeatedly dividing by 2 and recording the remainders.",
+  parts=[r"Carry out the process for 13 and write 13 in binary.",r"Write pseudocode that inputs \(n\ge1\) and prints its binary digits, last digit first.",r"How many binary digits does 1000 have? Explain.",r"Change one line of your algorithm so it writes numbers in base 3, and use it to write 13 in base 3."],
+  chk=[("int('1101',2)","13"),("len(bin(1000))-2","10"),("int('111',3)","13")],
+  s=r"<p>a \(13\to6\) r1, \(6\to3\) r0, \(3\to1\) r1, \(1\to0\) r1. Reading the remainders upwards: \(\boxed{1101_2}\).</p>"+PRE("""
+input n
+while n > 0
+    print n mod 2
+    n ← (n − (n mod 2)) / 2
+end while""")+r"<p>c \(2^9=512\le1000<1024=2^{10}\), so \(\boxed{10}\) digits.</p><p>d Replace 2 by 3 throughout: \(13\to4\) r1, \(4\to1\) r1, \(1\to0\) r1, so \(\boxed{111_3}\).</p>"),
+]))
+
+# ---------------- Chapter 9, set 2 ----------------
+X.append(dict(ch=9, focus="Second extra set for Chapter 9: counting digits, ordered selections, restricted arrangements, repeated letters, lotto odds, committee conditions, Pascal's triangle, pigeonhole and inclusion–exclusion.", qs=[
+ dict(id="d89q1",sec="9A",kind="drill",tech="TF",q=r"Three-digit numbers.",parts=[r"How many three-digit numbers have every digit odd?",r"How many have at least one even digit?"],chk=[("5**3","125"),("900-125","775")],
+  s=A(r"\text{a}\quad5\times5\times5&=\boxed{125}",r"\text{b}\quad900-125&=\boxed{775}&&\text{complement}")),
+ dict(id="d89q2",sec="9B",kind="drill",tech="TF",q=r"Ordered selections.",parts=[r"In how many ways can gold, silver and bronze be awarded among 8 runners?",r"In how many ways can 5 of 8 different books be arranged on a shelf?"],chk=[("8*7*6","336"),("factorial(8)/factorial(3)","6720")],
+  s=A(r"\text{a}\quad{}^8P_3&=\boxed{336}",r"\text{b}\quad{}^8P_5&=\frac{8!}{3!}=\boxed{6720}")),
+ dict(id="d89q3",sec="9C",kind="drill",tech="TF",q=r"The letters of TRIANGLE are arranged in a row.",parts=[r"How many arrangements have the vowels I, A, E together?",r"How many begin and end with a consonant?"],chk=[("factorial(6)*factorial(3)","4320"),("5*4*factorial(6)","14400")],
+  s=A(r"\text{a}\quad6!\times3!&=\boxed{4320}&&\text{vowel block plus 5 consonants}",r"\text{b}\quad5\times4\times6!&=\boxed{14\,400}")),
+ dict(id="d89q4",sec="9D",kind="drill",tech="TF",q=r"How many arrangements are there of the letters of MISSISSIPPI?",chk=[("factorial(11)/(factorial(4)*factorial(4)*factorial(2))","34650")],
+  s=A(r"\frac{11!}{4!\,4!\,2!}&=\boxed{34\,650}&&\text{I}\times4,\ \text{S}\times4,\ \text{P}\times2")),
+ dict(id="d89q5",sec="9E",kind="worded",tech="TF",q=r"A lotto game draws 6 numbers from 45. How many different draws are possible, and what is the chance one ticket matches all six?",chk=[("binomial(45,6)","8145060")],
+  s=A(r"\binom{45}{6}&=\boxed{8\,145\,060}")+r"<p>Chance \(\boxed{\tfrac{1}{8\,145\,060}}\).</p>"),
+ dict(id="d89q6",sec="9F",kind="drill",tech="TF",q=r"A committee of 5 is chosen from 6 boys and 5 girls. How many committees have more girls than boys?",chk=[("binomial(5,3)*binomial(6,2)+binomial(5,4)*6+1","181")],
+  s=A(r"\binom53\binom62+\binom54\binom61+\binom55&=150+30+1=\boxed{181}")),
+ dict(id="d89q7",sec="9G",kind="drill",tech="TF",q=r"Pascal's triangle.",parts=[r"Write row 6 of Pascal's triangle and find its sum.",r"How many subsets of \(\{1,2,\dots,8\}\) have at least two elements?"],chk=[("sum(binomial(6,k_) for k_ in range(7))","64"),("2**8-1-8","247")],
+  s=r"<p>a \(1\ 6\ 15\ 20\ 15\ 6\ 1\), sum \(2^6=\boxed{64}\).</p>"+A(r"\text{b}\quad2^8-\binom80-\binom81&=256-1-8=\boxed{247}")),
+ dict(id="d89q8",sec="9H",kind="proof",tech="TF",q=r"Prove that if six different numbers are chosen from \(1,2,\dots,10\), two of them add to 11.",
+  s=r"<p>Split the numbers into the five pairs \(\{1,10\},\{2,9\},\{3,8\},\{4,7\},\{5,6\}\), each adding to 11.</p><p>Six numbers go into five pairs, so by the pigeonhole principle two chosen numbers share a pair, and they add to 11. \(\blacksquare\)</p>"),
+ dict(id="d89q9",sec="9I",kind="worded",tech="TF",q=r"How many of \(1,2,\dots,100\) are divisible by none of 2, 3 and 5?",chk=[("len([k_ for k_ in range(1,101) if k_%2 and k_%3 and k_%5])","26")],
+  s=A(r"|A_2\cup A_3\cup A_5|&=50+33+20-16-10-6+3=74",r"100-74&=\boxed{26}")),
+ dict(id="d89q10",sec="Mixed",kind="mc",tech="TF",q=r"\(\binom83\) equals",opts=[r"\(24\)",r"\(56\)",r"\(112\)",r"\(336\)",r"\(512\)"],chk=[("binomial(8,3)","56")],
+  s=r"<p>\(\tfrac{8\times7\times6}{6}=56\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d89q11",sec="Mixed",kind="mc",tech="TF",q=r"Twelve people each shake hands once with every other person. The number of handshakes is",opts=[r"\(12\)",r"\(24\)",r"\(66\)",r"\(132\)",r"\(144\)"],chk=[("binomial(12,2)","66")],
+  s=r"<p>\(\binom{12}2=66\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d89q12",sec="Mixed",kind="mc",tech="TF",q=r"The number of different arrangements of the letters of BOOK is",opts=[r"\(6\)",r"\(12\)",r"\(18\)",r"\(24\)",r"\(48\)"],chk=[("factorial(4)/2","12")],
+  s=r"<p>\(\tfrac{4!}{2!}=12\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d89q13",sec="Mixed",kind="ext",tech="TF",min=16,q=r"A path on a grid goes from \((0,0)\) to \((5,3)\) using unit steps right (R) or up (U).",
+  parts=[r"How many paths are there?",r"How many pass through \((2,1)\)?",r"How many avoid \((2,1)\)?",r"A path is chosen at random. Find the probability it passes through \((2,1)\)."],
+  chk=[("binomial(8,3)","56"),("binomial(3,1)*binomial(5,2)","30"),("Rational(30,56)","Rational(15,28)")],
+  s=A(r"\text{a}\quad\binom83&=\boxed{56}&&\text{choose where the 3 U steps go}",r"\text{b}\quad\binom31\binom52&=3\times10=\boxed{30}",r"\text{c}\quad56-30&=\boxed{26}",r"\text{d}\quad\frac{30}{56}&=\boxed{\frac{15}{28}}")),
+]))
