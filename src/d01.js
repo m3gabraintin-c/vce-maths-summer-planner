@@ -1,4 +1,4 @@
-D({d:1,type:"learn",ch:1,secs:["1A","1B"],focus:"Build the idea of a derivative from scratch: average rate of change as the gradient of a chord, instantaneous rate as the gradient of a tangent, and the limit that turns one into the other.",
+D({d:33,type:"learn",ch:1,secs:["1A","1B"],focus:"Build the idea of a derivative from scratch: average rate of change as the gradient of a chord, instantaneous rate as the gradient of a tangent, and the limit that turns one into the other.",
 summary:String.raw`<ul>
 <li><b>Average rate of change</b> (1A) of \(f\) over \([a,b]\) is \(\dfrac{f(b)-f(a)}{b-a}\): the gradient of the chord (secant) joining the two points. Units are "output units per input unit", for example L/min.</li>
 <li><b>Instantaneous rate of change</b> at \(x=a\) is the gradient of the tangent at that point. Estimate it with chords over shrinking intervals \([a,a+h]\).</li>
@@ -40,7 +40,7 @@ s:String.raw`\[\begin{aligned}\text{a}\quad f(4)&=64-96+36=4,\ f(0)=0\\\frac{4-0
 Limit[(f[x + h] - f[x])/h, h -> 0]
 Solve[3 x^2 - 12 x + 9 == 1, x]`)}]});
 
-D({d:2,type:"learn",ch:1,secs:["1C","1D"],focus:"Differentiate any power of x quickly with the power rule, rewrite roots and fractions as powers first, and use the derivative to find gradients and the points where a curve has a given gradient.",
+D({d:34,type:"learn",ch:1,secs:["1C","1D"],focus:"Differentiate any power of x quickly with the power rule, rewrite roots and fractions as powers first, and use the derivative to find gradients and the points where a curve has a given gradient.",
 summary:String.raw`<ul>
 <li><b>Power rule</b> (1C): \(\dfrac{d}{dx}\left(x^n\right)=nx^{n-1}\) for every real \(n\), including negative and fractional powers.</li>
 <li><b>Linearity</b>: \(\dfrac{d}{dx}\big(af(x)+bg(x)\big)=af'(x)+bg'(x)\), and the derivative of a constant is \(0\).</li>
@@ -86,7 +86,7 @@ Simplify[f'[x], x > 0]
 Solve[f'[x] == 0, x]
 f[2]`)}]});
 
-D({d:3,type:"learn",ch:1,secs:["1E"],focus:"Differentiate composite functions with the chain rule: spot the inside and outside functions, differentiate the outside, then multiply by the derivative of the inside.",
+D({d:35,type:"learn",ch:1,secs:["1E"],focus:"Differentiate composite functions with the chain rule: spot the inside and outside functions, differentiate the outside, then multiply by the derivative of the inside.",
 summary:String.raw`<ul>
 <li>A <b>composite</b> function has one function inside another: \(y=f(g(x))\). In \((3x^2-1)^4\) the inside is \(g(x)=3x^2-1\) and the outside is "raise to the power 4".</li>
 <li><b>Chain rule</b>: \(\dfrac{d}{dx}f(g(x))=f'(g(x))\cdot g'(x)\). In Leibniz form, with \(u=g(x)\): \(\dfrac{dy}{dx}=\dfrac{dy}{du}\cdot\dfrac{du}{dx}\).</li>
@@ -130,7 +130,7 @@ Factor[y'[x]]
 sols = Solve[y'[x] == 0, x]
 {x, y[x]} /. sols`)}]});
 
-D({d:4,type:"learn",ch:1,secs:["1F","1G"],focus:"Differentiate products and quotients, combine them with the chain rule, and factorise the result so that solving f'(x) = 0 is easy.",
+D({d:36,type:"learn",ch:1,secs:["1F","1G"],focus:"Differentiate products and quotients, combine them with the chain rule, and factorise the result so that solving f'(x) = 0 is easy.",
 summary:String.raw`<ul>
 <li><b>Product rule</b> (1F): if \(y=uv\), then \(\dfrac{dy}{dx}=u'v+uv'\).</li>
 <li><b>Quotient rule</b> (1G): if \(y=\dfrac uv\), then \(\dfrac{dy}{dx}=\dfrac{u'v-uv'}{v^2}\). The order matters: "derivative of top times bottom, minus top times derivative of bottom".</li>
@@ -174,7 +174,7 @@ Together[f'[x]]
 Solve[f'[x] == 0, x]
 N[{f[-2 + Sqrt[3]], f[-2 - Sqrt[3]]}]`)}]});
 
-D({d:5,type:"learn",ch:1,secs:["1H","1I"],focus:"Add the exponential, logarithmic and circular functions to your toolkit, and combine them with the chain, product and quotient rules.",
+D({d:37,type:"learn",ch:1,secs:["1H","1I"],focus:"Add the exponential, logarithmic and circular functions to your toolkit, and combine them with the chain, product and quotient rules.",
 summary:String.raw`<ul>
 <li><b>Exponential</b> (1H): \(\dfrac{d}{dx}e^x=e^x\), \(\dfrac{d}{dx}e^{kx}=ke^{kx}\), \(\dfrac{d}{dx}e^{g(x)}=g'(x)e^{g(x)}\).</li>
 <li><b>Logarithm</b>: \(\dfrac{d}{dx}\log_e x=\dfrac1x\) for \(x\gt 0\), and \(\dfrac{d}{dx}\log_e\big(g(x)\big)=\dfrac{g'(x)}{g(x)}\). Note \(\dfrac{d}{dx}\log_e(kx)=\dfrac1x\), because \(\log_e(kx)=\log_e k+\log_e x\).</li>
@@ -218,7 +218,7 @@ s:String.raw`<p>a. Product rule: \(e^x\sin(2x)+e^x\cdot2\cos(2x)\).</p><p>b. \(e
 Simplify[f'[x]]
 NSolve[f'[x] == 0 && 0 <= x <= Pi, x]`)}]});
 
-D({d:6,type:"review",ch:1,secs:[],focus:"Test every differentiation rule from Part 1 under exam conditions: technology-free short answers, multiple choice and two extended problems.",est:110,
+D({d:38,type:"review",ch:1,secs:[],focus:"Test every differentiation rule from Part 1 under exam conditions: technology-free short answers, multiple choice and two extended problems.",est:110,
 summary:String.raw`<p>Checklist before you start: first principles; power rule with negative and fractional powers; chain rule; product and quotient rules with factorised answers; \(e^{kx}\), \(\log_e\), \(\sin\), \(\cos\), \(\tan\) with an inner function; using log laws first. Do Section A and the multiple choice without a calculator, timing yourself.</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> Differentiate.`,parts:[String.raw`\((3x^2-1)^5\)`,String.raw`\(x^2e^{-3x}\)`,String.raw`\(\log_e(\cos x)\)`,String.raw`\(\dfrac{\sin x}{1+\cos x}\)`],chk:[["D[x^2 E^(-3x),x]","x E^(-3x)(2-3x)"],["D[Log[Cos[x]],x]","-Tan[x]"],["Simplify[D[Sin[x]/(1+Cos[x]),x]]","1/(1+Cos[x])"]],
 s:String.raw`\[\begin{aligned}\text{a}\quad&\boxed{30x(3x^2-1)^4}\\\text{b}\quad&2xe^{-3x}-3x^2e^{-3x}=\boxed{xe^{-3x}(2-3x)}\\\text{c}\quad&\frac{-\sin x}{\cos x}=\boxed{-\tan x}\\\text{d}\quad&\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\frac{\cos x+1}{(1+\cos x)^2}=\boxed{\frac{1}{1+\cos x}}\end{aligned}\]`},
@@ -244,7 +244,7 @@ N[n'[5]]
 Solve[n[t] == 250, t, Reals]
 n'[5/2 Log[9]]`)}]});
 
-D({d:7,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then keep every differentiation rule warm with a short mixed set.",est:70,
+D({d:39,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then keep every differentiation rule warm with a short mixed set.",est:70,
 summary:String.raw`<p>Start with the flagged questions listed above, re-attempting each before you look at the solution. Then do the new mixed set below, naming the rule you are using before you start each one.</p>`,examples:[],
 qs:[{sec:"1B",kind:"drill",tech:"TF",q:String.raw`Use first principles to differentiate \(f(x)=5x-x^2\).`,s:String.raw`\[\begin{aligned}f(x+h)-f(x)&=5h-2xh-h^2\\\frac{f(x+h)-f(x)}{h}&=5-2x-h\to\boxed{5-2x}\end{aligned}\]`},
 {sec:"1C",kind:"drill",tech:"TF",q:String.raw`Differentiate \(\dfrac{x+2}{\sqrt x}\) and write the answer as a single fraction.`,chk:["Together[D[(x+2)/Sqrt[x],x]]","(x-2)/(2x^(3/2))"],s:String.raw`\[\begin{aligned}x^{\frac12}+2x^{-\frac12}&\to\tfrac12x^{-\frac12}-x^{-\frac32}=\boxed{\frac{x-2}{2x\sqrt x}}\end{aligned}\]`},
