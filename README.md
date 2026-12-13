@@ -6,7 +6,7 @@ lessons with concept summaries, worked examples and practice questions with step
 
 - `index.html`: home page, with progress for both subjects
 - `methods.html`: Methods 3&4 (probability, integration, differentiation), 63 lessons, 725 questions
-- `specialist.html`: Specialist 1&2, 81 lessons, 800 questions (lessons 64 to 81 are extra exam-style practice, one per chapter)
+- `specialist.html`: Specialist 1&2, 99 lessons, 1,017 questions (lessons 64 to 99 are extra exam-style practice, two sets per chapter)
 
 Topics can be done in any order. **Continue** opens the first lesson you haven't finished.
 **Practice set** builds a random set from the topics you pick (optionally technology-free or CAS
