@@ -60,8 +60,43 @@ for i, (t, ch, ss, focus) in enumerate(P, 1):
     days.append(dict(d=i, type=t, ch=ch or 0, secs=ss, focus=focus, est=EST[t], refs=refs,
                      summary=w.get('summary', ''), examples=w.get('examples', []), qs=qs))
 
+# extra practice lessons (extra.py) come after the 63 planned days; their answers are checked with SymPy
+from extra import X
+import sympy
+SYM = {k: sympy.Symbol(k, positive=True) for k in 'x y a b c h k n r t u v'.split()}
+SYM.update({'m': sympy.Symbol('m', real=True)})
+NS = dict(vars(sympy)); NS.update(SYM)
+def check(lhs, rhs, where):
+    L = eval(lhs, NS)
+    if re.fullmatch(r'-?\d+\.\d+', rhs.strip()):  # decimal answer: match to the places shown
+        dp = len(rhs.strip().split('.')[1]); ok = abs(float(L) - float(rhs)) <= 0.5001 * 10 ** -dp
+    else:
+        R = eval(rhs, NS)
+        B = (bool, sympy.logic.boolalg.BooleanAtom)
+        if isinstance(L, B) or isinstance(R, B): ok = bool(L) == bool(R)
+        elif isinstance(L, sympy.logic.boolalg.Boolean) and not isinstance(L, sympy.Expr):
+            ok = L == R or sympy.simplify(sympy.Equivalent(L, R)) == True
+        else: ok = sympy.simplify(sympy.sympify(L) - sympy.sympify(R)) == 0
+    assert ok, f'answer check failed at {where}: {lhs} = {L}, expected {rhs}'
+nchk = 0
+for j, les in enumerate(X):
+    n = 64 + j
+    assert les['ch'] in CH, n
+    qs = []
+    for q in les['qs']:
+        q = dict(q)
+        assert q['kind'] in ('drill', 'worded', 'mc', 'proof', 'ext') and q['tech'] in ('TF', 'CAS'), q['id']
+        assert q['kind'] != 'mc' or len(q['opts']) == 5, q['id']
+        for lhs, rhs in q.pop('chk', []):
+            check(lhs, rhs, q['id']); nchk += 1
+        qs.append(q)
+    days.append(dict(d=n, type='extra', ch=les['ch'], secs=[], focus=les['focus'], est=0, refs='', summary='', examples=[], qs=qs))
+ids = [q['id'] for d in days for q in d['qs']]
+assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
+print('extra lessons', len(X), 'answer checks passed', nchk)
+
 # minute check for days with content
-base = {'learn': 20, 'review': 10, 'consol': 15, 'revise': 10, 'exam': 0}
+base = {'learn': 20, 'review': 10, 'consol': 15, 'revise': 10, 'exam': 0, 'extra': 10}
 def qmin(q): return q.get('min') or (4 * max(1, len(q.get('parts', []))) if q['kind'] == 'drill' else 4 if q['kind'] == 'mc' else 10)
 for d in days:
     if d['qs']:
