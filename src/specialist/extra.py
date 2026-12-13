@@ -1362,3 +1362,97 @@ X.append(dict(ch=15, focus="Second extra set for Chapter 15: trigonometric equat
   s=r"<p>a At Q the bearing back to P is 210°; the next leg is 120°. The angle between them is \(210^\circ-120^\circ=90^\circ\).</p>"+
    A(r"\text{b}\quad PR&=\sqrt{8^2+5^2}=\sqrt{89}\approx\boxed{9.43\text{ km}}",r"\text{c}\quad\angle QPR&=\tan^{-1}\tfrac58\approx32.0^\circ\Rightarrow30^\circ+32^\circ=\boxed{062^\circ}",r"\text{d}\quad\tfrac12(8)(5)&=\boxed{20\text{ km}^2}")),
 ]))
+
+# ---------------- Chapter 16, set 2 ----------------
+X.append(dict(ch=16, focus="Second extra set for Chapter 16: reciprocal ratios from one given value, identity proofs, compound and double angles, half-angle values, a cos x + b sin x, and sum–product equations.", qs=[
+ dict(id="d94q1",sec="16A",kind="drill",tech="TF",min=6,q=r"Given \(\sec x=-3\) and \(\tfrac\pi2<x<\pi\), find the exact values of \(\cos x\), \(\sin x\), \(\tan x\) and \(\cot x\).",
+  chk=[("sqrt(1-Rational(1,9))","2*sqrt(2)/3"),("(2*sqrt(2)/3)/(-Rational(1,3))","-2*sqrt(2)"),("1/(-2*sqrt(2))","-sqrt(2)/4")],
+  s=A(r"\cos x&=\boxed{-\tfrac13}",r"\sin x&=\sqrt{1-\tfrac19}=\boxed{\tfrac{2\sqrt2}3}&&\text{positive in quadrant 2}",r"\tan x&=\frac{2\sqrt2/3}{-1/3}=\boxed{-2\sqrt2},\quad\cot x=\boxed{-\tfrac{\sqrt2}4}")),
+ dict(id="d94q2",sec="16A",kind="proof",tech="TF",q=r"Prove that \((\operatorname{cosec}x-\sin x)(\sec x-\cos x)=\sin x\cos x\).",
+  chk=[("simplify((1/sin(x)-sin(x))*(1/cos(x)-cos(x))-sin(x)*cos(x))","0")],
+  s=A(r"\text{LHS}&=\frac{1-\sin^2x}{\sin x}\cdot\frac{1-\cos^2x}{\cos x}",r"&=\frac{\cos^2x}{\sin x}\cdot\frac{\sin^2x}{\cos x}",r"&=\sin x\cos x=\text{RHS}\quad\blacksquare")),
+ dict(id="d94q3",sec="16B",kind="drill",tech="TF",q=r"Find exact values.",parts=[r"\(\sin\tfrac{\pi}{12}\)",r"\(\cos\tfrac{7\pi}{12}\)",r"\(\tan\tfrac{5\pi}{12}\)"],
+  chk=[("sin(pi/12)","(sqrt(6)-sqrt(2))/4"),("cos(7*pi/12)","(sqrt(2)-sqrt(6))/4"),("tan(5*pi/12)","2+sqrt(3)")],
+  s=A(r"\text{a}\quad\sin\!\left(\tfrac\pi3-\tfrac\pi4\right)&=\tfrac{\sqrt3}2\cdot\tfrac{\sqrt2}2-\tfrac12\cdot\tfrac{\sqrt2}2=\boxed{\tfrac{\sqrt6-\sqrt2}4}",
+     r"\text{b}\quad\cos\!\left(\tfrac\pi3+\tfrac\pi4\right)&=\tfrac12\cdot\tfrac{\sqrt2}2-\tfrac{\sqrt3}2\cdot\tfrac{\sqrt2}2=\boxed{\tfrac{\sqrt2-\sqrt6}4}",
+     r"\text{c}\quad\tan\!\left(\tfrac\pi4+\tfrac\pi6\right)&=\frac{1+\frac1{\sqrt3}}{1-\frac1{\sqrt3}}=\frac{\sqrt3+1}{\sqrt3-1}=\boxed{2+\sqrt3}")),
+ dict(id="d94q4",sec="16B",kind="drill",tech="TF",q=r"\(A\) and \(B\) are acute with \(\tan A=\tfrac12\) and \(\tan B=\tfrac13\).",parts=[r"Find \(\tan(A+B)\) and hence \(A+B\).",r"Find \(\tan(A-B)\)."],
+  chk=[("(Rational(1,2)+Rational(1,3))/(1-Rational(1,6))","1"),("(Rational(1,2)-Rational(1,3))/(1+Rational(1,6))","Rational(1,7)")],
+  s=A(r"\text{a}\quad\tan(A+B)&=\frac{\frac12+\frac13}{1-\frac16}=\frac{5/6}{5/6}=\boxed{1}",r"0<A+B<\pi&\Rightarrow\boxed{A+B=\tfrac\pi4}",r"\text{b}\quad\tan(A-B)&=\frac{\frac12-\frac13}{1+\frac16}=\boxed{\tfrac17}")),
+ dict(id="d94q5",sec="16B",kind="drill",tech="TF",q=r"Given \(\cos2x=\tfrac19\) and \(0<x<\tfrac\pi2\), find the exact values of \(\cos x\) and \(\sin x\).",
+  chk=[("sqrt((1+Rational(1,9))/2)","sqrt(5)/3"),("sqrt((1-Rational(1,9))/2)","Rational(2,3)")],
+  s=A(r"2\cos^2x-1&=\tfrac19\Rightarrow\cos^2x=\tfrac59\Rightarrow\cos x=\boxed{\tfrac{\sqrt5}3}",r"1-2\sin^2x&=\tfrac19\Rightarrow\sin^2x=\tfrac49\Rightarrow\sin x=\boxed{\tfrac23}")),
+ dict(id="d94q6",sec="16B",kind="drill",tech="TF",q=r"Solve \(\sin2x=\cos x\) for \(x\in[0,2\pi]\).",
+  chk=[("[sin(2*v)-cos(v) for v in (pi/6,pi/2,5*pi/6,3*pi/2)]","[0,0,0,0]")],
+  s=A(r"2\sin x\cos x-\cos x&=0",r"\cos x(2\sin x-1)&=0",r"\cos x=0\ \text{or}\ \sin x&=\tfrac12")+r"<p>\(\boxed{x=\tfrac\pi6,\ \tfrac\pi2,\ \tfrac{5\pi}6,\ \tfrac{3\pi}2}\). Don't divide by \(\cos x\): it loses two solutions.</p>"),
+ dict(id="d94q7",sec="16C",kind="drill",tech="TF",q=r"Consider \(\cos x-\sin x\).",parts=[r"Write it in the form \(R\cos(x+\alpha)\), with \(R>0\) and \(0<\alpha<\tfrac\pi2\).",r"Hence solve \(\cos x-\sin x=1\) for \(x\in[0,2\pi]\)."],
+  chk=[("expand_trig(sqrt(2)*cos(x+pi/4))","cos(x)-sin(x)"),("[cos(v)-sin(v) for v in (0,3*pi/2,2*pi)]","[1,1,1]")],
+  s=A(r"R\cos\alpha&=1,\ R\sin\alpha=1\Rightarrow R=\sqrt2,\ \alpha=\tfrac\pi4",r"\text{a}\quad\cos x-\sin x&=\boxed{\sqrt2\cos\!\left(x+\tfrac\pi4\right)}",
+     r"\text{b}\quad\cos\!\left(x+\tfrac\pi4\right)&=\tfrac1{\sqrt2},\quad x+\tfrac\pi4\in\left[\tfrac\pi4,\tfrac{9\pi}4\right]",r"x+\tfrac\pi4&=\tfrac\pi4,\ \tfrac{7\pi}4,\ \tfrac{9\pi}4\Rightarrow\boxed{x=0,\ \tfrac{3\pi}2,\ 2\pi}")),
+ dict(id="d94q8",sec="16B",kind="proof",tech="TF",q=r"Prove that \(\tan\!\left(x+\tfrac\pi4\right)=\dfrac{1+\tan x}{1-\tan x}\), and hence that \(\tan\!\left(x+\tfrac\pi4\right)\tan\!\left(x-\tfrac\pi4\right)=-1\).",
+  chk=[("simplify(tan(x+pi/4)-(1+tan(x))/(1-tan(x)))","0"),("simplify(tan(x+pi/4)*tan(x-pi/4))","-1")],
+  s=A(r"\tan\!\left(x+\tfrac\pi4\right)&=\frac{\tan x+\tan\frac\pi4}{1-\tan x\tan\frac\pi4}=\frac{1+\tan x}{1-\tan x}",r"\tan\!\left(x-\tfrac\pi4\right)&=\frac{\tan x-1}{1+\tan x}",
+     r"\text{product}&=\frac{1+\tan x}{1-\tan x}\cdot\frac{\tan x-1}{1+\tan x}=\frac{\tan x-1}{1-\tan x}=-1\quad\blacksquare")),
+ dict(id="d94q9",sec="16D",kind="drill",tech="TF",q=r"Sums and products.",parts=[r"Write \(\cos3x-\cos x\) as a product.",r"Hence solve \(\cos3x=\cos x\) for \(x\in[0,\pi]\)."],
+  chk=[("simplify(-2*sin(2*x)*sin(x)-cos(3*x)+cos(x))","0"),("[cos(3*v)-cos(v) for v in (0,pi/2,pi)]","[0,0,0]")],
+  s=A(r"\text{a}\quad\cos A-\cos B&=-2\sin\tfrac{A+B}2\sin\tfrac{A-B}2",r"\cos3x-\cos x&=\boxed{-2\sin2x\sin x}")+
+   r"<p>b \(\sin2x=0\Rightarrow x=0,\tfrac\pi2,\pi\); \(\sin x=0\Rightarrow x=0,\pi\). So \(\boxed{x=0,\ \tfrac\pi2,\ \pi}\).</p>"),
+ dict(id="d94q10",sec="Mixed",kind="mc",tech="TF",q=r"\(\dfrac{\sin2x}{1+\cos2x}\) simplifies to",opts=[r"\(\tan x\)",r"\(\cot x\)",r"\(\sin x\)",r"\(2\tan x\)",r"\(\sec x\)"],
+  chk=[("simplify(sin(2*x)/(1+cos(2*x))-tan(x))","0")],
+  s=A(r"\frac{2\sin x\cos x}{2\cos^2x}&=\frac{\sin x}{\cos x}=\tan x")+r"<p>\(\boxed{\text{A}}\)</p>"),
+ dict(id="d94q11",sec="Mixed",kind="mc",tech="TF",q=r"If \(\cos x=\tfrac14\), then \(\cos2x\) equals",opts=[r"\(\tfrac12\)",r"\(-\tfrac78\)",r"\(\tfrac78\)",r"\(-\tfrac12\)",r"\(\tfrac18\)"],
+  chk=[("2*Rational(1,16)-1","-Rational(7,8)")],
+  s=r"<p>\(2\cos^2x-1=\tfrac2{16}-1=-\tfrac78\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d94q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"Let \(f(x)=2\cos^2x+2\sqrt3\sin x\cos x\).",
+  parts=[r"Show that \(f(x)=1+\cos2x+\sqrt3\sin2x\).",r"Hence write \(f(x)\) in the form \(1+R\sin(2x+\alpha)\), with \(R>0\) and \(0<\alpha<\tfrac\pi2\).",r"State the range of \(f\).",r"Solve \(f(x)=2\) for \(x\in[0,\pi]\)."],
+  chk=[("simplify(2*cos(x)**2+2*sqrt(3)*sin(x)*cos(x)-(1+2*sin(2*x+pi/6)))","0"),("[2*cos(v)**2+2*sqrt(3)*sin(v)*cos(v) for v in (0,pi/3,pi)]","[2,2,2]")],
+  s=A(r"\text{a}\quad2\cos^2x&=1+\cos2x,\quad2\sin x\cos x=\sin2x\Rightarrow f(x)=1+\cos2x+\sqrt3\sin2x",
+     r"\text{b}\quad\sqrt3\sin2x+\cos2x&=R\sin(2x+\alpha),\ R\cos\alpha=\sqrt3,\ R\sin\alpha=1",r"R=2,\ \alpha=\tfrac\pi6&\Rightarrow f(x)=\boxed{1+2\sin\!\left(2x+\tfrac\pi6\right)}")+
+   r"<p>c \(\boxed{[-1,3]}\)</p>"+
+   A(r"\text{d}\quad\sin\!\left(2x+\tfrac\pi6\right)&=\tfrac12,\quad2x+\tfrac\pi6\in\left[\tfrac\pi6,\tfrac{13\pi}6\right]",r"2x+\tfrac\pi6&=\tfrac\pi6,\ \tfrac{5\pi}6,\ \tfrac{13\pi}6\Rightarrow\boxed{x=0,\ \tfrac\pi3,\ \pi}")),
+]))
+
+# ---------------- Chapter 17, set 2 ----------------
+X.append(dict(ch=17, focus="Second extra set for Chapter 17: inverse circular compositions, reciprocal and modulus graphs, a circle as a locus, completing the square for conics, parametric and polar conversions.", qs=[
+ dict(id="d95q1",sec="17A",kind="drill",tech="TF",q=r"Find exact values.",parts=[r"\(\sin\!\left(\cos^{-1}\!\left(-\tfrac45\right)\right)\)",r"\(\tan\!\left(\sin^{-1}\tfrac5{13}\right)\)",r"\(\cos^{-1}\!\left(\cos\tfrac{5\pi}3\right)\)",r"\(\sin^{-1}\!\left(\sin\tfrac{3\pi}4\right)\)"],
+  chk=[("sin(acos(-Rational(4,5)))","Rational(3,5)"),("tan(asin(Rational(5,13)))","Rational(5,12)"),("acos(cos(5*pi/3))","pi/3"),("asin(sin(3*pi/4))","pi/4")],
+  s=A(r"\text{a}&\ \cos^{-1}\!\left(-\tfrac45\right)\in\left(\tfrac\pi2,\pi\right),\text{ so sine is positive: }\boxed{\tfrac35}",r"\text{b}&\ \text{opposite 5, hypotenuse 13, adjacent 12: }\boxed{\tfrac5{12}}",
+     r"\text{c}&\ \cos\tfrac{5\pi}3=\tfrac12\Rightarrow\boxed{\tfrac\pi3}&&\text{not }\tfrac{5\pi}3\text{, which is outside }[0,\pi]",r"\text{d}&\ \sin\tfrac{3\pi}4=\tfrac{\sqrt2}2\Rightarrow\boxed{\tfrac\pi4}")),
+ dict(id="d95q2",sec="17A",kind="drill",tech="TF",q=r"State the maximal domain and the range of \(y=3\sin^{-1}(2x)+\tfrac\pi2\).",
+  s=A(r"-1\le2x\le1&\Rightarrow\boxed{\text{domain }\left[-\tfrac12,\tfrac12\right]}",r"-\tfrac{3\pi}2\le3\sin^{-1}(2x)\le\tfrac{3\pi}2&\Rightarrow\boxed{\text{range }[-\pi,2\pi]}")),
+ dict(id="d95q3",sec="17B",kind="drill",tech="TF",q=r"For \(y=\dfrac1{x^2+2x-3}\), give the equations of the asymptotes and the coordinates of the turning point.",
+  chk=[("factor(x**2+2*x-3)","(x+3)*(x-1)"),("1/((-1)**2+2*(-1)-3)","-Rational(1,4)")],
+  s=A(r"x^2+2x-3&=(x+3)(x-1)\Rightarrow\boxed{x=-3,\ x=1,\ y=0}",r"\text{the parabola's minimum }(-1,-4)&\Rightarrow\text{local maximum }\boxed{\left(-1,-\tfrac14\right)}")),
+ dict(id="d95q4",sec="17D",kind="drill",tech="TF",q=r"Solve.",parts=[r"\(|2x-3|=|x+1|\)",r"\(|x+1|\ge2\)"],
+  chk=[("[abs(2*v-3)-abs(v+1) for v in (4,Rational(2,3))]","[0,0]")],
+  s=A(r"\text{a}\quad2x-3=x+1&\Rightarrow x=4;\quad2x-3=-(x+1)\Rightarrow x=\tfrac23",r"&\boxed{x=\tfrac23\text{ or }x=4}",r"\text{b}\quad x+1\le-2\ \text{or}\ x+1\ge2&\Rightarrow\boxed{x\le-3\text{ or }x\ge1}")),
+ dict(id="d95q5",sec="17F",kind="drill",tech="TF",q=r"Point \(P(x,y)\) moves so that its distance from \(A(1,0)\) is twice its distance from \(B(4,0)\). Find the Cartesian equation of the locus and describe it.",
+  chk=[("expand((x-1)**2+y**2-4*((x-4)**2+y**2))","expand(-3*((x-5)**2+y**2-4))")],
+  s=A(r"(x-1)^2+y^2&=4\left[(x-4)^2+y^2\right]",r"x^2-2x+1+y^2&=4x^2-32x+64+4y^2",r"0&=3x^2-30x+3y^2+63",r"x^2-10x+y^2+21&=0\Rightarrow\boxed{(x-5)^2+y^2=4}")+r"<p>A circle with centre \((5,0)\) and radius 2.</p>"),
+ dict(id="d95q6",sec="17G",kind="drill",tech="TF",min=6,q=r"Show that \(4x^2+9y^2-16x+18y-11=0\) is an ellipse. Give its centre and the points where it is furthest left, right, up and down.",
+  chk=[("expand(4*(x-2)**2+9*(y+1)**2-36)","4*x**2+9*y**2-16*x+18*y-11")],
+  s=A(r"4(x^2-4x)+9(y^2+2y)&=11",r"4(x-2)^2-16+9(y+1)^2-9&=11",r"4(x-2)^2+9(y+1)^2&=36\Rightarrow\boxed{\frac{(x-2)^2}9+\frac{(y+1)^2}4=1}")+
+   r"<p>Centre \(\boxed{(2,-1)}\); extreme points \((-1,-1)\), \((5,-1)\), \((2,1)\), \((2,-3)\).</p>"),
+ dict(id="d95q7",sec="17H",kind="drill",tech="TF",q=r"For the hyperbola \(\dfrac{(y-1)^2}{4}-\dfrac{(x+2)^2}{9}=1\), give the centre, the vertices and the equations of the asymptotes.",
+  chk=[("Rational(2,3)*(-2)+Rational(7,3)","1"),("-Rational(2,3)*(-2)-Rational(1,3)","1")],
+  s=A(r"\text{centre}&\ \boxed{(-2,1)};\ \text{it opens up and down}",r"\text{vertices}&\ \boxed{(-2,3),\ (-2,-1)}",r"y-1&=\pm\tfrac23(x+2)\Rightarrow\boxed{y=\tfrac23x+\tfrac73,\quad y=-\tfrac23x-\tfrac13}")),
+ dict(id="d95q8",sec="17I",kind="drill",tech="TF",q=r"Find the Cartesian equation of each curve, with any restriction on \(x\).",parts=[r"\(x=3\cos t+1,\ y=2\sin t-1\)",r"\(x=e^t,\ y=e^{2t}+1\)"],
+  chk=[("simplify((3*cos(t))**2/9+(2*sin(t))**2/4)","1"),("exp(2*t)+1-exp(t)**2","1")],
+  s=A(r"\text{a}\quad\cos t=\tfrac{x-1}3,\ \sin t&=\tfrac{y+1}2\Rightarrow\boxed{\frac{(x-1)^2}9+\frac{(y+1)^2}4=1}",r"\text{b}\quad y&=(e^t)^2+1\Rightarrow\boxed{y=x^2+1,\ x>0}")),
+ dict(id="d95q9",sec="17J",kind="drill",tech="TF",q=r"Polar coordinates.",parts=[r"Convert \((-\sqrt3,-1)\) to polar form with \(r>0\), \(\theta\in(-\pi,\pi]\).",r"Find the Cartesian equation of \(r=6\sin\theta\) and describe the curve.",r"Find the Cartesian equation of \(r=2\sec\theta\)."],
+  chk=[("2*cos(-5*pi/6)","-sqrt(3)"),("2*sin(-5*pi/6)","-1"),("expand(x**2+(y-3)**2-9)","x**2+y**2-6*y")],
+  s=A(r"\text{a}\quad r=2,\ \theta&=-\tfrac{5\pi}6\ (\text{quadrant 3})\Rightarrow\boxed{\left[2,-\tfrac{5\pi}6\right]}",r"\text{b}\quad r^2=6r\sin\theta&\Rightarrow x^2+y^2=6y\Rightarrow\boxed{x^2+(y-3)^2=9}",r"\text{c}\quad r\cos\theta=2&\Rightarrow\boxed{x=2}")+
+   r"<p>Part b is a circle with centre \((0,3)\) and radius 3; part c is a vertical line.</p>"),
+ dict(id="d95q10",sec="Mixed",kind="mc",tech="TF",q=r"The maximal domain of \(y=\cos^{-1}\!\left(\tfrac x2-1\right)\) is",opts=[r"\([-1,1]\)",r"\([0,2]\)",r"\([0,4]\)",r"\([-2,2]\)",r"\([0,\pi]\)"],
+  s=r"<p>\(-1\le\tfrac x2-1\le1\Rightarrow0\le x\le4\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d95q11",sec="Mixed",kind="mc",tech="TF",q=r"The curve \(x=2+3\cos t\), \(y=3\sin t-1\) is a circle with",opts=[r"centre \((2,-1)\), radius 3",r"centre \((-2,1)\), radius 3",r"centre \((2,-1)\), radius 9",r"centre \((3,3)\), radius 2",r"centre \((2,1)\), radius 3"],
+  chk=[("simplify((3*cos(t))**2+(3*sin(t))**2)","9")],
+  s=r"<p>\((x-2)^2+(y+1)^2=9\cos^2t+9\sin^2t=9\). \(\boxed{\text{A}}\)</p>"),
+ dict(id="d95q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"Let \(f(x)=x^2-2x-3\).",
+  parts=[r"Sketch \(y=|f(x)|\), labelling the axis intercepts and the turning point.",r"Solve \(|f(x)|=3\).",r"Give the asymptotes and the turning point of \(y=\dfrac1{f(x)}\).",r"Find the values of \(k\) for which \(|f(x)|=k\) has exactly four solutions."],
+  chk=[("[abs(expand(v**2-2*v-3)) for v in (1-sqrt(7),0,2,1+sqrt(7))]","[3,3,3,3]"),("1/(1-2-3)","-Rational(1,4)")],
+  s=r"<p>a \(f(x)=(x+1)(x-3)\), minimum \((1,-4)\). Reflect the part below the axis: intercepts \((-1,0)\), \((3,0)\), \((0,3)\) and a local maximum at \(\boxed{(1,4)}\).</p>"+
+   A(r"\text{b}\quad f(x)=3&:\ x^2-2x-6=0\Rightarrow x=1\pm\sqrt7",r"f(x)=-3&:\ x^2-2x=0\Rightarrow x=0,\ 2",r"&\boxed{x=1-\sqrt7,\ 0,\ 2,\ 1+\sqrt7}")+
+   r"<p>c Asymptotes \(\boxed{x=-1,\ x=3,\ y=0}\); local maximum \(\boxed{\left(1,-\tfrac14\right)}\).</p>"+
+   r"<p>d The line \(y=k\) cuts the graph four times when it is below the local maximum and above the axis: \(\boxed{0<k<4}\).</p>"),
+]))
