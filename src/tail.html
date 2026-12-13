@@ -4,12 +4,10 @@
 {
 const $=s=>document.querySelector(s);
 const KEY='mm34-planner-v1'; // separate from the Specialist page's key so the two plans keep their own progress
-const ORDER=2; // 2 = probability first, differentiation after integration (13 Dec 2026)
-const OLD2NEW=d=>d>=29&&d<=49?d-28:d>=18&&d<=28?d+4:d>=1&&d<=17?d+32:d;
-const migrate=o=>{if(o.order===ORDER)return o;for(const k of ['done','wrong','redo']){const n={};for(const[id,v]of Object.entries(o[k]||{})){const x=id.match(/^d(\d+)(q\d+)$/);n[x?'d'+OLD2NEW(+x[1])+x[2]:id]=v}o[k]=n}o.order=ORDER;return o}; // ticks saved under the old day numbers follow their questions
-let S={start:'',done:{},wrong:{},redo:{},order:ORDER};
+let S={start:'',done:{},wrong:{},redo:{},v:2};
+const remap=o=>{if(o.v===2)return o;const m=n=>n<=17?n+32:n<=28?n+4:n<=49?n-28:n;for(const k of['done','wrong','redo'])if(o[k]&&typeof o[k]==='object')o[k]=Object.fromEntries(Object.entries(o[k]).map(([id,x])=>[id.replace(/^d(\d+)/,(_,n)=>'d'+m(+n)),x]));o.v=2;return o};
 let canStore=true;
-try{const raw=localStorage.getItem(KEY);if(raw){S=Object.assign(S,migrate(Object.assign({order:1},JSON.parse(raw))))}}catch(e){canStore=false}
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,remap(JSON.parse(raw)));}catch(e){canStore=false}
 const save=()=>{if(!canStore)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canStore=false;note()}};
 const note=()=>{$('#msg').textContent=canStore?'':'Browser storage is unavailable here, so progress lives in memory only. Use Export progress before closing this page.'};
 const DAYS=DATA.days, CONS=DAYS.filter(d=>d.type==='consol').map(d=>d.d);
@@ -113,7 +111,7 @@ $('#exp').addEventListener('click',async()=>{const j=JSON.stringify(S,null,1);$(
   if(dl){try{await dl.save({filename:'methods-planner-progress.json',data:j});$('#msg').textContent='Progress file saved.'}catch(e){}}
   else{const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='methods-planner-progress.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}); // plain website: normal file download
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#iotext').value);$('#msg').textContent='Copied.'}catch(e){$('#iotext').select();$('#msg').textContent='Select the text and copy it manually.'}});
-const load=txt=>{try{const o=JSON.parse(txt);if(typeof o!=='object'||!o)throw 0;S=migrate({start:typeof o.start==='string'?o.start:'',done:o.done||{},wrong:o.wrong||{},redo:o.redo||{},order:o.order||1});save();$('#start').value=S.start;all();$('#msg').textContent='Progress loaded.'}catch(e){$('#msg').textContent='That file is not a valid progress file.'}};
+const load=txt=>{try{const o=JSON.parse(txt);if(typeof o!=='object'||!o)throw 0;remap(o);S={v:2,start:typeof o.start==='string'?o.start:'',done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};save();$('#start').value=S.start;all();$('#msg').textContent='Progress loaded.'}catch(e){$('#msg').textContent='That file is not a valid progress file.'}};
 $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
 $('#load').addEventListener('click',()=>load($('#iotext').value));
 addEventListener('hashchange',route);
