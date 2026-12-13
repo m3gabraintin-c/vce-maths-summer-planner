@@ -1630,3 +1630,151 @@ X.append(dict(ch=23, focus="Second extra set for Chapter 23: position, velocity 
      r"\text{c}\quad\tfrac73+\left(\tfrac{25}3+\tfrac73\right)+\left(\tfrac{25}3-6\right)&=\boxed{\tfrac{46}3\text{ m}}")+
    r"<p>d \(v(0)=v(6)=-5\) and the largest value of \(v\) is \(4\) at \(t=3\), so the greatest speed is \(\boxed{5\text{ m/s}}\), at \(t=0\) and \(t=6\). \(a=6-2t=0\) at \(\boxed{t=3}\).</p>"),
 ]))
+
+# ================= Test prep: Chapter 4 test, Mon 1 Feb 2027, 5 PM, 30 min =================
+# Lessons 100-103: polynomials (4A), partial fractions (4D), a timed 30-minute test, then the redo pile.
+TEST = "<b>Test prep · Mon 1 Feb 2027, 5 PM</b> (Polynomials and partial fractions, 30 minutes). "
+
+X.append(dict(ch=4, focus=TEST+"Part 1 of 4: polynomial identities and equating coefficients (4A), polynomial division, and the remainder and factor theorems.", qs=[
+ dict(id="d100q1",sec="4A",kind="drill",tech="TF",q=r"Equating coefficients.",
+  parts=[r"Find \(a\), \(b\) and \(c\) such that \(3x^2-12x+7\equiv a(x-b)^2+c\).",r"Find \(b\) and \(c\) such that \(x^3+6x^2+5x-12\equiv(x-1)(x^2+bx+c)\).",r"Find \(a\) and \(b\) such that \(5x-1\equiv a(x+1)+b(x-2)\)."],
+  chk=[("3*(x-2)**2-5","3*x**2-12*x+7"),("(x-1)*(x**2+7*x+12)","x**3+6*x**2+5*x-12"),("3*(x+1)+2*(x-2)","5*x-1")],
+  s=r"<p>a</p>"+A(r"a(x-b)^2+c&=ax^2-2abx+ab^2+c",r"x^2:\ a&=3",r"x:\ -6b&=-12\Rightarrow b=2",r"\text{const}:\ 12+c&=7\Rightarrow c=-5",r"&\boxed{a=3,\ b=2,\ c=-5}")+
+   r"<p>b</p>"+A(r"(x-1)(x^2+bx+c)&=x^3+(b-1)x^2+(c-b)x-c",r"x^2:\ b-1&=6\Rightarrow b=7",r"\text{const}:\ -c&=-12\Rightarrow c=12",r"\text{check }x:\ c-b&=5\ \checkmark",r"&\boxed{b=7,\ c=12}")+
+   r"<p>c</p>"+A(r"x:\ a+b&=5",r"\text{const}:\ a-2b&=-1",r"3b&=6\Rightarrow\boxed{a=3,\ b=2}")),
+ dict(id="d100q2",sec="4A",kind="drill",tech="TF",q=r"Divide, giving the quotient and the remainder.",
+  parts=[r"\(\left(2x^3-3x^2+4x-5\right)\div(x-2)\)",r"\(\left(6x^3+x^2+3\right)\div(2x-1)\)",r"\(\left(x^4-3x^2+x+2\right)\div\left(x^2+x-1\right)\)"],
+  chk=[("(x-2)*(2*x**2+x+6)+7","2*x**3-3*x**2+4*x-5"),("(2*x-1)*(3*x**2+2*x+1)+4","6*x**3+x**2+3"),("(x**2+x-1)*(x**2-x-1)+x+1","x**4-3*x**2+x+2")],
+  s=r"<p>a Long division (or synthetic division with 2):</p>"+A(r"2x^3\div x&=2x^2:\ \ 2x^3-3x^2-(2x^3-4x^2)=x^2+4x",r"x^2\div x&=x:\ \ x^2+4x-(x^2-2x)=6x-5",r"6x\div x&=6:\ \ 6x-5-(6x-12)=7",r"&\boxed{\text{quotient }2x^2+x+6,\ \text{remainder }7}")+
+   r"<p>b</p>"+A(r"6x^3\div2x&=3x^2:\ \ 6x^3+x^2-(6x^3-3x^2)=4x^2",r"4x^2\div2x&=2x:\ \ 4x^2+0x-(4x^2-2x)=2x+3",r"2x\div2x&=1:\ \ 2x+3-(2x-1)=4",r"&\boxed{\text{quotient }3x^2+2x+1,\ \text{remainder }4}")+
+   r"<p>c Divide by a quadratic the same way; stop when the remainder's degree is less than 2.</p>"+A(r"x^2(x^2+x-1)&=x^4+x^3-x^2\Rightarrow\text{left }-x^3-2x^2+x+2",r"-x(x^2+x-1)&=-x^3-x^2+x\Rightarrow\text{left }-x^2+2",r"-1(x^2+x-1)&=-x^2-x+1\Rightarrow\text{left }x+1",r"&\boxed{\text{quotient }x^2-x-1,\ \text{remainder }x+1}")),
+ dict(id="d100q3",sec="4A",kind="drill",tech="TF",q=r"Let \(P(x)=x^3-4x^2+2x+7\).",
+  parts=[r"Find the remainder when \(P(x)\) is divided by \(x-3\).",r"Find the remainder when \(P(x)\) is divided by \(2x+1\).",r"When \(x^3+ax^2-5x+3\) is divided by \(x-2\) the remainder is 5. Find \(a\)."],
+  chk=[("27-36+6+7","4"),("Rational(-1,8)-4*Rational(1,4)+2*Rational(-1,2)+7","Rational(39,8)"),("8+4*1-10+3","5")],
+  s=r"<p>Remainder theorem: dividing by \(x-\alpha\) leaves \(P(\alpha)\); dividing by \(ax+b\) leaves \(P\!\left(-\tfrac ba\right)\).</p>"+
+   r"<p>a</p>"+A(r"P(3)&=27-36+6+7=\boxed{4}")+
+   r"<p>b</p>"+A(r"P\left(-\tfrac12\right)&=-\tfrac18-1-1+7=\boxed{\tfrac{39}{8}}")+
+   r"<p>c</p>"+A(r"8+4a-10+3&=5",r"4a&=4\Rightarrow\boxed{a=1}")),
+ dict(id="d100q4",sec="4A",kind="drill",tech="TF",q=r"Factor theorem.",
+  parts=[r"Show that \(x+2\) is a factor of \(x^3+x^2-4x-4\), and factorise it fully.",r"Factorise \(2x^3-3x^2-11x+6\).",r"Solve \(x^3-7x+6=0\)."],
+  chk=[("(x+2)*(x-2)*(x+1)","x**3+x**2-4*x-4"),("(x-3)*(2*x-1)*(x+2)","2*x**3-3*x**2-11*x+6"),("[v**3-7*v+6 for v in (1,2,-3)]","[0,0,0]")],
+  s=r"<p>a</p>"+A(r"P(-2)&=-8+4+8-4=0\Rightarrow x+2\text{ is a factor}",r"x^3+x^2-4x-4&=(x+2)(x^2-x-2)",r"&=\boxed{(x+2)(x-2)(x+1)}")+
+   r"<p>b Try factors of 6 over factors of 2.</p>"+A(r"P(3)&=54-27-33+6=0",r"2x^3-3x^2-11x+6&=(x-3)(2x^2+3x-2)",r"&=\boxed{(x-3)(2x-1)(x+2)}")+
+   r"<p>c</p>"+A(r"P(1)&=1-7+6=0",r"x^3-7x+6&=(x-1)(x^2+x-6)=(x-1)(x+3)(x-2)",r"&\boxed{x=1,\ 2,\ -3}")),
+ dict(id="d100q5",sec="4A",kind="drill",tech="TF",min=8,q=r"\(P(x)=x^3+ax^2+bx-8\). \(x-2\) is a factor of \(P(x)\), and the remainder when \(P(x)\) is divided by \(x+1\) is \(-6\). Find \(a\) and \(b\), and show that \(P(x)=0\) has only one real solution.",
+  chk=[("(x-2)*(x**2+3*x+4)","x**3+x**2-2*x-8"),("(-1)**3+(-1)**2-2*(-1)-8","-6"),("discriminant(x**2+3*x+4,x)","-7")],
+  s=A(r"P(2)&=8+4a+2b-8=0\Rightarrow2a+b=0",r"P(-1)&=-1+a-b-8=-6\Rightarrow a-b=3",r"3a&=3\Rightarrow\boxed{a=1,\ b=-2}",r"x^3+x^2-2x-8&=(x-2)(x^2+3x+4)",r"\Delta&=9-16=-7<0")+
+   r"<p>The quadratic factor has no real roots, so the only real solution is \(\boxed{x=2}\).</p>"),
+ dict(id="d100q6",sec="4A",kind="worded",tech="TF",q=r"When a polynomial \(P(x)\) is divided by \(x-1\) the remainder is 3, and when it is divided by \(x+2\) the remainder is \(-6\). Find the remainder when \(P(x)\) is divided by \((x-1)(x+2)\).",
+  chk=[("3*1+0","3"),("3*(-2)+0","-6")],
+  s=r"<p>Dividing by a quadratic leaves a remainder of degree at most 1, so write \(P(x)=(x-1)(x+2)Q(x)+ax+b\).</p>"+
+   A(r"P(1)&=a+b=3",r"P(-2)&=-2a+b=-6",r"3a&=9\Rightarrow a=3,\ b=0")+r"<p>The remainder is \(\boxed{3x}\).</p>"),
+ dict(id="d100q7",sec="4A",kind="drill",tech="TF",q=r"Factorise using the sum or difference of two cubes.",
+  parts=[r"\(x^3-27\)",r"\(8x^3+1\)"],
+  chk=[("(x-3)*(x**2+3*x+9)","x**3-27"),("(2*x+1)*(4*x**2-2*x+1)","8*x**3+1")],
+  s=r"<p>\(a^3-b^3=(a-b)(a^2+ab+b^2)\) and \(a^3+b^3=(a+b)(a^2-ab+b^2)\).</p>"+
+   A(r"\text{a}\quad x^3-3^3&=\boxed{(x-3)(x^2+3x+9)}",r"\text{b}\quad(2x)^3+1^3&=\boxed{(2x+1)(4x^2-2x+1)}")),
+ dict(id="d100q8",sec="Mixed",kind="mc",tech="TF",q=r"The remainder when \(2x^3+kx^2-x+1\) is divided by \(x-1\) is 4. The value of \(k\) is",
+  opts=[r"\(-2\)",r"\(0\)",r"\(1\)",r"\(2\)",r"\(4\)"],chk=[("2+2-1+1","4")],
+  s=A(r"2+k-1+1&=4\Rightarrow k=2")+r"<p>\(\boxed{\text{D}}\)</p>"),
+ dict(id="d100q9",sec="Mixed",kind="mc",tech="TF",q=r"Which of the following is a factor of \(x^3-2x^2-5x+6\)?",
+  opts=[r"\(x+1\)",r"\(x-2\)",r"\(x+3\)",r"\(x-3\)",r"\(2x-1\)"],
+  chk=[("[v**3-2*v**2-5*v+6 for v in (-1,2,-3,3,Rational(1,2))]","[8,-4,-24,0,Rational(25,8)]")],
+  s=r"<p>Test each root: \(P(-1)=8\), \(P(2)=-4\), \(P(-3)=-24\), \(P(3)=27-18-15+6=0\), \(P(\tfrac12)=\tfrac{25}8\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d100q10",sec="Mixed",kind="mc",tech="TF",q=r"If \(x^2+px+q\equiv(x-3)^2-4\), then \(p+q\) equals",
+  opts=[r"\(-10\)",r"\(-1\)",r"\(1\)",r"\(5\)",r"\(11\)"],chk=[("expand((x-3)**2-4)","x**2-6*x+5"),("-6+5","-1")],
+  s=A(r"(x-3)^2-4&=x^2-6x+5\Rightarrow p=-6,\ q=5")+r"<p>\(p+q=-1\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d100q11",sec="Mixed",kind="ext",tech="TF",min=16,q=r"Let \(P(x)=2x^3+ax^2+bx-6\). \(x-1\) is a factor of \(P(x)\), and the remainder when \(P(x)\) is divided by \(x+1\) is \(-20\).",
+  parts=[r"Find \(a\) and \(b\).",r"Factorise \(P(x)\) into a linear and a quadratic factor, and explain why \(P(x)=0\) has exactly one real solution.",r"Find the remainder when \(P(x)\) is divided by \(2x-1\).",r"Find the quotient and remainder when \(P(x)\) is divided by \(x^2+1\)."],
+  chk=[("2*(x-1)*(x**2-x+3)","2*x**3-4*x**2+8*x-6"),("2+(-4)+8-6","0"),("-2+(-4)-8-6","-20"),("discriminant(x**2-x+3,x)","-11"),
+       ("2*Rational(1,8)-4*Rational(1,4)+8*Rational(1,2)-6","Rational(-11,4)"),("(x**2+1)*(2*x-4)+6*x-2","2*x**3-4*x**2+8*x-6")],
+  s=r"<p>a</p>"+A(r"P(1)&=2+a+b-6=0\Rightarrow a+b=4",r"P(-1)&=-2+a-b-6=-20\Rightarrow a-b=-12",r"2a&=-8\Rightarrow\boxed{a=-4,\ b=8}")+
+   r"<p>b</p>"+A(r"P(x)&=2x^3-4x^2+8x-6=2(x^3-2x^2+4x-3)",r"&=\boxed{2(x-1)(x^2-x+3)}",r"\Delta&=1-12=-11<0")+r"<p>The quadratic factor has no real roots, so \(x=1\) is the only real solution.</p>"+
+   r"<p>c</p>"+A(r"P\left(\tfrac12\right)&=\tfrac14-1+4-6=\boxed{-\tfrac{11}{4}}")+
+   r"<p>d</p>"+A(r"2x(x^2+1)&=2x^3+2x\Rightarrow\text{left }-4x^2+6x-6",r"-4(x^2+1)&=-4x^2-4\Rightarrow\text{left }6x-2",r"&\boxed{\text{quotient }2x-4,\ \text{remainder }6x-2}")),
+]))
+
+X.append(dict(ch=4, focus=TEST+"Part 2 of 4: partial fractions (4D) with distinct linear factors, repeated linear factors and irreducible quadratic factors, and improper fractions that need dividing first.", qs=[
+ dict(id="d101q1",sec="4D",kind="drill",tech="TF",q=r"Distinct linear factors. Express as partial fractions.",
+  parts=[r"\(\dfrac{x+11}{(x+3)(x-1)}\)",r"\(\dfrac{5x}{x^2-x-6}\)",r"\(\dfrac{2x^2+6x-2}{x(x-1)(x+2)}\)"],
+  chk=[("-2/(x+3)+3/(x-1)","(x+11)/((x+3)*(x-1))"),("3/(x-3)+2/(x+2)","5*x/(x**2-x-6)"),("1/x+2/(x-1)-1/(x+2)","(2*x**2+6*x-2)/(x*(x-1)*(x+2))")],
+  s=r"<p>a</p>"+A(r"x+11&=A(x-1)+B(x+3)",r"x=1:\ 12&=4B\Rightarrow B=3",r"x=-3:\ 8&=-4A\Rightarrow A=-2",r"&\boxed{-\frac{2}{x+3}+\frac{3}{x-1}}")+
+   r"<p>b Factorise first: \(x^2-x-6=(x-3)(x+2)\).</p>"+A(r"5x&=A(x+2)+B(x-3)",r"x=3:\ 15&=5A\Rightarrow A=3",r"x=-2:\ -10&=-5B\Rightarrow B=2",r"&\boxed{\frac{3}{x-3}+\frac{2}{x+2}}")+
+   r"<p>c</p>"+A(r"2x^2+6x-2&=A(x-1)(x+2)+Bx(x+2)+Cx(x-1)",r"x=0:\ -2&=-2A\Rightarrow A=1",r"x=1:\ 6&=3B\Rightarrow B=2",r"x=-2:\ -6&=6C\Rightarrow C=-1",r"&\boxed{\frac1x+\frac{2}{x-1}-\frac{1}{x+2}}")),
+ dict(id="d101q2",sec="4D",kind="drill",tech="TF",q=r"Repeated linear factors. Express as partial fractions.",
+  parts=[r"\(\dfrac{3x+5}{(x+1)^2}\)",r"\(\dfrac{x^2+2x+5}{(x-1)(x+1)^2}\)"],
+  chk=[("3/(x+1)+2/(x+1)**2","(3*x+5)/(x+1)**2"),("2/(x-1)-1/(x+1)-2/(x+1)**2","(x**2+2*x+5)/((x-1)*(x+1)**2)")],
+  s=r"<p>A repeated factor \((x+1)^2\) needs both \(\dfrac{B}{x+1}\) and \(\dfrac{C}{(x+1)^2}\).</p>"+
+   r"<p>a</p>"+A(r"3x+5&=A(x+1)+B",r"x:\ A&=3,\quad x=-1:\ B=2",r"&\boxed{\frac{3}{x+1}+\frac{2}{(x+1)^2}}")+
+   r"<p>b</p>"+A(r"x^2+2x+5&=A(x+1)^2+B(x-1)(x+1)+C(x-1)",r"x=1:\ 8&=4A\Rightarrow A=2",r"x=-1:\ 4&=-2C\Rightarrow C=-2",r"x^2:\ 1&=A+B\Rightarrow B=-1",r"&\boxed{\frac{2}{x-1}-\frac{1}{x+1}-\frac{2}{(x+1)^2}}")),
+ dict(id="d101q3",sec="4D",kind="drill",tech="TF",q=r"Irreducible quadratic factors. Express as partial fractions.",
+  parts=[r"\(\dfrac{5x^2+x+3}{(x-1)(x^2+2)}\)",r"\(\dfrac{x^2-x+4}{x(x^2+4)}\)"],
+  chk=[("3/(x-1)+(2*x+3)/(x**2+2)","(5*x**2+x+3)/((x-1)*(x**2+2))"),("1/x-1/(x**2+4)","(x**2-x+4)/(x*(x**2+4))")],
+  s=r"<p>Over a quadratic that doesn't factorise, the numerator is linear: \(\dfrac{Bx+C}{x^2+k}\).</p>"+
+   r"<p>a</p>"+A(r"5x^2+x+3&=A(x^2+2)+(Bx+C)(x-1)",r"x=1:\ 9&=3A\Rightarrow A=3",r"x^2:\ 5&=A+B\Rightarrow B=2",r"\text{const}:\ 3&=2A-C\Rightarrow C=3",r"&\boxed{\frac{3}{x-1}+\frac{2x+3}{x^2+2}}")+
+   r"<p>b</p>"+A(r"x^2-x+4&=A(x^2+4)+(Bx+C)x",r"x=0:\ 4&=4A\Rightarrow A=1",r"x^2:\ 1&=A+B\Rightarrow B=0",r"x:\ -1&=C",r"&\boxed{\frac1x-\frac{1}{x^2+4}}")),
+ dict(id="d101q4",sec="4D",kind="drill",tech="TF",q=r"Improper fractions: divide first, then split the proper part.",
+  parts=[r"\(\dfrac{x^2+x+2}{x^2-1}\)",r"\(\dfrac{2x^3+x^2-x+3}{x^2+x}\)"],
+  chk=[("1+2/(x-1)-1/(x+1)","(x**2+x+2)/(x**2-1)"),("2*x-1+3/x-3/(x+1)","(2*x**3+x**2-x+3)/(x**2+x)")],
+  s=r"<p>a The degrees are equal, so divide first.</p>"+A(r"\frac{x^2+x+2}{x^2-1}&=1+\frac{x+3}{(x-1)(x+1)}",r"x+3&=A(x+1)+B(x-1)",r"x=1:\ A&=2,\quad x=-1:\ B=-1",r"&\boxed{1+\frac{2}{x-1}-\frac{1}{x+1}}")+
+   r"<p>b</p>"+A(r"2x^3+x^2-x+3&=(x^2+x)(2x-1)+3",r"\frac{3}{x(x+1)}&=\frac3x-\frac{3}{x+1}",r"&\boxed{2x-1+\frac3x-\frac{3}{x+1}}")),
+ dict(id="d101q5",sec="4D",kind="drill",tech="CAS",q=r"Use CAS to express as partial fractions, then check one coefficient by hand.",
+  parts=[r"\(\dfrac{x^4+2}{x^3-x}\)",r"\(\dfrac{2x^3-3x^2+x+4}{(x^2+1)(x-2)^2}\)"],
+  chk=[("x-2/x+Rational(3,2)/(x-1)+Rational(3,2)/(x+1)","(x**4+2)/(x**3-x)"),("1/(x-2)+2/(x-2)**2+(x+1)/(x**2+1)","(2*x**3-3*x**2+x+4)/((x**2+1)*(x-2)**2)")],
+  s=r"<p><b>Mathematica</b></p>"+PRE("Apart[(x^4 + 2)/(x^3 - x)]\nApart[(2x^3 - 3x^2 + x + 4)/((x^2 + 1)(x - 2)^2)]")+
+   r"<p>a</p>"+A(r"&\boxed{x-\frac2x+\frac{3}{2(x-1)}+\frac{3}{2(x+1)}}",r"\text{check: }x^4+2&=x(x^3-x)+x^2+2,\ \ \frac{x^2+2}{x(x-1)(x+1)}\text{ at }x=0:\ 2=A(-1)(1)\Rightarrow A=-2\ \checkmark")+
+   r"<p>b</p>"+A(r"&\boxed{\frac{1}{x-2}+\frac{2}{(x-2)^2}+\frac{x+1}{x^2+1}}",r"\text{check at }x=2:\ 16-12+2+4&=C(4+1)\Rightarrow C=2\ \checkmark")+
+   r"<p>On a TI-Nspire use <i>expand</i> (or <i>propFrac</i> for the division); on a ClassPad use <i>partial fraction</i> in the Interactive menu.</p>"),
+ dict(id="d101q6",sec="4D",kind="worded",tech="TF",q=r"Given that \(\dfrac{ax+b}{(x+1)(x-3)}\equiv\dfrac{2}{x+1}+\dfrac{3}{x-3}\), find \(a\) and \(b\).",
+  chk=[("2*(x-3)+3*(x+1)","5*x-3")],
+  s=A(r"\frac{2}{x+1}+\frac{3}{x-3}&=\frac{2(x-3)+3(x+1)}{(x+1)(x-3)}=\frac{5x-3}{(x+1)(x-3)}",r"&\boxed{a=5,\ b=-3}")),
+ dict(id="d101q7",sec="Mixed",kind="mc",tech="TF",q=r"The partial fraction form of \(\dfrac{x+3}{(x-2)^2(x^2+1)}\) is",
+  opts=[r"\(\dfrac{A}{x-2}+\dfrac{B}{x^2+1}\)",r"\(\dfrac{A}{(x-2)^2}+\dfrac{Bx+C}{x^2+1}\)",r"\(\dfrac{A}{x-2}+\dfrac{B}{(x-2)^2}+\dfrac{C}{x^2+1}\)",r"\(\dfrac{A}{x-2}+\dfrac{B}{(x-2)^2}+\dfrac{Cx+D}{x^2+1}\)",r"\(\dfrac{Ax+B}{(x-2)^2}+\dfrac{C}{x^2+1}\)"],
+  chk=[("-Rational(3,5)/(x-2)+1/(x-2)**2+(3*x+1)/(5*(x**2+1))","(x+3)/((x-2)**2*(x**2+1))")],
+  s=r"<p>The repeated factor needs two terms and the irreducible quadratic needs a linear numerator: four unknowns in all. (Here \(A=-\tfrac35,\ B=1,\ C=\tfrac35,\ D=\tfrac15\).) \(\boxed{\text{D}}\)</p>"),
+ dict(id="d101q8",sec="Mixed",kind="mc",tech="TF",q=r"\(\dfrac{1}{x^2-4}\) is equal to",
+  opts=[r"\(\dfrac{1}{x-2}-\dfrac{1}{x+2}\)",r"\(\dfrac{1}{4(x-2)}-\dfrac{1}{4(x+2)}\)",r"\(\dfrac{1}{4(x+2)}-\dfrac{1}{4(x-2)}\)",r"\(\dfrac{1}{2(x-2)}-\dfrac{1}{2(x+2)}\)",r"\(\dfrac{1}{(x-2)^2}\)"],
+  chk=[("1/(4*(x-2))-1/(4*(x+2))","1/(x**2-4)")],
+  s=A(r"1&=A(x+2)+B(x-2)",r"x=2:\ A&=\tfrac14,\quad x=-2:\ B=-\tfrac14")+r"<p>\(\boxed{\text{B}}\)</p>"),
+ dict(id="d101q9",sec="Mixed",kind="mc",tech="TF",q=r"\(\dfrac{x^3}{x^2-1}\) is equal to",
+  opts=[r"\(x+\dfrac{1}{x^2-1}\)",r"\(x+\dfrac{1}{2(x-1)}+\dfrac{1}{2(x+1)}\)",r"\(x+\dfrac{1}{2(x-1)}-\dfrac{1}{2(x+1)}\)",r"\(\dfrac{1}{2(x-1)}+\dfrac{1}{2(x+1)}\)",r"\(x-\dfrac{1}{2(x-1)}-\dfrac{1}{2(x+1)}\)"],
+  chk=[("x+1/(2*(x-1))+1/(2*(x+1))","x**3/(x**2-1)")],
+  s=A(r"x^3&=x(x^2-1)+x",r"\frac{x}{(x-1)(x+1)}&=\frac{1}{2(x-1)}+\frac{1}{2(x+1)}")+r"<p>\(\boxed{\text{B}}\)</p>"),
+ dict(id="d101q10",sec="Mixed",kind="ext",tech="TF",min=14,q=r"Partial fractions make some sums collapse.",
+  parts=[r"Show that \(\dfrac{2}{k(k+2)}=\dfrac1k-\dfrac{1}{k+2}\).",r"Write out the first four and the last two terms of \(\displaystyle\sum_{k=1}^{n}\left(\frac1k-\frac{1}{k+2}\right)\) and find the sum in terms of \(n\).",r"Hence evaluate \(\dfrac{2}{1\times3}+\dfrac{2}{2\times4}+\dots+\dfrac{2}{10\times12}\).",r"What does the sum approach as \(n\to\infty\)?"],
+  chk=[("1/k-1/(k+2)","2/(k*(k+2))"),("Rational(3,2)-Rational(1,11)-Rational(1,12)","Rational(175,132)"),("sum(Rational(2,j*(j+2)) for j in range(1,11))","Rational(175,132)")],
+  s=r"<p>a</p>"+A(r"\frac1k-\frac1{k+2}&=\frac{(k+2)-k}{k(k+2)}=\frac{2}{k(k+2)}")+
+   r"<p>b</p>"+A(r"&\left(1-\tfrac13\right)+\left(\tfrac12-\tfrac14\right)+\left(\tfrac13-\tfrac15\right)+\left(\tfrac14-\tfrac16\right)+\dots+\left(\tfrac1{n-1}-\tfrac1{n+1}\right)+\left(\tfrac1n-\tfrac1{n+2}\right)")+
+   r"<p>Everything cancels except the first two positive terms and the last two negative terms:</p>"+A(r"S_n&=\boxed{\frac32-\frac{1}{n+1}-\frac{1}{n+2}}")+
+   r"<p>c</p>"+A(r"S_{10}&=\frac32-\frac1{11}-\frac1{12}=\frac{198-12-11}{132}=\boxed{\frac{175}{132}}")+
+   r"<p>d Both fractions go to 0, so the sum approaches \(\boxed{\tfrac32}\).</p>"),
+]))
+
+X.append(dict(ch=4, timed=30, focus=TEST+"Part 3 of 4: a timed 30-minute mixed test, the same length as the real one. Set a timer, do Section A (Q1 to Q4) without a calculator and Section B (Q5) with CAS, then mark it with the worked solutions. Anything you get wrong goes to the redo pile for Part 4.", qs=[
+ dict(id="d102q1",sec="4A",kind="mc",tech="TF",q=r"<b>Section A.</b> The remainder when \(x^3+2x^2-3x+1\) is divided by \(x+3\) is",
+  opts=[r"\(-35\)",r"\(-1\)",r"\(1\)",r"\(3\)",r"\(37\)"],chk=[("(-3)**3+2*9-3*(-3)+1","1")],
+  s=A(r"P(-3)&=-27+18+9+1=1")+r"<p>\(\boxed{\text{C}}\)</p>"),
+ dict(id="d102q2",sec="4D",kind="mc",tech="TF",q=r"The partial fraction form of \(\dfrac{2x+1}{(x+1)(x^2+3)}\) is",
+  opts=[r"\(\dfrac{A}{x+1}+\dfrac{B}{x^2+3}\)",r"\(\dfrac{A}{x+1}+\dfrac{B}{x+3}\)",r"\(\dfrac{Ax+B}{x+1}+\dfrac{C}{x^2+3}\)",r"\(\dfrac{A}{x+1}+\dfrac{Bx+C}{x^2+3}\)",r"\(\dfrac{A}{x+1}+\dfrac{B}{(x+1)^2}+\dfrac{C}{x^2+3}\)"],
+  chk=[("-Rational(1,4)/(x+1)+(x/4+Rational(7,4))/(x**2+3)","(2*x+1)/((x+1)*(x**2+3))")],
+  s=r"<p>\(x^2+3\) has no real roots, so it takes a linear numerator. (Here \(A=-\tfrac14,\ B=\tfrac14,\ C=\tfrac74\).) \(\boxed{\text{D}}\)</p>"),
+ dict(id="d102q3",sec="4A",kind="drill",tech="TF",q=r"Let \(P(x)=x^3-3x^2-4x+12\).",
+  parts=[r"Show that \(x-2\) is a factor of \(P(x)\), and factorise \(P(x)\) fully.",r"Solve \(P(x)=0\)."],
+  chk=[("(x-3)*(x-2)*(x+2)","x**3-3*x**2-4*x+12"),("[v**3-3*v**2-4*v+12 for v in (-2,2,3)]","[0,0,0]")],
+  s=r"<p>a</p>"+A(r"P(2)&=8-12-8+12=0\Rightarrow x-2\text{ is a factor}",r"P(x)&=x^2(x-3)-4(x-3)=(x-3)(x^2-4)",r"&=\boxed{(x-3)(x-2)(x+2)}")+
+   r"<p>b \(\boxed{x=-2,\ 2,\ 3}\)</p>"),
+ dict(id="d102q4",sec="4D",kind="drill",tech="TF",q=r"Express as partial fractions.",
+  parts=[r"\(\dfrac{x+8}{x^2+x-6}\)",r"\(\dfrac{2x^2-x+3}{x(x-1)^2}\)"],
+  chk=[("-1/(x+3)+2/(x-2)","(x+8)/(x**2+x-6)"),("3/x-1/(x-1)+4/(x-1)**2","(2*x**2-x+3)/(x*(x-1)**2)")],
+  s=r"<p>a</p>"+A(r"x+8&=A(x-2)+B(x+3)",r"x=2:\ 10&=5B\Rightarrow B=2",r"x=-3:\ 5&=-5A\Rightarrow A=-1",r"&\boxed{-\frac{1}{x+3}+\frac{2}{x-2}}")+
+   r"<p>b</p>"+A(r"2x^2-x+3&=A(x-1)^2+Bx(x-1)+Cx",r"x=0:\ A&=3,\quad x=1:\ C=4",r"x^2:\ 2&=A+B\Rightarrow B=-1",r"&\boxed{\frac3x-\frac{1}{x-1}+\frac{4}{(x-1)^2}}")),
+ dict(id="d102q5",sec="4A",kind="drill",tech="CAS",min=6,q=r"<b>Section B (CAS).</b> \(P(x)=x^4+ax^3+bx^2-4x+4\). The remainder when \(P(x)\) is divided by \(x-1\) is 3, and the remainder when it is divided by \(x+2\) is 48.",
+  parts=[r"Find \(a\) and \(b\).",r"Find the remainder when \(P(x)\) is divided by \(x^2-1\)."],
+  chk=[("[v**4-v**3+3*v**2-4*v+4 for v in (1,-2)]","[3,48]"),("(x**2-1)*(x**2-x+4)+8-5*x","x**4-x**3+3*x**2-4*x+4")],
+  s=r"<p><b>Mathematica</b></p>"+PRE("p[x_] := x^4 + a x^3 + b x^2 - 4x + 4\nSolve[{p[1] == 3, p[-2] == 48}, {a, b}]\nPolynomialRemainder[p[x] /. {a -> -1, b -> 3}, x^2 - 1, x]")+
+   r"<p>a</p>"+A(r"P(1)&=1+a+b=3\Rightarrow a+b=2",r"P(-2)&=24-8a+4b=48\Rightarrow-2a+b=5",r"&\boxed{a=-1,\ b=3}")+
+   r"<p>b</p>"+A(r"x^4-x^3+3x^2-4x+4&=(x^2-1)(x^2-x+4)+(8-5x)",r"&\text{remainder }\boxed{8-5x}")+
+   r"<p>Check without CAS: the remainder is \(cx+d\) with \(P(1)=c+d=3\) and \(P(-1)=-c+d=13\), so \(c=-5,\ d=8\).</p>"),
+]))
+
+X.append(dict(ch=4, est=30, focus=TEST+"Part 4 of 4: redo what you got wrong. Open the <a href=\"#redo\">Redo pile</a> and work through every Chapter 4 question there, including the ones from Parts 1 to 3 (the pile holds wrong questions from every chapter, so skip the others for now). Cover the answer, redo it in full, and tick Redone only when you get it right. If the pile is empty, redo the Section A questions of the Part 3 test under time again.", qs=[]))

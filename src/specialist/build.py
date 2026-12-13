@@ -81,6 +81,7 @@ def check(lhs, rhs, where):
         else: ok = sympy.simplify(sympy.sympify(L) - sympy.sympify(R)) == 0
     assert ok, f'answer check failed at {where}: {lhs} = {L}, expected {rhs}'
 nchk = 0
+TIMED = {}  # timed test lessons: question minutes must add up to the test length
 for j, les in enumerate(X):
     n = 64 + j
     assert les['ch'] in CH, n
@@ -92,7 +93,8 @@ for j, les in enumerate(X):
         for lhs, rhs in q.pop('chk', []):
             check(lhs, rhs, q['id']); nchk += 1
         qs.append(q)
-    days.append(dict(d=n, type='extra', ch=les['ch'], secs=[], focus=les['focus'], est=0, refs='', summary='', examples=[], qs=qs))
+    if 'timed' in les: TIMED[n] = les['timed']
+    days.append(dict(d=n, type='extra', ch=les['ch'], secs=[], focus=les['focus'], est=les.get('est', 0), refs='', summary='', examples=[], qs=qs))
 ids = [q['id'] for d in days for q in d['qs']]
 assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
 print('extra lessons', len(X), 'answer checks passed', nchk)
@@ -104,6 +106,8 @@ for d in days:
     if d['qs']:
         m = base[d['type']] + sum(qmin(q) for q in d['qs'])
         print('day', d['d'], d['type'], m, 'min', len(d['qs']), 'qs')
+        if d['d'] in TIMED:
+            assert m - base[d['type']] == TIMED[d['d']], d['d']; continue
         assert 60 <= m <= 120, d['d']
         if d['type'] == 'review':
             kinds = [q['kind'] for q in d['qs']]
