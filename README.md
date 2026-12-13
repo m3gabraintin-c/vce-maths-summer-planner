@@ -6,7 +6,7 @@ lessons with concept summaries, worked examples and practice questions with step
 
 - `index.html`: home page, with progress for both subjects
 - `methods.html`: Methods 3&4 (probability, integration, differentiation), 63 lessons, 725 questions
-- `specialist.html`: Specialist 1&2, 63 lessons, 583 questions
+- `specialist.html`: Specialist 1&2, 81 lessons, 801 questions (lessons 64 to 81 are extra exam-style practice, one per chapter)
 
 Topics can be done in any order. **Continue** opens the first lesson you haven't finished, and the
 "Redo flagged questions" lessons collect every question you've marked *Got wrong / redo*.
@@ -17,6 +17,9 @@ Ticks are saved in your browser's `localStorage`, under the same keys the two ol
 (`sm12-planner-v1` and `mm34-planner-v1`). On the same web address (`m3gabraintin-c.github.io`) the
 old ticks show up here without doing anything. **Export progress** downloads one file holding both
 subjects; **Import progress** loads it, and also accepts files exported from the old sites.
+
+Extra Specialist practice lives in `src/specialist/extra.py`. Each question there can carry `chk` answer checks, which
+the Specialist build runs through SymPy; a wrong answer stops the build.
 
 Every question has a permanent `id` (in `src/specialist/week*.py` and `src/methods/d0*.js`), and its
 tick is saved against that id, not the lesson it sits in, so questions can move between lessons
