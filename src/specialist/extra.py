@@ -726,3 +726,86 @@ X.append(dict(ch=17, focus="Extra exam-style practice on Chapter 17: inverse cir
   chk=[("[1+cos(v) for v in (0,pi/2,pi,3*pi/2)]","[2,1,0,1]")],
   s=r"<p>a \(r=2,1,0,1\), giving \((2,0)\), \((0,1)\), the origin, and \((0,-1)\).</p><p>b \(r=1+\cos\theta\le2\), with equality at \(\theta=0\): greatest distance \(\boxed{2}\).</p><p>c Replacing \(\theta\) by \(-\theta\) gives the same \(r\), since \(\cos(-\theta)=\cos\theta\). So the point \([r,-\theta]\), the reflection of \([r,\theta]\) in the \(x\)-axis, is also on the curve.</p><p>d A cardioid with its cusp at the origin:</p>"+_card),
 ]))
+
+# ---------------- Chapter 18: Complex numbers ----------------
+X.append(dict(ch=18, focus="Extra exam-style practice on Chapter 18: arithmetic with complex numbers, conjugates, quadratic and polynomial equations, polar form, and regions of the complex plane.", qs=[
+ dict(id="d78q1",sec="18B",kind="drill",tech="TF",q=r"Let \(z=3-2i\) and \(w=1+4i\). Find, in the form \(a+bi\):",parts=[r"\(z+w\)",r"\(zw\)",r"\(\dfrac zw\)"],
+  chk=[("expand((3-2*I)*(1+4*I))","11+10*I"),("simplify((3-2*I)/(1+4*I))","(-5-14*I)/17")],
+  s=A(r"\text{a}\quad z+w&=\boxed{4+2i}",r"\text{b}\quad zw&=3+12i-2i-8i^2=\boxed{11+10i}",r"\text{c}\quad\frac zw&=\frac{(3-2i)(1-4i)}{1+16}=\frac{3-12i-2i-8}{17}=\boxed{-\tfrac5{17}-\tfrac{14}{17}i}")),
+ dict(id="d78q2",sec="18A",kind="drill",tech="TF",q=r"Powers of \(i\) and conjugates.",parts=[r"Simplify \(i^{2027}\).",r"Find \(z\) such that \(z+2\bar z=6-4i\)."],
+  chk=[("I**2027","-I"),("(2+4*I)+2*(2-4*I)","6-4*I")],
+  s=A(r"\text{a}\quad2027&=4\times506+3\Rightarrow i^{2027}=i^3=\boxed{-i}",r"\text{b}\quad z=a+bi:\ (a+bi)+2(a-bi)&=3a-bi=6-4i",r"a=2,\ b&=4\Rightarrow\boxed{z=2+4i}")),
+ dict(id="d78q3",sec="18C",kind="drill",tech="TF",q=r"Argand diagrams.",parts=[r"Find \(|3-4i|\) and \(|(3-4i)^2|\).",r"Plot \(z=1+2i\), \(iz\) and \(i^2z\). What does multiplying by \(i\) do?"],
+  chk=[("abs(3-4*I)","5"),("abs((3-4*I)**2)","25"),("expand(I*(1+2*I))","-2+I")],
+  s=A(r"\text{a}\quad|3-4i|&=\sqrt{9+16}=\boxed{5},\quad|(3-4i)^2|=5^2=\boxed{25}")+
+   r"<p>b \(iz=-2+i\) and \(i^2z=-1-2i\). Each multiplication by \(i\) rotates the point \(90^\circ\) anticlockwise about the origin.</p>"),
+ dict(id="d78q4",sec="18D",kind="drill",tech="TF",q=r"Solve over \(\mathbb C\).",parts=[r"\(z^2-4z+13=0\)",r"\(z^2+9=0\)"],
+  chk=[("expand((2+3*I)**2-4*(2+3*I)+13)","0")],
+  s=A(r"\text{a}\quad z&=\frac{4\pm\sqrt{16-52}}2=\frac{4\pm6i}2=\boxed{2\pm3i}",r"\text{b}\quad(z+3i)(z-3i)&=0\Rightarrow\boxed{z=\pm3i}")),
+ dict(id="d78q5",sec="18E",kind="drill",tech="TF",q=r"Polynomial equations.",parts=[r"Solve \(z^3-3z^2+4z-12=0\).",r"Given that \(1+i\) is a root of \(z^3-4z^2+6z-4=0\), find the other roots."],
+  chk=[("expand((z-3)*(z**2+4))".replace("z","x"),"x**3-3*x**2+4*x-12"),("expand((x**2-2*x+2)*(x-2))","x**3-4*x**2+6*x-4")],
+  s=A(r"\text{a}\quad z^2(z-3)+4(z-3)&=(z-3)(z^2+4)=0",r"&\boxed{z=3,\ \pm2i}")+
+   r"<p>b Real coefficients, so \(1-i\) is also a root, giving the factor \((z-1)^2+1=z^2-2z+2\).</p>"+A(r"z^3-4z^2+6z-4&=(z^2-2z+2)(z-2)",r"&\boxed{z=1\pm i,\ 2}")),
+ dict(id="d78q6",sec="18F",kind="drill",tech="TF",q=r"Polar form.",parts=[r"Write \(-1+\sqrt3i\) in polar form.",r"Use polar form to find \((1+i)^8\)."],
+  chk=[("abs(-1+sqrt(3)*I)","2"),("arg(-1+sqrt(3)*I)","2*pi/3"),("expand((1+I)**8)","16")],
+  s=A(r"\text{a}\quad r&=\sqrt{1+3}=2,\ \theta=\pi-\tfrac\pi3=\tfrac{2\pi}3\Rightarrow\boxed{2\operatorname{cis}\tfrac{2\pi}3}",r"\text{b}\quad(1+i)^8&=\left(\sqrt2\operatorname{cis}\tfrac\pi4\right)^8=16\operatorname{cis}2\pi=\boxed{16}")),
+ dict(id="d78q7",sec="18F",kind="drill",tech="TF",q=r"Let \(z=2\operatorname{cis}\tfrac\pi3\) and \(w=3\operatorname{cis}\tfrac\pi6\). Find \(zw\) and \(\dfrac zw\) in polar form, and write \(zw\) in Cartesian form.",
+  chk=[("simplify(2*exp(I*pi/3)*3*exp(I*pi/6))","6*I")],
+  s=A(r"zw&=6\operatorname{cis}\left(\tfrac\pi3+\tfrac\pi6\right)=\boxed{6\operatorname{cis}\tfrac\pi2}=\boxed{6i}",r"\frac zw&=\boxed{\tfrac23\operatorname{cis}\tfrac\pi6}")),
+ dict(id="d78q8",sec="18G",kind="drill",tech="TF",q=r"Describe each subset of the complex plane.",parts=[r"\(\{z:|z-2i|=3\}\)",r"\(\{z:\operatorname{Re}(z)\ge1\}\)",r"\(\{z:|z-1|=|z+i|\}\)"],
+  chk=[("expand((x-1)**2+y**2-(x**2+(y+1)**2))","-2*x-2*y")],
+  s=r"<p>a The circle with centre \(2i\), that is \((0,2)\), and radius 3.</p><p>b The vertical line \(x=1\) and every point to its right.</p>"+
+   A(r"\text{c}\quad(x-1)^2+y^2&=x^2+(y+1)^2\Rightarrow-2x=2y\Rightarrow\boxed{y=-x}")+r"<p>the perpendicular bisector of the points \(1\) and \(-i\).</p>"),
+ dict(id="d78q9",sec="Mixed",kind="mc",tech="TF",q=r"The conjugate of \(\dfrac{2+i}{1-i}\) is",opts=[r"\(\dfrac{1+3i}{2}\)",r"\(\dfrac{1-3i}{2}\)",r"\(\dfrac{3-i}{2}\)",r"\(\dfrac{3+i}{2}\)",r"\(1-3i\)"],chk=[("conjugate(simplify((2+I)/(1-I)))","(1-3*I)/2")],
+  s=A(r"\frac{(2+i)(1+i)}{2}&=\frac{1+3i}2\Rightarrow\text{conjugate }\frac{1-3i}2")+r"<p>\(\boxed{\text{B}}\)</p>"),
+ dict(id="d78q10",sec="Mixed",kind="mc",tech="TF",q=r"\(\operatorname{Arg}(-2-2i)\) equals",opts=[r"\(\tfrac\pi4\)",r"\(\tfrac{3\pi}4\)",r"\(-\tfrac\pi4\)",r"\(-\tfrac{3\pi}4\)",r"\(\tfrac{5\pi}4\)"],chk=[("arg(-2-2*I)","-3*pi/4")],
+  s=r"<p>Quadrant 3, principal argument in \((-\pi,\pi]\): \(-\tfrac{3\pi}4\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d78q11",sec="Mixed",kind="mc",tech="TF",q=r"A quadratic with real coefficients has \(2-i\) as a root. The quadratic could be",opts=[r"\(z^2-4z+3\)",r"\(z^2+4z+5\)",r"\(z^2-4z+5\)",r"\(z^2-2z+5\)",r"\(z^2+5\)"],chk=[("expand((x-(2-I))*(x-(2+I)))","x**2-4*x+5")],
+  s=A(r"(z-(2-i))(z-(2+i))&=(z-2)^2+1=z^2-4z+5")+r"<p>\(\boxed{\text{C}}\)</p>"),
+ dict(id="d78q12",sec="Mixed",kind="ext",tech="TF",min=16,q=r"Let \(P(z)=z^4+4\).",parts=[r"Show that \(z=1+i\) is a root.",r"Find all four roots.",r"Factorise \(P(z)\) into two real quadratic factors.",r"The roots are plotted on an Argand diagram. Find the area of the shape they form."],
+  chk=[("expand((1+I)**4+4)","0"),("expand((x**2-2*x+2)*(x**2+2*x+2))","x**4+4")],
+  s=A(r"\text{a}\quad(1+i)^2&=2i,\quad(1+i)^4=(2i)^2=-4\Rightarrow P(1+i)=0")+
+   r"<p>b Real coefficients give \(1-i\). Also \(P(-z)=P(z)\), so \(-1\pm i\) are roots: \(\boxed{\pm1\pm i}\).</p>"+
+   A(r"\text{c}\quad P(z)&=\boxed{(z^2-2z+2)(z^2+2z+2)}")+r"<p>d A square with vertices \((\pm1,\pm1)\), side 2: area \(\boxed{4}\).</p>"),
+]))
+
+# ---------------- Chapter 20: Transformations of the plane ----------------
+X.append(dict(ch=20, focus="Extra exam-style practice on Chapter 20: matrices of linear and geometric transformations, rotations and reflections, compositions, inverses, images of graphs, and area.", qs=[
+ dict(id="d79q1",sec="20A",kind="drill",tech="TF",q=r"A linear transformation maps \((1,0)\) to \((2,1)\) and \((0,1)\) to \((-1,3)\).",parts=[r"Write its matrix.",r"Find the image of \((3,2)\)."],
+  chk=[("Matrix([[2,-1],[1,3]])*Matrix([3,2])","Matrix([4,9])")],
+  s=A(r"\text{a}\quad T&=\boxed{"+M([[2,-1],[1,3]])+"}&&\text{images of the basis vectors are the columns}",r"\text{b}\quad T"+M([[3],[2]])+"&="+M([[4],[9]])+r"\Rightarrow\boxed{(4,9)}")),
+ dict(id="d79q2",sec="20B",kind="drill",tech="TF",q=r"Write the matrix of each transformation.",parts=[r"Reflection in the line \(y=x\).",r"Dilation of factor 3 from the \(y\)-axis.",r"Shear of factor 2 parallel to the \(x\)-axis."],
+  s=A(r"\text{a}&\ \boxed{"+M([[0,1],[1,0]])+"}",r"\text{b}&\ \boxed{"+M([[3,0],[0,1]])+"}&&x\text{ values are tripled}",r"\text{c}&\ \boxed{"+M([[1,2],[0,1]])+"}&&(x,y)\to(x+2y,y)")),
+ dict(id="d79q3",sec="20C",kind="drill",tech="TF",q=r"Rotations and reflections.",parts=[r"Write the matrix of the rotation of \(60^\circ\) anticlockwise about the origin, and find the image of \((2,0)\).",r"Write the matrix of the reflection in the line \(y=\tfrac{x}{\sqrt3}\)."],
+  chk=[("Matrix([[cos(pi/3),-sin(pi/3)],[sin(pi/3),cos(pi/3)]])*Matrix([2,0])","Matrix([1,sqrt(3)])")],
+  s=A(r"\text{a}\quad R&="+M([[r"\tfrac12",r"-\tfrac{\sqrt3}2"],[r"\tfrac{\sqrt3}2",r"\tfrac12"]])+r",\quad R"+M([[2],[0]])+"="+M([[1],[r"\sqrt3"]])+r"\Rightarrow\boxed{(1,\sqrt3)}",
+     r"\text{b}\quad\text{line at }30^\circ:\ &"+M([[r"\cos60^\circ",r"\sin60^\circ"],[r"\sin60^\circ",r"-\cos60^\circ"]])+"="+r"\boxed{"+M([[r"\tfrac12",r"\tfrac{\sqrt3}2"],[r"\tfrac{\sqrt3}2",r"-\tfrac12"]])+"}")),
+ dict(id="d79q4",sec="20D",kind="drill",tech="TF",q=r"A reflection in the \(x\)-axis is followed by a rotation of \(90^\circ\) anticlockwise about the origin. Find the matrix of the combined transformation and describe it as a single transformation.",
+  chk=[("Matrix([[0,-1],[1,0]])*Matrix([[1,0],[0,-1]])","Matrix([[0,1],[1,0]])")],
+  s=A(r"RF&="+M([[0,-1],[1,0]])+M([[1,0],[0,-1]])+"="+M([[0,1],[1,0]]))+r"<p>The rotation acts second, so it goes on the left. The result is \(\boxed{\text{reflection in }y=x}\).</p>"),
+ dict(id="d79q5",sec="20E",kind="drill",tech="TF",q=r"Let \(T="+M([[2,1],[1,1]])+r"\). Find \(T^{-1}\) and the point whose image under \(T\) is \((5,3)\).",
+  chk=[("Matrix([[2,1],[1,1]]).inv()*Matrix([5,3])","Matrix([2,1])")],
+  s=A(r"T^{-1}&="+M([[1,-1],[-1,2]]),r"T^{-1}"+M([[5],[3]])+"&="+M([[2],[1]])+r"\Rightarrow\boxed{(2,1)}")),
+ dict(id="d79q6",sec="20F",kind="drill",tech="TF",q=r"Images of graphs.",parts=[r"Find the image of the line \(y=2x+1\) under a dilation of factor 2 from the \(y\)-axis.",r"Find the image of \(y=x^2\) under \((x,y)\to(x+1,3y)\)."],
+  chk=[("2*(x/2)+1","x+1"),("3*(x-1)**2","3*(x-1)**2")],
+  s=A(r"\text{a}\quad x'=2x,\ y'=y&\Rightarrow x=\tfrac{x'}2",r"y'&=2\cdot\tfrac{x'}2+1\Rightarrow\boxed{y=x+1}",r"\text{b}\quad x=x'-1,\ y=\tfrac{y'}3&\Rightarrow\tfrac{y'}3=(x'-1)^2\Rightarrow\boxed{y=3(x-1)^2}")),
+ dict(id="d79q7",sec="20G",kind="drill",tech="TF",q=r"A triangle has area 5. Find the area of its image under \(T="+M([[3,1],[2,4]])+r"\).",chk=[("abs(Matrix([[3,1],[2,4]]).det())*5","50")],
+  s=A(r"\det T&=12-2=10",r"\text{area}&=|\det T|\times5=\boxed{50}")),
+ dict(id="d79q8",sec="20H",kind="drill",tech="TF",q=r"Find a transformation of the form \((x,y)\to(x+a,by+c)\) that maps the graph of \(y=x^2\) onto \(y=2(x-3)^2+1\).",
+  chk=[("2*((x+3)-3)**2+1","2*x**2+1")],
+  s=r"<p>Dilate by factor 2 from the \(x\)-axis, then translate 3 right and 1 up:</p>"+A(r"&\boxed{(x,y)\to(x+3,\ 2y+1)}",r"\text{check: }y'=2y+1&=2x^2+1=2(x'-3)^2+1")),
+ dict(id="d79q9",sec="Mixed",kind="mc",tech="TF",q=r"The determinant of the matrix of any reflection in a line through the origin is",opts=[r"\(-2\)",r"\(-1\)",r"\(0\)",r"\(1\)",r"\(2\)"],chk=[("Matrix([[cos(2*t),sin(2*t)],[sin(2*t),-cos(2*t)]]).det().simplify()","-1")],
+  s=r"<p>\(-\cos^22\theta-\sin^22\theta=-1\). Reflections keep area but reverse orientation. \(\boxed{\text{B}}\)</p>"),
+ dict(id="d79q10",sec="Mixed",kind="mc",tech="TF",q=r"The matrix "+r"\("+M([[0,-1],[1,0]])+r"\)"+" represents",opts=[r"a reflection in \(y=x\)",r"a rotation of \(90^\circ\) clockwise",r"a rotation of \(90^\circ\) anticlockwise",r"a rotation of \(180^\circ\)",r"a reflection in \(y=-x\)"],
+  s=r"<p>\((1,0)\to(0,1)\) and \((0,1)\to(-1,0)\): a quarter turn anticlockwise. \(\boxed{\text{C}}\)</p>"),
+ dict(id="d79q11",sec="Mixed",kind="mc",tech="TF",q=r"The unit square is transformed by "+r"\("+M([[2,0],[0,3]])+r"\)"+". The area of the image is",opts=[r"\(1\)",r"\(5\)",r"\(6\)",r"\(9\)",r"\(13\)"],chk=[("Matrix([[2,0],[0,3]]).det()","6")],
+  s=r"<p>\(|\det|\times1=6\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d79q12",sec="Mixed",kind="ext",tech="TF",min=16,q=r"Let \(R(\theta)="+M([[r"\cos\theta",r"-\sin\theta"],[r"\sin\theta",r"\cos\theta"]])+r"\) be the rotation by \(\theta\) anticlockwise about the origin.",
+  parts=[r"Show that \(R(\alpha)R(\beta)=R(\alpha+\beta)\).",r"Hence find \(R\!\left(\tfrac\pi3\right)^3\) and describe it.",r"Find the smallest \(n\in\mathbb N\) with \(R\!\left(\tfrac{2\pi}5\right)^n=I\).",r"Show that \(\det R(\theta)=1\) and explain what this means for areas."],
+  chk=[("simplify(Matrix([[cos(a),-sin(a)],[sin(a),cos(a)]])*Matrix([[cos(b),-sin(b)],[sin(b),cos(b)]])-Matrix([[cos(a+b),-sin(a+b)],[sin(a+b),cos(a+b)]]))","zeros(2,2)"),("Matrix([[cos(pi/3),-sin(pi/3)],[sin(pi/3),cos(pi/3)]])**3","-eye(2)")],
+  s=A(r"\text{a}\quad R(\alpha)R(\beta)&="+M([[r"\cos\alpha\cos\beta-\sin\alpha\sin\beta",r"-(\sin\alpha\cos\beta+\cos\alpha\sin\beta)"],[r"\sin\alpha\cos\beta+\cos\alpha\sin\beta",r"\cos\alpha\cos\beta-\sin\alpha\sin\beta"]]),
+     r"&="+M([[r"\cos(\alpha+\beta)",r"-\sin(\alpha+\beta)"],[r"\sin(\alpha+\beta)",r"\cos(\alpha+\beta)"]])+r"=R(\alpha+\beta)",
+     r"\text{b}\quad R\!\left(\tfrac\pi3\right)^3&=R(\pi)="+r"\boxed{"+M([[-1,0],[0,-1]])+"}")+r"<p>a half-turn about the origin.</p>"+
+   r"<p>c \(R\!\left(\tfrac{2\pi}5\right)^n=R\!\left(\tfrac{2\pi n}5\right)=I\) first when \(\tfrac{2\pi n}5=2\pi\): \(\boxed{n=5}\).</p>"+
+   r"<p>d \(\det R=\cos^2\theta+\sin^2\theta=1\). Rotations keep every area the same (and keep orientation).</p>"),
+]))
