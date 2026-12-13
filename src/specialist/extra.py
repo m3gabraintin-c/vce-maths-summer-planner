@@ -1290,3 +1290,75 @@ X.append(dict(ch=12, focus="Second extra set for Chapter 12: graphs from adjacen
    r"<p>c Repeat the shortest path from A to C. Options: AC \(=7\), ABC \(=9\), ADC \(=9\). Repeat \(\boxed{AC}\); route length \(25+7=\boxed{32\text{ km}}\).</p>"+
    r"<p>d An Euler trail from A to C uses every street once: \(\boxed{25\text{ km}}\).</p>"),
 ]))
+
+# ---------------- Chapter 14, set 2 ----------------
+X.append(dict(ch=14, focus="Second extra set for Chapter 14: distributions with unknowns, linear changes, sums versus multiples of random variables, Bernoulli variables, sampling methods, sample-size calculations and a raffle.", qs=[
+ dict(id="d92q1",sec="14A",kind="drill",tech="TF",q=r"\(\Pr(X=x)=\dfrac{5-x}{10}\) for \(x=1,2,3,4\).",parts=[r"Check that this is a probability distribution.",r"Find \(\mathrm E(X)\) and \(\mathrm{Var}(X)\)."],
+  chk=[("summation((5-x)/10,(x,1,4))","1"),("summation(x*(5-x)/10,(x,1,4))","2"),("summation(x**2*(5-x)/10,(x,1,4))-4","1")],
+  s=r"<p>a Probabilities \(0.4,0.3,0.2,0.1\): all in \([0,1]\), total 1.</p>"+A(r"\text{b}\quad\mathrm E(X)&=0.4+0.6+0.6+0.4=\boxed{2}",r"\mathrm E(X^2)&=0.4+1.2+1.8+1.6=5,\quad\mathrm{Var}(X)=5-4=\boxed{1}")),
+ dict(id="d92q2",sec="14A",kind="drill",tech="TF",q=r"\(X\) takes values 0, 1, 2 with probabilities \(a\), \(b\), 0.3, and \(\mathrm E(X)=1.1\). Find \(a\), \(b\) and \(\mathrm{Var}(X)\).",chk=[("0.5+2*0.3","1.1"),("0.5+4*0.3-1.1**2","0.49")],
+  s=A(r"b+0.6&=1.1\Rightarrow b=0.5,\quad a=1-0.5-0.3=0.2",r"\mathrm E(X^2)&=0.5+1.2=1.7,\quad\mathrm{Var}(X)=1.7-1.21=\boxed{0.49}")+r"<p>\(\boxed{a=0.2,\ b=0.5}\)</p>"),
+ dict(id="d92q3",sec="14A",kind="drill",tech="TF",q=r"With \(X\) as in question 1, let \(Y=10-2X\). Find \(\mathrm E(Y)\) and \(\mathrm{sd}(Y)\).",chk=[("10-2*2","6"),("sqrt(4*1)","2")],
+  s=A(r"\mathrm E(Y)&=10-2(2)=\boxed{6}",r"\mathrm{Var}(Y)&=(-2)^2(1)=4\Rightarrow\mathrm{sd}(Y)=\boxed{2}")),
+ dict(id="d92q4",sec="14B",kind="worded",tech="TF",q=r"\(X_1,X_2,X_3\) are independent, each with mean 2 and variance 1. Compare the mean and variance of \(S=X_1+X_2+X_3\) with those of \(T=3X_1\), and explain the difference.",chk=[("3*1","3"),("9*1","9")],
+  s=A(r"\mathrm E(S)&=6,\ \mathrm{Var}(S)=3",r"\mathrm E(T)&=6,\ \mathrm{Var}(T)=9")+r"<p>Same mean, but \(T\) varies more: one result tripled swings all the way, while three independent results partly cancel each other's highs and lows.</p>"),
+ dict(id="d92q5",sec="14B",kind="drill",tech="TF",q=r"\(X\) is the number of heads when two fair coins are tossed.",parts=[r"Give the distribution of \(X\) and find \(\mathrm E(X)\), \(\mathrm{Var}(X)\).",r"Two such experiments are done independently and \(S\) is the total number of heads. Find \(\mathrm E(S)\) and \(\mathrm{Var}(S)\)."],
+  chk=[("Rational(1,2)+2*Rational(1,4)","1"),("Rational(1,2)+4*Rational(1,4)-1","Rational(1,2)")],
+  s=r"<p>a \(\Pr(X=0,1,2)=\tfrac14,\tfrac12,\tfrac14\); \(\mathrm E(X)=\boxed{1}\), \(\mathrm{Var}(X)=\tfrac32-1=\boxed{\tfrac12}\).</p><p>b \(\mathrm E(S)=\boxed{2}\), \(\mathrm{Var}(S)=\boxed{1}\).</p>"),
+ dict(id="d92q6",sec="14A",kind="worded",tech="TF",q=r"A trial succeeds with probability \(p\); \(X=1\) for success and 0 for failure. Find \(\mathrm E(X)\) and \(\mathrm{Var}(X)\), and find the value of \(p\) that makes the variance largest.",chk=[("expand(p*(1-p))","p-p**2")],
+  s=A(r"\mathrm E(X)&=\boxed{p},\quad\mathrm E(X^2)=p",r"\mathrm{Var}(X)&=p-p^2=\boxed{p(1-p)}=\tfrac14-\left(p-\tfrac12\right)^2")+r"<p>Largest when \(\boxed{p=\tfrac12}\) (variance \(\tfrac14\)).</p>"),
+ dict(id="d92q7",sec="14C",kind="worded",tech="TF",q=r"A school of 900 students (300 in each of Years 10, 11 and 12) wants a sample of 60. Describe how to take a simple random sample, a stratified sample, and a systematic sample.",
+  s=r"<p>Simple random: number the students 1 to 900 and use a random number generator to pick 60 different numbers.</p><p>Stratified: randomly pick 20 from each year level, in proportion to the 300 in each.</p><p>Systematic: from the roll, pick a random start between 1 and 15, then every 15th student (\(900\div60=15\)).</p>"),
+ dict(id="d92q8",sec="14D",kind="drill",tech="TF",q=r"A population has standard deviation 15. What is the smallest sample size \(n\) with \(\mathrm{sd}(\bar X)\le2\)?",chk=[("ceiling(Rational(15,2)**2)","57")],
+  s=A(r"\frac{15}{\sqrt n}&\le2\Rightarrow\sqrt n\ge7.5\Rightarrow n\ge56.25")+r"<p>\(\boxed{n=57}\)</p>"),
+ dict(id="d92q9",sec="14D",kind="drill",tech="TF",q=r"A fair die is rolled 4 times and the mean \(\bar X\) of the four results is recorded. One roll has mean 3.5 and variance \(\tfrac{35}{12}\). Find \(\mathrm E(\bar X)\) and \(\mathrm{sd}(\bar X)\), to three decimal places.",chk=[("sqrt(Rational(35,12))/2","0.854")],
+  s=A(r"\mathrm E(\bar X)&=\boxed{3.5}",r"\mathrm{sd}(\bar X)&=\frac{\sqrt{35/12}}{\sqrt4}\approx\boxed{0.854}")),
+ dict(id="d92q10",sec="Mixed",kind="mc",tech="TF",q=r"\(\Pr(X=0)=0.7\) and \(\Pr(X=10)=0.3\). \(\mathrm E(X)\) equals",opts=[r"\(0.3\)",r"\(3\)",r"\(5\)",r"\(7\)",r"\(10\)"],chk=[("10*0.3","3")],
+  s=r"<p>\(10\times0.3=3\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d92q11",sec="Mixed",kind="mc",tech="TF",q=r"If \(\mathrm{Var}(X)=9\), then \(\mathrm{sd}(3X-1)\) equals",opts=[r"\(3\)",r"\(8\)",r"\(9\)",r"\(26\)",r"\(81\)"],chk=[("3*3","9")],
+  s=r"<p>\(\mathrm{sd}=|3|\times3=9\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d92q12",sec="Mixed",kind="ext",tech="CAS",min=18,q=r"A raffle sells 500 tickets at $5. There is one $1000 prize, two $200 prizes and five $50 prizes. Let \(G\) be the net gain from buying one ticket.",
+  parts=[r"Give the probability distribution of \(G\).",r"Find \(\mathrm E(G)\) and interpret it.",r"Find \(\mathrm{sd}(G)\), to the nearest cent.",r"Find the organiser's expected profit if all tickets are sold."],
+  chk=[("Rational(995+2*195+5*45-492*5,500)","-1.70"),("sqrt(Rational(995**2+2*195**2+5*45**2+492*25,500)-Rational(17,10)**2)","46.63"),("500*5-1000-400-250","850")],
+  s=r"<p>a \(G=995,\ 195,\ 45,\ -5\) with probabilities \(\tfrac1{500},\tfrac2{500},\tfrac5{500},\tfrac{492}{500}\).</p>"+
+   A(r"\text{b}\quad\mathrm E(G)&=\frac{995+390+225-2460}{500}=\boxed{-\$1.70}")+r"<p>On average a ticket loses $1.70.</p>"+
+   A(r"\text{c}\quad\mathrm E(G^2)&=\frac{995^2+2(195^2)+5(45^2)+492(25)}{500}=2177",r"\mathrm{sd}(G)&=\sqrt{2177-1.7^2}\approx\boxed{\$46.63}",r"\text{d}\quad2500-(1000+400+250)&=\boxed{\$850}")+r"<p>(Equivalently \(500\times1.70\).)</p>"),
+]))
+
+# ---------------- Chapter 15, set 2 ----------------
+X.append(dict(ch=15, focus="Second extra set for Chapter 15: trigonometric equations in degrees, both ambiguous-case triangles, parallelogram diagonals, chords, bearings between ships, depression and a pyramid.", qs=[
+ dict(id="d93q1",sec="15A",kind="drill",tech="TF",q=r"Solve for \(\theta\in[0^\circ,360^\circ]\).",parts=[r"\(\sin\theta=-\tfrac{\sqrt3}2\)",r"\(\tan\theta=-1\)"],
+  chk=[("[sin(rad(v)) for v in (240,300)]","[-sqrt(3)/2,-sqrt(3)/2]"),("[tan(rad(v)) for v in (135,315)]","[-1,-1]")],
+  s=A(r"\text{a}\quad\text{reference }60^\circ,\ \text{quadrants 3, 4}&\Rightarrow\boxed{240^\circ,\ 300^\circ}",r"\text{b}\quad\text{reference }45^\circ,\ \text{quadrants 2, 4}&\Rightarrow\boxed{135^\circ,\ 315^\circ}")),
+ dict(id="d93q2",sec="15B",kind="drill",tech="CAS",q=r"In triangle \(ABC\), \(A=50^\circ\), \(a=10\) and \(b=12\). Find both possible triangles: give \(B\), \(C\) and \(c\) for each, to one and two decimal places.",
+  chk=[("deg(asin(12*sin(rad(50))/10))","66.8"),("10*sin(rad(180-50-deg(asin(12*sin(rad(50))/10))))/sin(rad(50))","11.65"),("10*sin(rad(deg(asin(12*sin(rad(50))/10))-50))/sin(rad(50))","3.78")],
+  s=A(r"\sin B&=\frac{12\sin50^\circ}{10}\approx0.919",r"B_1&\approx66.8^\circ,\ C_1\approx63.2^\circ,\ c_1=\frac{10\sin C_1}{\sin50^\circ}\approx\boxed{11.65}",r"B_2&\approx113.2^\circ,\ C_2\approx16.8^\circ,\ c_2\approx\boxed{3.78}")),
+ dict(id="d93q3",sec="15C",kind="drill",tech="TF",q=r"A parallelogram has sides 8 cm and 5 cm with an angle of \(60^\circ\) between them. Find the exact lengths of its diagonals.",
+  chk=[("sqrt(64+25-80*cos(pi/3))","7"),("sqrt(64+25+80*cos(pi/3))","sqrt(129)")],
+  s=A(r"d_1^2&=64+25-2(8)(5)\cos60^\circ=49\Rightarrow\boxed{d_1=7}",r"d_2^2&=64+25-2(8)(5)\cos120^\circ=129\Rightarrow\boxed{d_2=\sqrt{129}}")),
+ dict(id="d93q4",sec="15C",kind="drill",tech="TF",q=r"A triangle has sides 7, 8 and 13. Find its largest angle exactly.",chk=[("(49+64-169)/Rational(112)","-Rational(1,2)")],
+  s=A(r"\cos\theta&=\frac{7^2+8^2-13^2}{2(7)(8)}=-\frac{56}{112}=-\frac12",r"\theta&=\boxed{120^\circ}&&\text{opposite the longest side}")),
+ dict(id="d93q5",sec="15D",kind="drill",tech="TF",q=r"Find the exact area of the triangle in question 4.",chk=[("Rational(1,2)*7*8*sin(2*pi/3)","14*sqrt(3)")],
+  s=A(r"\tfrac12(7)(8)\sin120^\circ&=28\times\tfrac{\sqrt3}2=\boxed{14\sqrt3}")),
+ dict(id="d93q6",sec="15E",kind="drill",tech="TF",q=r"A circle has radius 12 cm. A chord subtends an angle of \(100^\circ\) at the centre.",parts=[r"Find the length of the chord, to two decimal places.",r"Find the length of the minor arc, to two decimal places."],
+  chk=[("24*sin(rad(50))","18.39"),("12*100*pi/180","20.94")],
+  s=A(r"\text{a}\quad2(12)\sin50^\circ&\approx\boxed{18.39\text{ cm}}",r"\text{b}\quad12\times\frac{100\pi}{180}&\approx\boxed{20.94\text{ cm}}")),
+ dict(id="d93q7",sec="15F",kind="worded",tech="CAS",q=r"Two ships leave a port at the same time. Ship A sails at 15 km/h on a bearing of 040°, ship B at 20 km/h on a bearing of 130°.",parts=[r"How far apart are they after 2 hours?",r"Find the bearing of B from A, to the nearest degree."],
+  chk=[("sqrt(30**2+40**2)","50"),("round(deg(atan2(40*sin(rad(130))-30*sin(rad(40)),40*cos(rad(130))-30*cos(rad(40)))))","167")],
+  s=r"<p>a The bearings differ by \(90^\circ\), so the distances 30 km and 40 km are at right angles: \(\sqrt{30^2+40^2}=\boxed{50\text{ km}}\).</p>"+
+   A(r"\text{b}\quad A&=(30\sin40^\circ,\ 30\cos40^\circ)\approx(19.28,\ 22.98)",r"B&=(40\sin130^\circ,\ 40\cos130^\circ)\approx(30.64,\ -25.71)",r"\overrightarrow{AB}&\approx(11.36,\ -48.69)\Rightarrow180^\circ-\tan^{-1}\tfrac{11.36}{48.69}\approx\boxed{167^\circ}")),
+ dict(id="d93q8",sec="15F",kind="drill",tech="TF",q=r"From the top of an 80 m cliff, the angle of depression of a boat is \(25^\circ\). How far is the boat from the base of the cliff, to one decimal place?",chk=[("80/tan(rad(25))","171.6")],
+  s=A(r"\tan25^\circ&=\frac{80}{d}\Rightarrow d=\frac{80}{\tan25^\circ}\approx\boxed{171.6\text{ m}}")),
+ dict(id="d93q9",sec="15G",kind="drill",tech="TF",q=r"A square-based pyramid has base edge 10 m and its apex is 12 m directly above the centre of the base.",parts=[r"Find the length of a sloping edge, to two decimal places.",r"Find the angle between a triangular face and the base, to one decimal place."],
+  chk=[("sqrt(144+50)","13.93"),("deg(atan(Rational(12,5)))","67.4")],
+  s=A(r"\text{a}\quad\text{centre to corner}&=5\sqrt2,\quad\sqrt{12^2+50}=\sqrt{194}\approx\boxed{13.93\text{ m}}",r"\text{b}\quad\text{centre to edge midpoint}&=5,\quad\tan\theta=\tfrac{12}5\Rightarrow\theta\approx\boxed{67.4^\circ}")),
+ dict(id="d93q10",sec="Mixed",kind="mc",tech="TF",q=r"The solutions of \(\cos\theta=-0.5\) for \(\theta\in[0^\circ,360^\circ]\) are",opts=[r"\(60^\circ,\ 300^\circ\)",r"\(120^\circ,\ 240^\circ\)",r"\(120^\circ,\ 300^\circ\)",r"\(150^\circ,\ 210^\circ\)",r"\(240^\circ,\ 300^\circ\)"],
+  s=r"<p>Cosine is negative in quadrants 2 and 3, reference \(60^\circ\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d93q11",sec="Mixed",kind="mc",tech="TF",q=r"A sector of a circle of radius 6 has angle \(\tfrac\pi3\). Its area is",opts=[r"\(2\pi\)",r"\(3\pi\)",r"\(6\pi\)",r"\(12\pi\)",r"\(36\pi\)"],chk=[("Rational(1,2)*36*pi/3","6*pi")],
+  s=r"<p>\(\tfrac12(36)\tfrac\pi3=6\pi\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d93q12",sec="Mixed",kind="ext",tech="TF",min=16,q=r"A hiker walks 8 km from P on a bearing of 030° to Q, then 5 km on a bearing of 120° to R.",
+  parts=[r"Show that \(\angle PQR=90^\circ\).",r"Find the distance PR, to two decimal places.",r"Find the bearing of R from P, to the nearest degree.",r"Find the area of triangle PQR."],
+  chk=[("sqrt(89)","9.43"),("round(30+deg(atan(Rational(5,8))))","62"),("Rational(1,2)*8*5","20")],
+  s=r"<p>a At Q the bearing back to P is 210°; the next leg is 120°. The angle between them is \(210^\circ-120^\circ=90^\circ\).</p>"+
+   A(r"\text{b}\quad PR&=\sqrt{8^2+5^2}=\sqrt{89}\approx\boxed{9.43\text{ km}}",r"\text{c}\quad\angle QPR&=\tan^{-1}\tfrac58\approx32.0^\circ\Rightarrow30^\circ+32^\circ=\boxed{062^\circ}",r"\text{d}\quad\tfrac12(8)(5)&=\boxed{20\text{ km}^2}")),
+]))
