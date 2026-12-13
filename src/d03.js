@@ -1,4 +1,4 @@
-D({d:15,type:"learn",ch:3,secs:["3A","3B"],focus:"Read the graph of f' from the graph of f (and back again), and decide when a function, including a hybrid function, is continuous and differentiable.",
+D({d:47,type:"learn",ch:3,secs:["3A","3B"],focus:"Read the graph of f' from the graph of f (and back again), and decide when a function, including a hybrid function, is continuous and differentiable.",
 summary:String.raw`<ul>
 <li><b>From \(f\) to \(f'\)</b> (3A): stationary points of \(f\) become \(x\)-intercepts of \(f'\). Where \(f\) is increasing, \(f'\) is above the axis; decreasing, below. Points of inflection of \(f\) become turning points of \(f'\). A polynomial's derivative has degree one lower.</li>
 <li><b>From \(f'\) to \(f\)</b>: an \(x\)-intercept where \(f'\) changes \(+\to-\) is a local max of \(f\); \(-\to+\) a local min; a touch (no sign change) is a stationary inflection.</li>
@@ -25,7 +25,7 @@ qs:[{sec:"3A",kind:"worded",tech:"TF",q:String.raw`Let \(f(x)=x^2(x-3)\). Descri
 {sec:"3B",kind:"mc",tech:"TF",q:String.raw`Which function is continuous but not differentiable at \(x=0\)?`,opts:[String.raw`\(x^2\)`,String.raw`\(\dfrac1x\)`,String.raw`\(|x|\)`,String.raw`\(e^x\)`,String.raw`\(\sin x\)`],s:String.raw`<p>\(\boxed{\text{C}}\)</p>`},
 {sec:"3B",kind:"worded",tech:"CAS",q:String.raw`Let \(f(x)=\begin{cases}e^{kx},&x\le0\\x^2+mx+1,&x\gt 0\end{cases}\).`,parts:[String.raw`Show that \(f\) is continuous at \(0\) for every \(k\) and \(m\).`,String.raw`Find the condition on \(k\) and \(m\) for \(f\) to be differentiable at \(0\).`,String.raw`If also \(f\) has a stationary point at \(x=2\), find \(k\) and \(m\).`],s:String.raw`\[\begin{aligned}\text{a}\quad&e^0=1=0+0+1\\\text{b}\quad&ke^{0}=k,\ 2(0)+m=m\Rightarrow\boxed{k=m}\\\text{c}\quad&2(2)+m=0\Rightarrow m=-4\\&\boxed{k=m=-4}\end{aligned}\]`+MM(String.raw`Solve[{D[E^(k x), x] == D[x^2 + m x + 1, x] /. x -> 0, (2 x + m /. x -> 2) == 0}, {k, m}]`)}]});
 
-D({d:16,type:"learn",ch:3,secs:["3C","3D"],focus:"Work with families of functions that contain a parameter: stationary points in terms of k, how many solutions an equation has, and tangency conditions.",
+D({d:48,type:"learn",ch:3,secs:["3C","3D"],focus:"Work with families of functions that contain a parameter: stationary points in terms of k, how many solutions an equation has, and tangency conditions.",
 summary:String.raw`<ul>
 <li>A <b>parameter</b> (3C) such as \(k\) or \(a\) is a constant for each member of the family. Differentiate with respect to \(x\) and treat it like a number.</li>
 <li>Stationary points in terms of \(k\): solve \(f'(x)=0\) for \(x\) in terms of \(k\), then substitute back for \(y\).</li>
@@ -58,7 +58,7 @@ Length[NSolve[g[x] == 0.3, x, Reals]]`)},
 {sec:"3D",kind:"worded",tech:"CAS",q:String.raw`For \(k\gt 0\), find the values of \(k\) for which \(\log_e x=kx\) has exactly two solutions.`,s:String.raw`<p>From Q7, \(\log_e x-kx\) has maximum \(-\log_e k-1\). Two solutions need the maximum above \(0\):</p>\[\begin{aligned}-\log_e k-1&\gt 0\Rightarrow\log_e k\lt -1\\&\boxed{0\lt k\lt \tfrac1e}\end{aligned}\]`+MM(String.raw`Reduce[-Log[k] - 1 > 0 && k > 0, k]
 Length[NSolve[Log[x] == 0.2 x && x > 0, x]]`)}]});
 
-D({d:17,type:"review",ch:3,secs:[],focus:"Cumulative review of all differentiation (Parts 1 to 3) in exam style before integration begins.",est:110,
+D({d:49,type:"review",ch:3,secs:[],focus:"Cumulative review of all differentiation (Parts 1 to 3) in exam style before integration begins.",est:110,
 summary:String.raw`<p>Checklist: hybrid functions (continuity, then gradient); reading \(f'\) from \(f\); parameters and discriminants; counting solutions with local max and min values; tangency needs both value and gradient. Section A and the multiple choice are technology-free.</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> Let \(f(x)=\begin{cases}x^2-1,&x\lt 1\\\log_e x,&x\ge1\end{cases}\). Is \(f\) continuous at \(1\)? Differentiable?`,s:String.raw`<p>Values: \(0\) and \(0\), so continuous. Gradients: \(2x\to2\) and \(\frac1x\to1\), so not differentiable. \(\boxed{\text{Continuous, not differentiable}}\)</p>`},
 {sec:"Review",kind:"drill",tech:"TF",q:String.raw`Given \(f'(x)=x(x-2)^2\), find the \(x\)-values and nature of the stationary points of \(f\).`,s:String.raw`<p>Sign: \(-\) for \(x\lt 0\), \(+\) on \((0,2)\), \(+\) for \(x\gt 2\). \(\boxed{x=0\text{ min};\ x=2\text{ stationary inflection}}\)</p>`},
@@ -75,7 +75,7 @@ qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-f
 y[x_] := -x^3/4 + 3 x^2/2;
 MaxValue[{y'[x], 0 <= x <= 2}, x]`)}]});
 
-D({d:18,type:"learn",ch:4,secs:["4A","4B"],focus:"Start integration: reverse the power rule to antidifferentiate polynomials, roots and reciprocals, and handle linear brackets (ax + b)^n.",
+D({d:22,type:"learn",ch:4,secs:["4A","4B"],focus:"Start integration: reverse the power rule to antidifferentiate polynomials, roots and reciprocals, and handle linear brackets (ax + b)^n.",
 summary:String.raw`<ul>
 <li>An <b>antiderivative</b> of \(f\) is any \(F\) with \(F'(x)=f(x)\). All antiderivatives differ by a constant, so we write \(\displaystyle\int f(x)\,dx=F(x)+c\).</li>
 <li><b>Power rule in reverse</b> (4A): \(\displaystyle\int x^n\,dx=\frac{x^{n+1}}{n+1}+c\) for \(n\ne-1\). Add one to the power, divide by the new power.</li>
@@ -104,7 +104,7 @@ qs:[{sec:"4A",kind:"drill",tech:"TF",q:"Find each antiderivative.",parts:[String
 {sec:"4A",kind:"worded",tech:"CAS",q:String.raw`Use CAS to find \(\displaystyle\int(x^2-1)^3\,dx\), then confirm by expanding and integrating by hand.`,chk:["Integrate[(x^2-1)^3,x]","x^7/7-3x^5/5+x^3-x"],s:String.raw`\[\begin{aligned}(x^2-1)^3&=x^6-3x^4+3x^2-1\\\int&=\boxed{\tfrac{x^7}{7}-\tfrac{3x^5}{5}+x^3-x+c}\end{aligned}\]`+MM(String.raw`Expand[(x^2 - 1)^3]
 Integrate[(x^2 - 1)^3, x]`)}]});
 
-D({d:19,type:"learn",ch:4,secs:["4C","4D"],focus:"Antidifferentiate exponential, reciprocal and circular functions, and use a known point or condition to find the constant of integration.",
+D({d:23,type:"learn",ch:4,secs:["4C","4D"],focus:"Antidifferentiate exponential, reciprocal and circular functions, and use a known point or condition to find the constant of integration.",
 summary:String.raw`<ul>
 <li><b>Exponential</b> (4C): \(\int e^{kx}\,dx=\dfrac1ke^{kx}+c\).</li>
 <li><b>Reciprocal</b>: \(\int\dfrac1x\,dx=\log_e|x|+c\) (for \(x\gt 0\), \(\log_e x+c\)). This is the missing \(n=-1\) case of the power rule. Also \(\int\dfrac{1}{ax+b}\,dx=\dfrac1a\log_e|ax+b|+c\).</li>
@@ -133,7 +133,7 @@ qs:[{sec:"4C",kind:"drill",tech:"TF",q:"Find each antiderivative.",parts:[String
 {sec:"4D",kind:"worded",tech:"CAS",q:String.raw`Find \(f(x)\) if \(f'(x)=\dfrac{1}{x+1}+e^{-x}\), \(x\gt -1\), and \(f(0)=1\). Give \(f(2)\) exactly and to four decimal places.`,chk:["Log[3]-E^-2+2","2.9633"],s:String.raw`\[\begin{aligned}f(x)&=\log_e(x+1)-e^{-x}+c\\0-1+c&=1\Rightarrow c=2\\f(2)&=\boxed{\log_e3-e^{-2}+2\approx2.9633}\end{aligned}\]`+MM(String.raw`sol = DSolve[{f'[x] == 1/(x + 1) + E^-x, f[0] == 1}, f[x], x]
 {f[x] /. First[sol] /. x -> 2, N[f[x] /. First[sol] /. x -> 2]}`)}]});
 
-D({d:20,type:"learn",ch:4,secs:["4E","4F"],focus:"Use a derivative you are given to find an antiderivative you could not find directly (integration by recognition), and sketch the graph of an antiderivative from the graph of the function.",
+D({d:24,type:"learn",ch:4,secs:["4E","4F"],focus:"Use a derivative you are given to find an antiderivative you could not find directly (integration by recognition), and sketch the graph of an antiderivative from the graph of the function.",
 summary:String.raw`<ul>
 <li><b>Recognition</b> (4E): if \(\dfrac{d}{dx}F(x)=g(x)\), then \(\displaystyle\int g(x)\,dx=F(x)+c\). Exam questions say "differentiate \(\ldots\) and hence find \(\int\ldots\)".</li>
 <li>If the derivative is a <b>multiple</b> of what you need, divide: \(\frac{d}{dx}(x^2+1)^5=10x(x^2+1)^4\Rightarrow\int x(x^2+1)^4dx=\frac1{10}(x^2+1)^5+c\).</li>
@@ -161,7 +161,7 @@ qs:[{sec:"4E",kind:"worded",tech:"TF",q:String.raw`Differentiate \(xe^{2x}\) and
 {sec:"4E",kind:"worded",tech:"CAS",q:String.raw`Use CAS to differentiate \((x^2+2x+2)e^{-x}\), and hence find \(\int x^2e^{-x}\,dx\).`,chk:["Simplify[D[(x^2+2x+2)E^-x,x]]","-x^2 E^-x"],s:String.raw`\[\begin{aligned}\frac{d}{dx}\left[(x^2+2x+2)e^{-x}\right]&=(2x+2)e^{-x}-(x^2+2x+2)e^{-x}=-x^2e^{-x}\\&\boxed{\int x^2e^{-x}dx=-(x^2+2x+2)e^{-x}+c}\end{aligned}\]`+MM(String.raw`Simplify[D[(x^2 + 2 x + 2) E^-x, x]]
 Integrate[x^2 E^-x, x]`)}]});
 
-D({d:21,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across hybrid functions, parameters and antidifferentiation.",est:70,
+D({d:25,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across hybrid functions, parameters and antidifferentiation.",est:70,
 summary:String.raw`<p>Start with the flagged questions listed above. Then do the new set below; check each antiderivative by differentiating it.</p>`,examples:[],
 qs:[{sec:"3B",kind:"drill",tech:"TF",q:String.raw`Find \(k\) so that \(f(x)=\begin{cases}x^2+k,&x\lt 2\\3x,&x\ge2\end{cases}\) is continuous. Is it then differentiable at \(2\)?`,s:String.raw`<p>\(4+k=6\Rightarrow k=2\). Gradients: \(4\) and \(3\), so no. \(\boxed{k=2;\ \text{not differentiable}}\)</p>`},
 {sec:"3C",kind:"drill",tech:"TF",q:String.raw`Find the values of \(m\) for which \(y=mx\) meets \(y=x^2+1\) at two points.`,s:String.raw`\[\begin{aligned}x^2-mx+1&=0,\ \Delta=m^2-4\gt 0\\&\boxed{m\lt -2\text{ or }m\gt 2}\end{aligned}\]`},

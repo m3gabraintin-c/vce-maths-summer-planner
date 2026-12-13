@@ -1,4 +1,4 @@
-D({d:43,type:"learn",ch:9,secs:["9A","9B"],focus:"Meet the normal distribution: its bell shape, the 68–95–99.7% rule, and standardising to the standard normal Z.",
+D({d:15,type:"learn",ch:9,secs:["9A","9B"],focus:"Meet the normal distribution: its bell shape, the 68–95–99.7% rule, and standardising to the standard normal Z.",
 summary:String.raw`<ul>
 <li>Many measurements (heights, test scores, errors) follow a symmetric bell-shaped curve: the <b>normal distribution</b> \(X\sim N(\mu,\sigma^2)\), with mean \(\mu\) and standard deviation \(\sigma\). Note the second number is the <b>variance</b>.</li>
 <li>Its pdf is \(f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac12\left(\frac{x-\mu}\sigma\right)^2}\). You will not integrate it by hand; you need its shape and CAS.</li>
@@ -29,7 +29,7 @@ qs:[{sec:"9A",kind:"drill",tech:"TF",q:String.raw`\(X\sim N(50,4^2)\). Use the 6
 {sec:"9A",kind:"worded",tech:"CAS",q:String.raw`Use CAS to check the 68–95–99.7% rule: find \(\Pr(-k\lt Z\lt k)\) for \(k=1,2,3\) to four decimal places.`,chk:[["CDF[NormalDistribution[0,1],1]-CDF[NormalDistribution[0,1],-1]","0.6827"],["CDF[NormalDistribution[0,1],2]-CDF[NormalDistribution[0,1],-2]","0.9545"]],s:String.raw`<p>\(\boxed{0.6827,\ 0.9545,\ 0.9973}\)</p>`+MM(String.raw`z = NormalDistribution[0, 1];
 Table[N[CDF[z, k] - CDF[z, -k]], {k, 1, 3}]`)}]});
 
-D({d:44,type:"learn",ch:9,secs:["9C","9D"],focus:"Find normal probabilities with CAS, and work backwards: find a value for a given probability, or find an unknown mean or standard deviation.",
+D({d:16,type:"learn",ch:9,secs:["9C","9D"],focus:"Find normal probabilities with CAS, and work backwards: find a value for a given probability, or find an unknown mean or standard deviation.",
 summary:String.raw`<ul>
 <li><b>Probabilities</b> (9C): TI-Nspire <code>normCdf(lower, upper, μ, σ)</code>; ClassPad <code>normCDf</code>; Mathematica <code>CDF[NormalDistribution[μ,σ],x]</code> gives \(\Pr(X\le x)\). Use \(\pm\infty\) (or a very large number) for open ends.</li>
 <li>Note Mathematica and the calculators use \(\sigma\) (the sd), not \(\sigma^2\).</li>
@@ -62,7 +62,7 @@ Solve[{20 == m + InverseCDF[z, 0.1] s, 35 == m + InverseCDF[z, 0.8] s}, {m, s}]`
 {sec:"9C",kind:"mc",tech:"TF",q:String.raw`In Mathematica, \(\Pr(X\gt a)\) for \(X\sim N(\mu,\sigma^2)\) is`,opts:[String.raw`<code>CDF[NormalDistribution[μ,σ^2],a]</code>`,String.raw`<code>1-CDF[NormalDistribution[μ,σ],a]</code>`,String.raw`<code>CDF[NormalDistribution[μ,σ],a]</code>`,String.raw`<code>PDF[NormalDistribution[μ,σ],a]</code>`,String.raw`<code>InverseCDF[NormalDistribution[μ,σ],a]</code>`],s:String.raw`<p>\(\boxed{\text{B}}\)</p>`},
 {sec:"9D",kind:"worded",tech:"TF",q:String.raw`\(\Pr(Z\lt-1.645)=0.05\). \(X\sim N(\mu,\sigma^2)\) with \(\Pr(X\lt12)=0.05\) and \(\Pr(X\gt28)=0.05\). Find \(\mu\) and \(\sigma\).`,s:String.raw`<p>Symmetric: \(\mu=20\). \(28=20+1.645\sigma\Rightarrow\sigma=\frac{8}{1.645}\approx\boxed{4.86}\).</p>`}]});
 
-D({d:45,type:"learn",ch:10,secs:["10A","10B"],focus:"Statistical inference begins: populations and samples, the sample proportion p̂ as a random variable, and its exact distribution from the binomial.",
+D({d:17,type:"learn",ch:10,secs:["10A","10B"],focus:"Statistical inference begins: populations and samples, the sample proportion p̂ as a random variable, and its exact distribution from the binomial.",
 summary:String.raw`<ul>
 <li><b>Population</b>: the whole group of interest. <b>Sample</b>: the part we observe. A <b>random sample</b> gives every member an equal chance, so it is not biased.</li>
 <li>A <b>parameter</b> describes the population, such as the population proportion \(p\) (usually unknown). A <b>statistic</b> is calculated from a sample, such as the sample proportion \[\hat p=\frac{X}{n}=\frac{\text{number with the attribute}}{\text{sample size}}.\]</li>
@@ -95,7 +95,7 @@ qs:[{sec:"10A",kind:"drill",tech:"TF",q:"Identify the population, the sample, th
 ph = RandomVariate[BinomialDistribution[40, 0.25], 1000]/40.;
 {Mean[ph], StandardDeviation[ph], Sqrt[0.25*0.75/40]}`)}]});
 
-D({d:46,type:"learn",ch:10,secs:["10C"],focus:"Approximate the distribution of the sample proportion by a normal distribution for large samples, and use it for probabilities.",
+D({d:18,type:"learn",ch:10,secs:["10C"],focus:"Approximate the distribution of the sample proportion by a normal distribution for large samples, and use it for probabilities.",
 summary:String.raw`<ul>
 <li>For large \(n\), the distribution of \(\hat P\) is <b>approximately normal</b>: \[\hat P\approx N\left(p,\ \frac{p(1-p)}{n}\right).\]</li>
 <li>Rule of thumb for "large enough": \(np\ge10\) and \(n(1-p)\ge10\) (some texts use 5).</li>
@@ -123,7 +123,7 @@ qs:[{sec:"10C",kind:"drill",tech:"TF",q:String.raw`Is the normal approximation r
 {sec:"10C",kind:"mc",tech:"TF",q:String.raw`\(p=0.5\), \(n=100\). Approximately, \(\Pr(\hat P\gt0.6)\) is`,opts:[String.raw`\(0.025\)`,String.raw`\(0.05\)`,String.raw`\(0.16\)`,String.raw`\(0.0015\)`,String.raw`\(0.1\)`],s:String.raw`<p>\(0.6=p+2\sigma\). \(\boxed{\text{A}}\)</p>`},
 {sec:"10C",kind:"worded",tech:"TF",q:String.raw`Explain in one or two sentences why the distribution of \(\hat P\) becomes more bell-shaped and narrower as \(n\) increases.`,s:String.raw`<p>\(\hat P=X/n\) with \(X\) binomial; for large \(n\) the binomial is close to normal. Its sd \(\sqrt{p(1-p)/n}\) decreases as \(n\) grows, so the values cluster more tightly around \(p\).</p>`}]});
 
-D({d:47,type:"learn",ch:10,secs:["10D","10E"],focus:"Estimate an unknown population proportion with a confidence interval, and interpret intervals and margins of error correctly.",
+D({d:19,type:"learn",ch:10,secs:["10D","10E"],focus:"Estimate an unknown population proportion with a confidence interval, and interpret intervals and margins of error correctly.",
 summary:String.raw`<ul>
 <li>In practice \(p\) is unknown. We use \(\hat p\) from one sample to estimate it.</li>
 <li><b>Approximate 95% confidence interval</b> (10D): \[\left(\hat p-1.96\sqrt{\frac{\hat p(1-\hat p)}n},\ \ \hat p+1.96\sqrt{\frac{\hat p(1-\hat p)}n}\right).\] Note \(\hat p\) replaces \(p\) in the sd.</li>
@@ -160,7 +160,7 @@ ci[ph_] := ph + {-1, 1} 1.96 Sqrt[ph (1 - ph)/100];
 ints = ci /@ (RandomVariate[BinomialDistribution[100, 0.4], 1000]/100.);
 Count[ints, {a_, b_} /; a < 0.4 < b]`)}]});
 
-D({d:48,type:"review",ch:10,secs:[],focus:"Exam-style review of the normal distribution, sample proportions and confidence intervals (Parts 9 and 10).",est:110,
+D({d:20,type:"review",ch:10,secs:[],focus:"Exam-style review of the normal distribution, sample proportions and confidence intervals (Parts 9 and 10).",est:110,
 summary:String.raw`<p>Checklist: 68–95–99.7% rule; \(z=\frac{x-\mu}\sigma\); normCdf and invNorm (left tail, sd not variance); unknown \(\mu,\sigma\); \(\hat P\): mean \(p\), sd \(\sqrt{p(1-p)/n}\); exact (binomial) vs approximate (normal); confidence interval \(\hat p\pm z\sqrt{\hat p(1-\hat p)/n}\); interpretation.</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> \(X\sim N(30,16)\). Using the 68–95–99.7% rule, find \(\Pr(X\gt34)\) and \(\Pr(22\lt X\lt34)\).`,s:String.raw`<p>\(\sigma=4\): \(0.16\); \(0.475+0.34=0.815\).</p>`},
 {sec:"Review",kind:"worded",tech:"TF",q:String.raw`\(\Pr(Z\lt a)=0.7\). Find \(\Pr(-a\lt Z\lt a)\) and \(\Pr(Z\lt-a\mid Z\lt0)\).`,s:String.raw`<p>\(0.4\); \(\frac{0.3}{0.5}=0.6\)</p>`},
@@ -181,7 +181,7 @@ InverseCDF[d, 0.05]
 (1.96/0.02)^2 ph (1 - ph)
 1 - CDF[NormalDistribution[0.37, se], 0.4]`)}]});
 
-D({d:49,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set on the normal distribution and inference.",est:70,
+D({d:21,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set on the normal distribution and inference.",est:70,
 summary:String.raw`<p>Flagged questions first. For every normal question below, draw the bell curve and shade before calculating.</p>`,examples:[],
 qs:[{sec:"9A",kind:"drill",tech:"TF",q:String.raw`\(X\sim N(200,10^2)\). Approximately what proportion is between \(170\) and \(210\)?`,s:String.raw`<p>\(0.4985+0.34\approx\boxed{0.8385}\)</p>`},
 {sec:"9B",kind:"drill",tech:"TF",q:String.raw`\(\Pr(Z\gt1.2)=0.115\). Find \(\Pr(-1.2\lt Z\lt1.2)\).`,s:String.raw`<p>\(\boxed{0.77}\)</p>`},

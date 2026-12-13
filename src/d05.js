@@ -1,4 +1,4 @@
-D({d:29,type:"learn",ch:6,secs:["6A","6B"],focus:"Start probability from zero: experiments, sample spaces, events, the language of 'and', 'or' and 'not', and the basic rules including the addition rule.",
+D({d:1,type:"learn",ch:6,secs:["6A","6B"],focus:"Start probability from zero: experiments, sample spaces, events, the language of 'and', 'or' and 'not', and the basic rules including the addition rule.",
 summary:String.raw`<p>Probability measures how likely something is, on a scale from \(0\) (impossible) to \(1\) (certain). Everything else this term builds on today's ideas, so take your time.</p>
 <ul>
 <li><b>Experiment</b>: something with an uncertain outcome (roll a die, toss a coin, pick a card). An <b>outcome</b> is one possible result.</li>
@@ -42,7 +42,7 @@ Length[t]
 Count[t, x_ /; Total[x] == 10]/Length[t]
 Count[t, x_ /; DuplicateFreeQ[x]]/Length[t]`)}]});
 
-D({d:30,type:"learn",ch:6,secs:["6C","6D"],focus:"Conditional probability: how a probability changes when you know something has happened. Then independence, and how to test for it.",
+D({d:2,type:"learn",ch:6,secs:["6C","6D"],focus:"Conditional probability: how a probability changes when you know something has happened. Then independence, and how to test for it.",
 summary:String.raw`<ul>
 <li><b>Conditional probability</b> (6C): \(\Pr(A\mid B)\) is "the probability of \(A\) <i>given</i> \(B\) has happened". Knowing \(B\) shrinks the sample space to \(B\): \[\Pr(A\mid B)=\frac{\Pr(A\cap B)}{\Pr(B)},\quad\Pr(B)\ne0.\]</li>
 <li>Rearranged, the <b>multiplication rule</b>: \(\Pr(A\cap B)=\Pr(A\mid B)\Pr(B)=\Pr(B\mid A)\Pr(A)\).</li>
@@ -75,7 +75,7 @@ qs:[{sec:"6C",kind:"drill",tech:"TF",q:String.raw`\(\Pr(A)=0.6\), \(\Pr(B)=0.3\)
 (5/6)^2 (1/6)
 N[Reduce[1 - (5/6)^n > 19/20 && n > 0, n]]`)}]});
 
-D({d:31,type:"learn",ch:6,secs:["6E","6F"],focus:"Organise multi-stage problems with tree diagrams and two-way tables, use the law of total probability, and reverse a conditional probability.",
+D({d:3,type:"learn",ch:6,secs:["6E","6F"],focus:"Organise multi-stage problems with tree diagrams and two-way tables, use the law of total probability, and reverse a conditional probability.",
 summary:String.raw`<ul>
 <li><b>Tree diagram</b> (6E): each stage branches; write the probability on every branch. Branches from one point add to \(1\). Second-stage branches are <b>conditional</b> on the first.</li>
 <li>Probability of a path: <b>multiply</b> along it. Probability of an event made of several paths: <b>add</b> those paths.</li>
@@ -104,7 +104,7 @@ qs:[{sec:"6E",kind:"drill",tech:"TF",q:String.raw`A bag has \(4\) red and \(6\) 
 {sec:"6F",kind:"worded",tech:"CAS",q:String.raw`A rare disease affects \(0.5\%\) of people. A test detects it \(99\%\) of the time and gives false positives \(2\%\) of the time. A person tests positive twice in independent tests. Find the probability they have the disease after one positive test and after two.`,chk:[["0.005*0.99/(0.005*0.99+0.995*0.02)","0.1992"],["0.005*0.99^2/(0.005*0.99^2+0.995*0.02^2)","0.9249"]],s:String.raw`\[\begin{aligned}\text{one}:\ &\tfrac{0.005(0.99)}{0.005(0.99)+0.995(0.02)}\approx\boxed{0.199}\\\text{two}:\ &\tfrac{0.005(0.99)^2}{0.005(0.99)^2+0.995(0.02)^2}\approx\boxed{0.925}\end{aligned}\]`+MM(String.raw`post[n_] := 0.005*0.99^n/(0.005*0.99^n + 0.995*0.02^n);
 {post[1], post[2]}`)}]});
 
-D({d:32,type:"learn",ch:6,secs:["6G"],focus:"Count outcomes without listing them: the multiplication principle, arrangements (factorials) and selections (nCr), and use counts to find probabilities.",
+D({d:4,type:"learn",ch:6,secs:["6G"],focus:"Count outcomes without listing them: the multiplication principle, arrangements (factorials) and selections (nCr), and use counts to find probabilities.",
 summary:String.raw`<ul>
 <li><b>Multiplication principle</b>: if one choice can be made \(m\) ways and then another \(n\) ways, together they can be made \(mn\) ways. A 3-letter code from 26 letters: \(26^3\).</li>
 <li><b>Arrangements</b> of \(n\) different objects in a row: \(n!=n(n-1)\cdots2\cdot1\), with \(0!=1\). Arranging \(r\) of \(n\): \(n(n-1)\cdots(n-r+1)=\dfrac{n!}{(n-r)!}\).</li>
@@ -134,7 +134,7 @@ qs:[{sec:"6G",kind:"drill",tech:"TF",q:"Evaluate.",parts:[String.raw`\(\dfrac{7!
 {sec:"6G",kind:"worded",tech:"CAS",q:String.raw`A lottery draws \(6\) numbers from \(45\). Find the probability of matching all six with one ticket, and of matching exactly \(4\).`,chk:[["1/Binomial[45,6]","1/8145060"],["Binomial[6,4]Binomial[39,2]/Binomial[45,6]","741/543004"]],s:String.raw`\[\begin{aligned}\tfrac1{\binom{45}6}&=\boxed{\tfrac1{8145060}}\\\tfrac{\binom64\binom{39}2}{\binom{45}6}&=\tfrac{11115}{8145060}\approx\boxed{0.001365}\end{aligned}\]`+MM(String.raw`Binomial[45, 6]
 N[Binomial[6, 4] Binomial[39, 2]/Binomial[45, 6]]`)}]});
 
-D({d:33,type:"review",ch:6,secs:[],focus:"Exam-style review of probability foundations: rules, conditional probability, independence, trees, tables and counting.",est:100,
+D({d:5,type:"review",ch:6,secs:[],focus:"Exam-style review of probability foundations: rules, conditional probability, independence, trees, tables and counting.",est:100,
 summary:String.raw`<p>Checklist: \(\Pr(A')=1-\Pr(A)\); addition rule; \(\Pr(A\mid B)=\frac{\Pr(A\cap B)}{\Pr(B)}\); independence test \(\Pr(A\cap B)=\Pr(A)\Pr(B)\); multiply along tree paths, add paths; law of total probability; \(\binom nr\). Draw a tree or a table for every multi-step question.</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> \(\Pr(A)=0.5\), \(\Pr(B)=0.4\), \(\Pr(A\mid B)=0.25\). Find \(\Pr(A\cap B)\), \(\Pr(A\cup B)\) and \(\Pr(B\mid A)\). Are \(A,B\) independent?`,s:String.raw`\[\begin{aligned}\Pr(A\cap B)&=0.1,\ \Pr(A\cup B)=0.8,\ \Pr(B\mid A)=0.2\\0.1&\ne0.5\times0.4\Rightarrow\boxed{\text{not independent}}\end{aligned}\]`},
 {sec:"Review",kind:"worded",tech:"TF",q:String.raw`Two dice are rolled. Find the probability that the larger number is \(4\) (ties count, e.g. \((4,4)\)).`,s:String.raw`<p>Both \(\le4\): \(16\); both \(\le3\): \(9\). \(\frac{16-9}{36}=\boxed{\frac7{36}}\)</p>`},
@@ -150,7 +150,7 @@ qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-f
 (Binomial[5, 2]*4*3 + 5*Binomial[4, 2]*3 + 5*4*Binomial[3, 2])/Binomial[12, 4]
 Binomial[5, 2] Binomial[4, 2]/Binomial[9, 4]`)}]});
 
-D({d:34,type:"learn",ch:7,secs:["7A","7B"],focus:"Meet random variables: a number attached to each outcome. Build discrete probability distributions as tables and use them to find probabilities.",
+D({d:6,type:"learn",ch:7,secs:["7A","7B"],focus:"Meet random variables: a number attached to each outcome. Build discrete probability distributions as tables and use them to find probabilities.",
 summary:String.raw`<ul>
 <li>A <b>random variable</b> \(X\) gives a number to each outcome of an experiment. Example: toss two coins, \(X\) = number of heads, so \(X\in\{0,1,2\}\).</li>
 <li><b>Discrete</b> random variables take separate (countable) values, usually counts. Continuous ones (Part 8) take any value in an interval, usually measurements.</li>
@@ -179,7 +179,7 @@ qs:[{sec:"7A",kind:"drill",tech:"TF",q:"State whether each random variable is di
 SortBy[dist, -Last[#] &][[1 ;; 3]]
 Count[Tuples[Range[6], 3], x_ /; Total[x] <= 6]/216`)}]});
 
-D({d:35,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across probability rules, conditional probability, trees, counting and distributions.",est:70,
+D({d:7,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across probability rules, conditional probability, trees, counting and distributions.",est:70,
 summary:String.raw`<p>Flagged questions first. For each question below, say in words which rule you are using before writing anything.</p>`,examples:[],
 qs:[{sec:"6B",kind:"drill",tech:"TF",q:String.raw`\(\Pr(A)=0.45\), \(\Pr(B)=0.35\), \(\Pr(A\cup B)=0.6\). Find \(\Pr(A\cap B')\).`,s:String.raw`<p>\(\Pr(A\cap B)=0.2\); \(0.45-0.2=\boxed{0.25}\)</p>`},
 {sec:"6C",kind:"drill",tech:"TF",q:String.raw`A die is rolled. Find \(\Pr(\text{prime}\mid\text{odd})\).`,s:String.raw`<p>Odd \(\{1,3,5\}\); prime among them \(\{3,5\}\). \(\boxed{\frac23}\)</p>`},

@@ -1,4 +1,4 @@
-D({d:36,type:"learn",ch:7,secs:["7C","7D","7E"],focus:"Summarise a discrete distribution with its mean (expected value), variance and standard deviation, and see how they change under X → aX + b.",
+D({d:8,type:"learn",ch:7,secs:["7C","7D","7E"],focus:"Summarise a discrete distribution with its mean (expected value), variance and standard deviation, and see how they change under X → aX + b.",
 summary:String.raw`<ul>
 <li><b>Expected value</b> (7C), the long-run average of \(X\): \[\mu=E(X)=\sum x\Pr(X=x).\] Multiply each value by its probability and add. It need not be a possible value (a die has \(E(X)=3.5\)).</li>
 <li>\(E(g(X))=\sum g(x)\Pr(X=x)\). In particular \(E(X^2)=\sum x^2\Pr(X=x)\). In general \(E(X^2)\ne\big(E(X)\big)^2\).</li>
@@ -33,7 +33,7 @@ mu = Sum[x p[x], {x, 0, 4}]
 Sum[x^2 p[x], {x, 0, 4}] - mu^2
 Sum[2^x p[x], {x, 0, 4}]`)}]});
 
-D({d:37,type:"learn",ch:7,secs:["7F"],focus:"Recognise Bernoulli trials and binomial situations, and use the binomial formula to find probabilities by hand and with CAS.",
+D({d:9,type:"learn",ch:7,secs:["7F"],focus:"Recognise Bernoulli trials and binomial situations, and use the binomial formula to find probabilities by hand and with CAS.",
 summary:String.raw`<ul>
 <li>A <b>Bernoulli trial</b> has two outcomes: success (probability \(p\)) or failure (\(1-p\)).</li>
 <li>\(X\sim\text{Bi}(n,p)\), the number of successes in \(n\) trials, when: (1) there is a fixed number \(n\) of trials; (2) each trial is success or failure; (3) \(p\) is the same every trial; (4) the trials are independent.</li>
@@ -64,7 +64,7 @@ qs:[{sec:"7F",kind:"drill",tech:"TF",q:"Is each situation binomial? If not, say 
 {sec:"7F",kind:"mc",tech:"TF",q:String.raw`"At least 3 successes" in \(\text{Bi}(10,p)\) equals`,opts:[String.raw`\(1-\Pr(X\le3)\)`,String.raw`\(1-\Pr(X\lt2)\)`,String.raw`\(1-\Pr(X\le2)\)`,String.raw`\(\Pr(X\le3)\)`,String.raw`\(\Pr(X\gt3)\)`],s:String.raw`<p>\(\boxed{\text{C}}\)</p>`},
 {sec:"7F",kind:"worded",tech:"TF",q:String.raw`A basketballer makes \(70\%\) of free throws. In \(3\) throws, find the probability she makes exactly two, and the probability she makes the first two but misses the third.`,s:String.raw`<p>Exactly two: \(3(0.7)^2(0.3)=\boxed{0.441}\). Specific order: \(0.7^2(0.3)=\boxed{0.147}\), a third of the previous answer.</p>`}]});
 
-D({d:38,type:"learn",ch:7,secs:["7G","7H"],focus:"Use the binomial mean np and variance np(1-p), and solve harder binomial problems: finding n, conditional probability, and binomials inside other problems.",
+D({d:10,type:"learn",ch:7,secs:["7G","7H"],focus:"Use the binomial mean np and variance np(1-p), and solve harder binomial problems: finding n, conditional probability, and binomials inside other problems.",
 summary:String.raw`<ul>
 <li>For \(X\sim\text{Bi}(n,p)\) (7G): \[E(X)=np,\qquad\operatorname{Var}(X)=np(1-p),\qquad\operatorname{sd}(X)=\sqrt{np(1-p)}.\]</li>
 <li>Given the mean and variance, find \(n,p\): divide, \(\dfrac{\operatorname{Var}}{E}=1-p\).</li>
@@ -96,7 +96,7 @@ qs:[{sec:"7G",kind:"drill",tech:"TF",q:"Find the mean and standard deviation.",p
 N[{1 - CDF[d, 7], 1 - CDF[d, 3]}]
 N[Log[0.01]/Log[0.8]]`)}]});
 
-D({d:39,type:"learn",ch:8,secs:["8A","8B"],focus:"Move from counts to measurements: continuous random variables, probability density functions, and probabilities as areas under the curve.",
+D({d:11,type:"learn",ch:8,secs:["8A","8B"],focus:"Move from counts to measurements: continuous random variables, probability density functions, and probabilities as areas under the curve.",
 summary:String.raw`<ul>
 <li>A <b>continuous</b> random variable takes any value in an interval (times, masses, lengths). We cannot list values, so we use a curve.</li>
 <li>A <b>probability density function</b> (pdf) \(f(x)\) satisfies \[f(x)\ge0\text{ for all }x,\qquad\int_{-\infty}^{\infty}f(x)\,dx=1.\] Usually \(f\) is non-zero only on some interval \([a,b]\), and \(0\) elsewhere.</li>
@@ -129,7 +129,7 @@ f[x_] := k x (4 - x)^2;
 Integrate[f[x], {x, 0, 1}]
 Integrate[f[x], {x, 2, 4}]/Integrate[f[x], {x, 1, 4}]`)}]});
 
-D({d:40,type:"learn",ch:8,secs:["8C","8D"],focus:"Find the mean, variance, median and percentiles of a continuous random variable using integration.",
+D({d:12,type:"learn",ch:8,secs:["8C","8D"],focus:"Find the mean, variance, median and percentiles of a continuous random variable using integration.",
 summary:String.raw`<ul>
 <li>Replace sums by integrals (8C): \[E(X)=\int x f(x)\,dx,\qquad E(X^2)=\int x^2f(x)\,dx,\qquad\operatorname{Var}(X)=E(X^2)-\big(E(X)\big)^2.\] Integrate over the interval where \(f\ne0\).</li>
 <li>The linear rules still hold: \(E(aX+b)=aE(X)+b\), \(\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)\).</li>
@@ -163,7 +163,7 @@ N[Sqrt[Integrate[x^2 f[x], {x, 0, 4}] - mu^2]]
 NSolve[Integrate[f[x], {x, 0, m}] == 1/2 && 0 < m < 4, m]`)},
 {sec:"8D",kind:"worded",tech:"TF",q:String.raw`Hybrid pdf: \(f(x)=\frac x4\) on \([0,2]\), \(\frac{4-x}4\) on \((2,4]\). Find the 80th percentile.`,s:String.raw`<p>\(\Pr(X\gt c)=\frac{(4-c)^2}8=0.2\Rightarrow(4-c)^2=1.6\Rightarrow c=4-\sqrt{1.6}\approx\boxed{2.735}\)</p>`}]});
 
-D({d:41,type:"review",ch:8,secs:[],focus:"Exam-style review of discrete distributions, the binomial and continuous random variables (Parts 7 and 8).",est:110,
+D({d:13,type:"review",ch:8,secs:[],focus:"Exam-style review of discrete distributions, the binomial and continuous random variables (Parts 7 and 8).",est:110,
 summary:String.raw`<p>Checklist: \(\sum p=1\); \(E(X)\), \(\operatorname{Var}(X)=E(X^2)-\mu^2\); \(E(aX+b)\), \(\operatorname{Var}(aX+b)\); binomial conditions, formula, \(np\), \(np(1-p)\); finding \(n\); pdf conditions; probabilities as areas; mean, variance, median by integration.</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> \(x=0,1,2\) with probabilities \(0.3,\ 0.4,\ p\). Find \(p\), \(E(X)\) and \(\operatorname{Var}(X)\).`,s:String.raw`<p>\(p=0.3\); \(E=0.4+0.6=1\); \(E(X^2)=0.4+1.2=1.6\); \(\operatorname{Var}=\boxed{0.6}\)</p>`},
 {sec:"Review",kind:"worded",tech:"TF",q:String.raw`\(X\sim\text{Bi}\left(4,\frac13\right)\). Find \(\Pr(X=2)\) and \(\Pr(X\ge1)\).`,s:String.raw`<p>\(6\cdot\frac19\cdot\frac49=\boxed{\frac8{27}}\); \(1-\frac{16}{81}=\boxed{\frac{65}{81}}\)</p>`},
@@ -182,7 +182,7 @@ N[4 Sqrt[Log[2]]]
 NIntegrate[t f[t], {t, 0, Infinity}]
 1 - CDF[BinomialDistribution[10, p], 2]`)}]});
 
-D({d:42,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across expectation, the binomial and continuous random variables.",est:70,
+D({d:14,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across expectation, the binomial and continuous random variables.",est:70,
 summary:String.raw`<p>Flagged questions first. Then for each question below, write down which distribution you are using before calculating.</p>`,examples:[],
 qs:[{sec:"7C",kind:"drill",tech:"TF",q:String.raw`\(x=1,2,3\) with probabilities \(0.2,\ 0.5,\ 0.3\). Find \(E(X)\) and \(\operatorname{Var}(X)\).`,s:String.raw`<p>\(E=2.1\); \(E(X^2)=4.9\); \(\operatorname{Var}=4.9-4.41=\boxed{0.49}\)</p>`},
 {sec:"7E",kind:"drill",tech:"TF",q:String.raw`\(\operatorname{Var}(X)=5\). Find \(\operatorname{Var}(2X+7)\).`,s:String.raw`<p>\(\boxed{20}\)</p>`},

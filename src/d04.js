@@ -1,4 +1,4 @@
-D({d:22,type:"learn",ch:5,secs:["5A","5B"],focus:"Evaluate definite integrals with the fundamental theorem of calculus, use their properties, and solve for unknown limits.",
+D({d:26,type:"learn",ch:5,secs:["5A","5B"],focus:"Evaluate definite integrals with the fundamental theorem of calculus, use their properties, and solve for unknown limits.",
 summary:String.raw`<ul>
 <li><b>Fundamental theorem</b> (5A): if \(F'(x)=f(x)\), then \[\int_a^bf(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a).\] No \(+c\): it would cancel.</li>
 <li>The definite integral is a <b>number</b>, not a function. Exact answers keep \(e\), \(\pi\), \(\log_e\) and surds.</li>
@@ -28,7 +28,7 @@ qs:[{sec:"5A",kind:"drill",tech:"TF",q:"Evaluate.",parts:[String.raw`\(\int_0^2x
 {sec:"5A",kind:"worded",tech:"CAS",q:"Use CAS to evaluate, giving exact answers where possible and otherwise four decimal places.",parts:[String.raw`\(\int_0^1e^{-x^2}\,dx\)`,String.raw`\(\int_1^3\log_e x\,dx\)`],chk:[["NIntegrate[E^-x^2,{x,0,1}]","0.7468"],["Integrate[Log[x],{x,1,3}]","3Log[3]-2"]],s:String.raw`\[\begin{aligned}\text{a}\quad&\boxed{0.7468}&&\text{no elementary antiderivative}\\\text{b}\quad&\big[x\log_e x-x\big]_1^3=\boxed{3\log_e3-2}\approx1.2958\end{aligned}\]`+MM(String.raw`NIntegrate[E^-x^2, {x, 0, 1}]
 Integrate[Log[x], {x, 1, 3}]`)}]});
 
-D({d:23,type:"learn",ch:5,secs:["5C"],focus:"Interpret the definite integral as signed area, and find the actual area between a curve and the x-axis by splitting at the x-intercepts.",
+D({d:27,type:"learn",ch:5,secs:["5C"],focus:"Interpret the definite integral as signed area, and find the actual area between a curve and the x-axis by splitting at the x-intercepts.",
 summary:String.raw`<ul>
 <li>\(\int_a^bf(x)\,dx\) is the <b>signed area</b>: regions above the \(x\)-axis count positive, regions below count negative.</li>
 <li>The <b>area</b> between the curve and the axis is always positive. Find the \(x\)-intercepts in \([a,b]\), integrate each piece separately, and add their absolute values: \[A=\int_a^c f(x)\,dx-\int_c^b f(x)\,dx\quad\text{if }f\ge0\text{ on }[a,c],\ f\le0\text{ on }[c,b].\]</li>
@@ -59,7 +59,7 @@ qs:[{sec:"5C",kind:"drill",tech:"TF",q:"Find the area under each curve over the 
 Integrate[3 - E^x, {x, 0, Log[3]}] + Integrate[E^x - 3, {x, Log[3], 2}]
 N[%]`)}]});
 
-D({d:24,type:"learn",ch:5,secs:["5D"],focus:"Find the area between two curves as the integral of 'top minus bottom', splitting wherever the curves cross.",
+D({d:28,type:"learn",ch:5,secs:["5D"],focus:"Find the area between two curves as the integral of 'top minus bottom', splitting wherever the curves cross.",
 summary:String.raw`<ul>
 <li>If \(f(x)\ge g(x)\) on \([a,b]\), the area between them is \[A=\int_a^b\big(f(x)-g(x)\big)\,dx.\]</li>
 <li>"Top minus bottom" works wherever the region is, even below the \(x\)-axis: you do not need to split at \(x\)-intercepts, only where the curves <b>cross</b>.</li>
@@ -88,7 +88,7 @@ qs:[{sec:"5D",kind:"drill",tech:"TF",q:String.raw`Find the area enclosed by \(y=
 a = Integrate[x E^-x - x/4, {x, 0, Log[4]}]
 N[a]`)}]});
 
-D({d:25,type:"learn",ch:5,secs:["5E","5F"],focus:"Approximate areas with rectangles and the trapezium rule, judge whether an estimate is too big or too small, and find the average value of a function.",
+D({d:29,type:"learn",ch:5,secs:["5E","5F"],focus:"Approximate areas with rectangles and the trapezium rule, judge whether an estimate is too big or too small, and find the average value of a function.",
 summary:String.raw`<ul>
 <li><b>Strips</b> (5E): split \([a,b]\) into \(n\) strips of width \(h=\dfrac{b-a}{n}\), with \(x_0=a,\ x_1,\ldots,x_n=b\).</li>
 <li><b>Left rectangles</b>: \(h\big(f(x_0)+\cdots+f(x_{n-1})\big)\). <b>Right rectangles</b>: \(h\big(f(x_1)+\cdots+f(x_n)\big)\). For an increasing function, left underestimates and right overestimates.</li>
@@ -123,7 +123,7 @@ N[Pi/4]`)},
 h/2 (f[1] + 2 Sum[f[1 + h k], {k, 1, 3}] + f[2])
 N[2 Log[2] - 1]`)}]});
 
-D({d:26,type:"learn",ch:5,secs:["5G","5H"],focus:"Integrate a rate to find a total change, and apply this to motion in a straight line: displacement, distance, velocity and acceleration.",
+D({d:30,type:"learn",ch:5,secs:["5G","5H"],focus:"Integrate a rate to find a total change, and apply this to motion in a straight line: displacement, distance, velocity and acceleration.",
 summary:String.raw`<ul>
 <li><b>Net change</b> (5G): if \(R(t)=\dfrac{dQ}{dt}\), then the change in \(Q\) from \(t=a\) to \(t=b\) is \(\int_a^bR(t)\,dt\), and \(Q(b)=Q(a)+\int_a^bR(t)\,dt\).</li>
 <li><b>Kinematics</b> (5H): position \(x(t)\), velocity \(v=\dfrac{dx}{dt}\), acceleration \(a=\dfrac{dv}{dt}\). Going the other way, integrate.</li>
@@ -155,7 +155,7 @@ Solve[v[t] == 0 && 0 <= t <= 2 Pi, t]
 Integrate[v[t], {t, 0, 2 Pi}]
 NIntegrate[Abs[v[t]], {t, 0, 2 Pi}]`)}]});
 
-D({d:27,type:"review",ch:5,secs:[],focus:"Exam-style review of all integration (Parts 4 and 5): antiderivatives, definite integrals, areas, approximations, averages and motion.",est:110,
+D({d:31,type:"review",ch:5,secs:[],focus:"Exam-style review of all integration (Parts 4 and 5): antiderivatives, definite integrals, areas, approximations, averages and motion.",est:110,
 summary:String.raw`<p>Checklist: every standard antiderivative; finding \(c\); recognition; \(F(b)-F(a)\); splitting areas at \(x\)-intercepts; top minus bottom; trapezium rule; average value \(\frac1{b-a}\int\); net change \(Q(a)+\int R\); distance with \(|v|\). Section A and the multiple choice are technology-free.</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> Evaluate.`,parts:[String.raw`\(\int_0^1(x^2+e^x)\,dx\)`,String.raw`\(\int_0^{\pi/2}\sin(2x)\,dx\)`,String.raw`\(\int_1^2(2x-1)^2\,dx\)`],chk:[["Integrate[x^2+E^x,{x,0,1}]","E-2/3"],["Integrate[(2x-1)^2,{x,1,2}]","13/3"]],s:String.raw`\[\begin{aligned}\text{a}\quad&\tfrac13+e-1=\boxed{e-\tfrac23}\\\text{b}\quad&\left[-\tfrac12\cos(2x)\right]_0^{\pi/2}=\boxed{1}\\\text{c}\quad&\left[\tfrac{(2x-1)^3}6\right]_1^2=\tfrac{27-1}6=\boxed{\tfrac{13}3}\end{aligned}\]`},
 {sec:"Review",kind:"drill",tech:"TF",q:String.raw`Find \(f(x)\) given \(f'(x)=4x-\dfrac{1}{x^2}\) and \(f(1)=2\).`,s:String.raw`\[\begin{aligned}f(x)&=2x^2+\tfrac1x+c,\ 3+c=2\\&\boxed{f(x)=2x^2+\tfrac1x-1}\end{aligned}\]`},
@@ -175,7 +175,7 @@ vol[t_] = 20 + Integrate[r[u], {u, 0, t}];
 {Simplify[vol[8]], N[vol[8]]}
 FindRoot[vol[t] == 40, {t, 3}]`)}]});
 
-D({d:28,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across definite integrals, areas and motion.",est:70,
+D({d:32,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then a mixed set across definite integrals, areas and motion.",est:70,
 summary:String.raw`<p>Start with the flagged questions listed above. For every area question below, sketch before integrating.</p>`,examples:[],
 qs:[{sec:"5A",kind:"drill",tech:"TF",q:String.raw`Evaluate \(\int_0^2(x+1)^3\,dx\).`,s:String.raw`<p>\(\left[\frac{(x+1)^4}4\right]_0^2=\frac{81-1}4=\boxed{20}\)</p>`},
 {sec:"5A",kind:"drill",tech:"TF",q:String.raw`Evaluate \(\int_0^{\pi/3}\sin(3x)\,dx\).`,s:String.raw`<p>\(\left[-\frac13\cos(3x)\right]_0^{\pi/3}=\frac13+\frac13=\boxed{\frac23}\)</p>`},

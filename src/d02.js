@@ -1,4 +1,4 @@
-D({d:8,type:"learn",ch:2,secs:["2A","2B"],focus:"Use the derivative to write equations of tangents and normals, including tangents through an outside point, and find exactly where a function is increasing or decreasing.",
+D({d:40,type:"learn",ch:2,secs:["2A","2B"],focus:"Use the derivative to write equations of tangents and normals, including tangents through an outside point, and find exactly where a function is increasing or decreasing.",
 summary:String.raw`<ul>
 <li><b>Tangent</b> (2A) at \(x=a\): the line through \((a,f(a))\) with gradient \(f'(a)\): \[y-f(a)=f'(a)(x-a).\]</li>
 <li><b>Normal</b>: perpendicular to the tangent at the same point, gradient \(-\dfrac{1}{f'(a)}\) (if \(f'(a)\ne0\)). If \(f'(a)=0\) the tangent is horizontal and the normal is the vertical line \(x=a\).</li>
@@ -44,7 +44,7 @@ Expand[-2 - (f[a] + f'[a] (2 - a))]
 Solve[a^3 - 3 a^2 + 2 == 0, a]
 Simplify[f'[a] /. {{a -> 1}, {a -> 1 + Sqrt[3]}, {a -> 1 - Sqrt[3]}}]`)}]});
 
-D({d:9,type:"learn",ch:2,secs:["2C","2D"],focus:"Find stationary points, decide their nature with a sign diagram or the second derivative, and find points of inflection where the concavity changes.",
+D({d:41,type:"learn",ch:2,secs:["2C","2D"],focus:"Find stationary points, decide their nature with a sign diagram or the second derivative, and find points of inflection where the concavity changes.",
 summary:String.raw`<ul>
 <li>A <b>stationary point</b> (2C) is where \(f'(x)=0\): the tangent is horizontal.</li>
 <li><b>Nature by sign diagram</b> of \(f'\) either side: \(+\to-\) local maximum; \(-\to+\) local minimum; same sign both sides is a <b>stationary point of inflection</b>.</li>
@@ -91,7 +91,7 @@ Factor[f'[x]]
 Simplify[f''[x]]
 Solve[f''[x] == 0, x]`)}]});
 
-D({d:10,type:"learn",ch:2,secs:["2E"],focus:"Put everything together to sketch graphs: intercepts, stationary points, inflection points, endpoints and asymptotes, all labelled with exact coordinates.",
+D({d:42,type:"learn",ch:2,secs:["2E"],focus:"Put everything together to sketch graphs: intercepts, stationary points, inflection points, endpoints and asymptotes, all labelled with exact coordinates.",
 summary:String.raw`<ul>
 <li>A Methods sketch is marked on its <b>labelled features</b>: axis intercepts, stationary points (with nature), endpoints of a restricted domain (open or closed dots), asymptotes (dashed, with equations) and, when asked, points of inflection.</li>
 <li><b>Polynomials</b>: a repeated factor \((x-a)^2\) means the graph touches the axis at \(a\); \((x-a)^3\) means a stationary inflection on the axis. The leading term fixes the ends.</li>
@@ -134,7 +134,7 @@ N[{x, f[x]} /. Solve[f'[x] == 0, x], 3]
 N[f''[-2 + 2 Sqrt[2]]]
 Limit[f[x], x -> -Infinity]`)}]});
 
-D({d:11,type:"learn",ch:2,secs:["2F","2G"],focus:"Turn a worded situation into a function of one variable, optimise it with calculus, and find absolute maximum and minimum values on a closed interval.",
+D({d:43,type:"learn",ch:2,secs:["2F","2G"],focus:"Turn a worded situation into a function of one variable, optimise it with calculus, and find absolute maximum and minimum values on a closed interval.",
 summary:String.raw`<ul>
 <li><b>Optimisation</b> (2F) means finding the largest or smallest value of a quantity. The hard part is building the function, not differentiating it.</li>
 <li>Use the <b>constraint</b> (fixed perimeter, volume, cost) to eliminate the second variable, so the quantity depends on one variable only.</li>
@@ -179,7 +179,7 @@ N[{c[0], c[8]}]`)},
 s:String.raw`\[\begin{aligned}f'(x)&=\cos x+\cos(2x)=2\cos^2x+\cos x-1\\&=(2\cos x-1)(\cos x+1)=0\\\cos x&=\tfrac12\Rightarrow x=\tfrac\pi3;\quad\cos x=-1\Rightarrow x=\pi\\f\left(\tfrac\pi3\right)&=\tfrac{\sqrt3}2+\tfrac{\sqrt3}4=\tfrac{3\sqrt3}{4};\ f(0)=f(\pi)=0\\&\boxed{\text{abs max }\tfrac{3\sqrt3}{4}\text{ at }x=\tfrac\pi3}\end{aligned}\]`+MM(String.raw`f[x_] := Sin[x] + Sin[2 x]/2;
 Maximize[{f[x], 0 <= x <= Pi}, x]`)}]});
 
-D({d:12,type:"learn",ch:2,secs:["2H","2I"],focus:"Link rates with the chain rule (related rates), estimate values with the tangent line, and solve equations numerically with Newton's method.",
+D({d:44,type:"learn",ch:2,secs:["2H","2I"],focus:"Link rates with the chain rule (related rates), estimate values with the tangent line, and solve equations numerically with Newton's method.",
 summary:String.raw`<ul>
 <li><b>Rates of change</b> (2H): \(\dfrac{dV}{dt}\) is how fast \(V\) changes per unit time. Increasing quantities have positive rates, decreasing ones negative.</li>
 <li><b>Related rates</b>: when \(V\) depends on \(r\) and \(r\) depends on \(t\), \[\frac{dV}{dt}=\frac{dV}{dr}\cdot\frac{dr}{dt},\qquad\frac{dr}{dt}=\frac{dV}{dt}\div\frac{dV}{dr}.\]</li>
@@ -219,7 +219,7 @@ s:String.raw`\[\begin{aligned}\text{a}\quad x_{n+1}&=x_n-\frac{x_n-e^{-x_n}}{1+e
 NestList[# - f[#]/f'[#] &, 0.5, 3]
 FindRoot[f[x] == 0, {x, 0.5}]`)}]});
 
-D({d:13,type:"review",ch:2,secs:[],focus:"Exam-style review of tangents, increasing intervals, stationary points, sketching, optimisation, rates and Newton's method.",est:110,
+D({d:45,type:"review",ch:2,secs:[],focus:"Exam-style review of tangents, increasing intervals, stationary points, sketching, optimisation, rates and Newton's method.",est:110,
 summary:String.raw`<p>Checklist: tangent and normal equations; sign diagrams for \(f'\); nature by sign diagram and by \(f''\); inflection points; labelled sketches including endpoints; building a one-variable optimisation function with its domain; absolute extrema include endpoints; related rates with the chain rule; \(x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\).</p>`,examples:[],
 qs:[{sec:"Review",kind:"drill",tech:"TF",q:String.raw`<b>Section A, technology-free.</b> Find the equations of the tangent and the normal to \(y=x^3-x\) at \(x=1\).`,s:String.raw`\[\begin{aligned}(1,0),\ m&=3-1=2\\&\boxed{\text{tangent }y=2x-2;\ \text{normal }y=-\tfrac12x+\tfrac12}\end{aligned}\]`},
 {sec:"Review",kind:"drill",tech:"TF",q:String.raw`Find the stationary points and the point of inflection of \(y=x^3-6x^2+9x-2\).`,s:String.raw`\[\begin{aligned}y'&=3(x-1)(x-3):\ (1,2)\text{ max},\ (3,-2)\text{ min}\\y''&=6x-12:\ (2,0)\text{ inflection}\end{aligned}\]`},
@@ -240,7 +240,7 @@ c[x_] := 2 x^2 + 128000/x;
 Solve[c'[x] == 0, x, Reals]
 N[{20 4^(1/3), 32000/(20 4^(1/3))^2}]`)}]});
 
-D({d:14,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then mix tangents, sketching, optimisation and rates in a short set.",est:70,
+D({d:46,type:"consol",ch:0,secs:[],focus:"Redo this week's flagged questions, then mix tangents, sketching, optimisation and rates in a short set.",est:70,
 summary:String.raw`<p>Start with the flagged questions listed above. For each new question below, write the first line of the method before calculating anything.</p>`,examples:[],
 qs:[{sec:"2A",kind:"drill",tech:"TF",q:String.raw`Find the tangent to \(y=\log_e x\) at \(x=e\) and show it passes through the origin.`,s:String.raw`\[\begin{aligned}(e,1),\ m=\tfrac1e:\ y-1&=\tfrac1e(x-e)\Rightarrow\boxed{y=\tfrac xe}\end{aligned}\]<p>No constant term, so it passes through \((0,0)\).</p>`},
 {sec:"2B",kind:"drill",tech:"TF",q:String.raw`State where \(f(x)=x^3+3x^2\) is strictly increasing.`,s:String.raw`<p>\(f'(x)=3x(x+2)\). \(\boxed{(-\infty,-2]\text{ and }[0,\infty)}\)</p>`},
