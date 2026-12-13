@@ -37,7 +37,7 @@ src/
 ```
 
 ```bash
-cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed
+cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed (needs: pip install sympy)
 node src/methods/build.js                            # only if Methods content changed (needs wolframscript)
 python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
 ```

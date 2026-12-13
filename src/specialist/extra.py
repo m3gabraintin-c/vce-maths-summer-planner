@@ -6,6 +6,7 @@
 # source; x, y, a, b, c, h, k, n, r, t, u, v are positive symbols. Equal if the difference simplifies to 0;
 # if `expected` is a decimal, equal when it matches to the number of decimal places shown.
 from week1 import A
+from week3 import TT, V, imp, KM
 
 X = []
 
@@ -223,4 +224,108 @@ X.append(dict(ch=4, focus="Extra exam-style practice on Chapter 4: polynomial id
    r"<p>b</p>"+A(r"x(40-2x)&=192",r"x^2-20x+96&=0",r"(x-8)(x-12)&=0")+r"<p>\(\boxed{8\text{ m}\times24\text{ m or }12\text{ m}\times16\text{ m}}\)</p>"+
    r"<p>c</p>"+A(r"A&=-2x^2+40x=-2(x-10)^2+200")+r"<p>Maximum \(\boxed{200\text{ m}^2}\) when \(x=10\): \(10\text{ m}\times20\text{ m}\).</p>"+
    r"<p>d \(2x^2-40x+A=0\) has two solutions in \(0<x<20\) when \(\Delta=1600-8A>0\) and \(A>0\): \(\boxed{0<A<200}\).</p>"),
+]))
+
+# ---------------- Chapter 6: Proof ----------------
+X.append(dict(ch=6, focus="Extra exam-style practice on Chapter 6: direct proof, contrapositive, contradiction, equivalence, counterexamples and induction.", qs=[
+ dict(id="d68q1",sec="6A",kind="proof",tech="TF",min=6,q=r"Prove that the sum of any two odd integers is even.",
+  chk=[("(2*a+1)+(2*b+1)","2*(a+b+1)")],
+  s=r"<p>Let the odd integers be \(2a+1\) and \(2b+1\), where \(a,b\in\mathbb Z\).</p>"+A(r"(2a+1)+(2b+1)&=2a+2b+2=2(a+b+1)")+r"<p>Since \(a+b+1\) is an integer, the sum is even. \(\blacksquare\)</p>"),
+ dict(id="d68q2",sec="6A",kind="proof",tech="TF",min=6,q=r"Prove that \(a^2+b^2\ge2ab\) for all real numbers \(a\) and \(b\), and state when equality holds.",
+  chk=[("expand((a-b)**2)","a**2-2*a*b+b**2")],
+  s=A(r"(a-b)^2&\ge0&&\text{a square is never negative}",r"a^2-2ab+b^2&\ge0",r"a^2+b^2&\ge2ab")+r"<p>Equality holds exactly when \(a-b=0\), that is, \(a=b\). \(\blacksquare\)</p>"),
+ dict(id="d68q3",sec="6B",kind="proof",tech="TF",min=6,q=r"Let \(n\) be an integer. Prove, by proving the contrapositive, that if \(n^2\) is odd then \(n\) is odd.",
+  chk=[("(2*k)**2","2*(2*k**2)")],
+  s=r"<p>Contrapositive: if \(n\) is even then \(n^2\) is even.</p><p>Let \(n=2k\), \(k\in\mathbb Z\). Then \(n^2=4k^2=2(2k^2)\), which is even.</p><p>The contrapositive is true, so the original statement is true. \(\blacksquare\)</p>"),
+ dict(id="d68q4",sec="6B",kind="proof",tech="TF",min=6,q=r"Let \(x\) be an integer. Prove that if \(x^2-6x+5\) is even, then \(x\) is odd.",
+  chk=[("(2*k)**2-6*(2*k)+5","2*(2*k**2-6*k+2)+1")],
+  s=r"<p>Prove the contrapositive: if \(x\) is even then \(x^2-6x+5\) is odd.</p>"+A(r"x&=2k",r"x^2-6x+5&=4k^2-12k+5=2(2k^2-6k+2)+1")+r"<p>This is odd, so the contrapositive holds and so does the statement. \(\blacksquare\)</p>"),
+ dict(id="d68q5",sec="6C",kind="proof",tech="TF",q=r"Prove by contradiction that \(\sqrt3\) is irrational.",
+  s=r"<p>Suppose \(\sqrt3=\dfrac ab\) with \(a,b\in\mathbb Z\), \(b\ne0\), and the fraction in lowest terms.</p>"+A(r"3b^2&=a^2")+
+   r"<p>So \(3\mid a^2\), and since 3 is prime, \(3\mid a\). Write \(a=3c\):</p>"+A(r"3b^2&=9c^2\Rightarrow b^2=3c^2")+
+   r"<p>So \(3\mid b\) as well. Then 3 divides both \(a\) and \(b\), contradicting lowest terms. Hence \(\sqrt3\) is irrational. \(\blacksquare\)</p>"),
+ dict(id="d68q6",sec="6C",kind="proof",tech="TF",min=6,q=r"Prove that there are no integers \(a\) and \(b\) with \(14a+21b=1\).",
+  s=r"<p>Suppose such integers exist. Then \(7(2a+3b)=1\), so 7 divides 1, since \(2a+3b\) is an integer. That is false, so no such integers exist. \(\blacksquare\)</p>"),
+ dict(id="d68q7",sec="6D",kind="proof",tech="TF",q=r"Let \(n\) be an integer. Prove that \(n^2\) is even if and only if \(n\) is even.",
+  s=r"<p>(\(\Leftarrow\)) If \(n=2k\) then \(n^2=2(2k^2)\), which is even.</p><p>(\(\Rightarrow\)) Contrapositive: if \(n\) is odd, \(n=2k+1\), then \(n^2=4k^2+4k+1=2(2k^2+2k)+1\), which is odd. So if \(n^2\) is even, \(n\) is even.</p><p>Both directions hold. \(\blacksquare\)</p>"),
+ dict(id="d68q8",sec="6E",kind="worded",tech="TF",min=6,q=r"Disprove each statement with a counterexample.",
+  parts=[r"For every prime \(p\), \(p+2\) is prime.",r"For every natural number \(n\), \(n^2+n+41\) is prime."],
+  chk=[("isprime(7+2)","False"),("40**2+40+41","41**2")],
+  s=r"<p>a \(p=7\) is prime but \(p+2=9=3\times3\) is not.</p><p>b \(n=40\): \(40^2+40+41=40(40+1)+41=41\times41\), which is not prime.</p>"),
+ dict(id="d68q9",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(\displaystyle\sum_{k=1}^{n}k(k+1)=\frac{n(n+1)(n+2)}{3}\) for all \(n\in\mathbb N\).",
+  chk=[("summation(k*(k+1),(k,1,n))","n*(n+1)*(n+2)/3")],
+  s=r"<p>Base case \(n=1\): LHS \(=1\times2=2\), RHS \(=\dfrac{1\times2\times3}{3}=2\). True.</p><p>Assume true for \(n=m\). Then</p>"+
+   A(r"\sum_{k=1}^{m+1}k(k+1)&=\frac{m(m+1)(m+2)}{3}+(m+1)(m+2)",r"&=\frac{(m+1)(m+2)(m+3)}{3}")+
+   r"<p>which is the statement for \(n=m+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>"),
+ dict(id="d68q10",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(5^n-1\) is divisible by 4 for all \(n\in\mathbb N\).",
+  chk=[("5*(4*k+1)-1","4*(5*k+1)")],
+  s=r"<p>Base case: \(5^1-1=4\). True.</p><p>Assume \(5^m-1=4k\) for some integer \(k\), so \(5^m=4k+1\).</p>"+
+   A(r"5^{m+1}-1&=5(4k+1)-1=20k+4=4(5k+1)")+r"<p>So \(4\mid5^{m+1}-1\). By induction the result holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>"),
+ dict(id="d68q11",sec="Mixed",kind="mc",tech="TF",q=r"The contrapositive of “If it rains, then the ground is wet” is",
+  opts=[r"If the ground is wet, then it rains.",r"If it does not rain, then the ground is not wet.",r"If the ground is not wet, then it does not rain.",r"It rains and the ground is not wet.",r"It rains if and only if the ground is wet."],
+  s=r"<p>The contrapositive of \(P\Rightarrow Q\) is \(\neg Q\Rightarrow\neg P\). A is the converse and B the inverse. \(\boxed{\text{C}}\)</p>"),
+ dict(id="d68q12",sec="Mixed",kind="mc",tech="TF",q=r"Which value of \(x\) is a counterexample to “for all real \(x\), \(x^2>x\)”?",
+  opts=[r"\(2\)",r"\(-1\)",r"\(-3\)",r"\(\tfrac12\)",r"\(\tfrac32\)"],chk=[("Rational(1,2)**2>Rational(1,2)","False"),("Rational(3,2)**2>Rational(3,2)","True")],
+  s=r"<p>\(\left(\tfrac12\right)^2=\tfrac14<\tfrac12\). The other values all satisfy \(x^2>x\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d68q13",sec="Mixed",kind="ext",tech="TF",min=16,q=r"Consider the statement \(2^n>n^2\).",
+  parts=[r"Show that the statement is false for \(n=2,3,4\) and true for \(n=5\).",r"Show that \(2m^2>(m+1)^2\) for every integer \(m\ge5\).",r"Hence prove by induction that \(2^n>n^2\) for every integer \(n\ge5\)."],
+  chk=[("2**5>5**2","True"),("2**4>4**2","False"),("expand(2*m**2-(m+1)**2)","m**2-2*m-1")],
+  s=r"<p>a \(4\not>4\), \(8\not>9\), \(16\not>16\), but \(32>25\).</p>"+
+   r"<p>b</p>"+A(r"2m^2-(m+1)^2&=m^2-2m-1=(m-1)^2-2",r"m\ge5\Rightarrow(m-1)^2-2&\ge14>0")+
+   r"<p>c Base case \(n=5\) is part a. Assume \(2^m>m^2\) for some \(m\ge5\). Then</p>"+A(r"2^{m+1}&=2\times2^m>2m^2>(m+1)^2&&\text{by part b}")+
+   r"<p>so the statement holds for \(m+1\). By induction \(2^n>n^2\) for all \(n\ge5\). \(\blacksquare\)</p>"),
+]))
+
+# ---------------- Chapter 7: Logic ----------------
+X.append(dict(ch=7, focus="Extra exam-style practice on Chapter 7: set algebra, switching circuits, Boolean algebra, truth tables, valid arguments, logic circuits and Karnaugh maps.", qs=[
+ dict(id="d69q1",sec="7A",kind="drill",tech="TF",q=r"Use the laws of set algebra to simplify.",
+  parts=[r"\(A\cup(A'\cap B)\)",r"\((A\cup B)\cap(A\cup B')\)",r"\((A'\cup B')'\cup(A\cap B')\)"],
+  chk=[("simplify_logic(p|(~p&q))","p|q"),("simplify_logic((p|q)&(p|~q))","p"),("simplify_logic(~(~p|~q)|(p&~q))","p")],
+  s=r"<p>a</p>"+A(r"&=(A\cup A')\cap(A\cup B)&&\text{distributive}",r"&=\xi\cap(A\cup B)=\boxed{A\cup B}")+
+   r"<p>b</p>"+A(r"&=A\cup(B\cap B')=A\cup\varnothing=\boxed{A}")+
+   r"<p>c</p>"+A(r"(A'\cup B')'&=A\cap B&&\text{De Morgan}",r"(A\cap B)\cup(A\cap B')&=A\cap(B\cup B')=\boxed{A}")),
+ dict(id="d69q2",sec="7B",kind="drill",tech="TF",q=r"A circuit has switch \(x\) in series with a parallel pair of switches \(x\) and \(y\).",
+  parts=[r"Write a Boolean expression for the circuit.",r"Simplify it and draw the simplest equivalent circuit."],chk=[("simplify_logic(p&(p|q))","p")],
+  s=r"<p>a \(\boxed{x(x+y)}\)</p><p>b</p>"+A(r"x(x+y)&=xx+xy=x+xy=x(1+y)=\boxed{x}")+r"<p>The whole circuit is equivalent to the single switch \(x\).</p>"),
+ dict(id="d69q3",sec="7C",kind="drill",tech="TF",q=r"Simplify.",
+  parts=[r"\(xy+xy'+x'y\)",r"\((x+y)(x'+y)\)",r"\(x'y'z+x'yz+xz\)"],
+  chk=[("simplify_logic((p&q)|(p&~q)|(~p&q))","p|q"),("simplify_logic((p|q)&(~p|q))","q"),("simplify_logic((~p&~q&s)|(~p&q&s)|(p&s))","s")],
+  s=r"<p>a</p>"+A(r"&=x(y+y')+x'y=x+x'y=\boxed{x+y}")+
+   r"<p>b</p>"+A(r"&=y+xx'&&\text{distributive for }+",r"&=y+0=\boxed{y}")+
+   r"<p>c</p>"+A(r"&=x'z(y'+y)+xz=x'z+xz=(x'+x)z=\boxed{z}")),
+ dict(id="d69q4",sec="7D",kind="drill",tech="TF",q=r"Use a truth table to show that \((p\Rightarrow q)\wedge(q\Rightarrow p)\) is equivalent to \(p\Leftrightarrow q\).",
+  chk=[("simplify_logic(Equivalent((p>>q)&(q>>p),Equivalent(p,q)))","True")],
+  s=TT(["p","q","p\\Rightarrow q","q\\Rightarrow p","(p\\Rightarrow q)\\wedge(q\\Rightarrow p)","p\\Leftrightarrow q"],
+   [V(0),V(1),lambda a,b:imp(a,b),lambda a,b:imp(b,a),lambda a,b:imp(a,b) and imp(b,a),lambda a,b:a==b],2)+r"<p>The last two columns match in every row, so the statements are equivalent.</p>"),
+ dict(id="d69q5",sec="7D",kind="drill",tech="TF",q=r"Use a truth table to prove De Morgan's law \(\neg(p\vee q)\equiv\neg p\wedge\neg q\).",
+  chk=[("simplify_logic(Equivalent(~(p|q),~p&~q))","True")],
+  s=TT(["p","q","p\\vee q","\\neg(p\\vee q)","\\neg p","\\neg q","\\neg p\\wedge\\neg q"],
+   [V(0),V(1),lambda a,b:a or b,lambda a,b:not(a or b),lambda a,b:not a,lambda a,b:not b,lambda a,b:(not a) and (not b)],2)+r"<p>Columns 4 and 7 are identical.</p>"),
+ dict(id="d69q6",sec="7E",kind="worded",tech="TF",q=r"Decide whether each argument is valid. Justify your answer.",
+  parts=[r"If I study, then I pass. I did not pass. Therefore I did not study.",r"If I study, then I pass. I passed. Therefore I studied."],
+  chk=[("simplify_logic(((p>>q)&~q)>>~p)","True"),("simplify_logic(((p>>q)&q)>>p)","p|~q")],
+  s=r"<p>Let \(p\): I study, \(q\): I pass.</p><p>a The form is \(p\Rightarrow q,\ \neg q\ \therefore\ \neg p\) (modus tollens). The only row with both premises true is \(p=\text F,q=\text F\), where the conclusion is true. \(\boxed{\text{Valid}}\)</p>"+
+   r"<p>b The form is \(p\Rightarrow q,\ q\ \therefore\ p\). In the row \(p=\text F,q=\text T\) both premises are true but the conclusion is false. \(\boxed{\text{Invalid}}\) (this is the converse error).</p>"),
+ dict(id="d69q7",sec="7F",kind="drill",tech="TF",q=r"A logic circuit outputs \(f=xy+x'z\).",
+  parts=[r"Complete a truth table for \(f\).",r"Which gates are needed to build it?",r"For which inputs is \(f=1\)?"],
+  s=TT(["x","y","z","f"],[V(0),V(1),V(2),lambda a,b,c:(a and b) or ((not a) and c)],3)+
+   r"<p>b One NOT gate (for \(x'\)), two AND gates and one OR gate.</p><p>c \(f=1\) for \((x,y,z)=(1,1,1),(1,1,0),(0,1,1),(0,0,1)\).</p>"),
+ dict(id="d69q8",sec="7G",kind="drill",tech="TF",q=r"Use a Karnaugh map to simplify \(f=x'y'z'+x'y'z+xy'z'+xy'z+xyz\).",
+  chk=[("simplify_logic((~p&~q&~s)|(~p&~q&s)|(p&~q&~s)|(p&~q&s)|(p&q&s))","~q|(p&s)")],
+  s=KM({"000","001","100","101","111"})+r"<p>Columns \(00\) and \(01\) are full in both rows: a block of four giving \(y'\). Pair \(xyz\) with \(xy'z\) to give \(xz\).</p>"+A(r"f&=\boxed{y'+xz}")),
+ dict(id="d69q9",sec="Mixed",kind="mc",tech="TF",q=r"The negation of “All students passed the test” is",
+  opts=[r"All students failed the test.",r"No student passed the test.",r"At least one student did not pass the test.",r"At least one student passed the test.",r"Most students did not pass the test."],
+  s=r"<p>The negation of “for all, \(P\)” is “there exists one with not \(P\)”. \(\boxed{\text{C}}\)</p>"),
+ dict(id="d69q10",sec="Mixed",kind="mc",tech="TF",q=r"\(p\Rightarrow q\) is logically equivalent to",
+  opts=[r"\(q\Rightarrow p\)",r"\(\neg p\vee q\)",r"\(p\wedge\neg q\)",r"\(\neg p\Rightarrow\neg q\)",r"\(p\vee\neg q\)"],chk=[("simplify_logic(Equivalent(p>>q,~p|q))","True")],
+  s=r"<p>\(p\Rightarrow q\) is false only when \(p\) is true and \(q\) is false, which is exactly when \(\neg p\vee q\) is false. \(\boxed{\text{B}}\)</p>"),
+ dict(id="d69q11",sec="Mixed",kind="mc",tech="TF",q=r"A truth table for a statement with four variables has how many rows (not counting the heading)?",
+  opts=[r"\(4\)",r"\(8\)",r"\(12\)",r"\(16\)",r"\(32\)"],chk=[("2**4","16")],
+  s=r"<p>Each variable is T or F: \(2^4=16\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d69q12",sec="Mixed",kind="ext",tech="TF",min=16,q=r"An alarm \(A\) sounds when the system is armed (\(s=1\)) and either the door is open (\(d=1\)) or the window is open (\(w=1\)).",
+  parts=[r"Write a Boolean expression for \(A\).",r"For how many of the 8 input combinations does the alarm sound?",r"An engineer builds the circuit as \(sd+sw\). Show this is equivalent, and explain which version uses fewer gates.",r"The owner wants the alarm to also sound whenever the door is open, armed or not. Write and simplify the new expression."],
+  chk=[("simplify_logic((s&p)|(s&w))","s&(p|w)"),("simplify_logic(p|(s&w))","p|(s&w)")],
+  s=r"<p>a \(\boxed{A=s(d+w)}\)</p><p>b \(s=1\) and not both \(d,w\) are 0: \(4-1=\boxed{3}\) combinations.</p>"+
+   r"<p>c</p>"+A(r"sd+sw&=s(d+w)&&\text{distributive law}")+r"<p>\(s(d+w)\) needs one OR and one AND gate; \(sd+sw\) needs two AND gates and one OR gate. The factorised form uses fewer.</p>"+
+   r"<p>d</p>"+A(r"A&=d+s(d+w)=d+sd+sw",r"&=d(1+s)+sw=\boxed{d+sw}")),
 ]))

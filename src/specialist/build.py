@@ -64,7 +64,7 @@ for i, (t, ch, ss, focus) in enumerate(P, 1):
 from extra import X
 import sympy
 SYM = {k: sympy.Symbol(k, positive=True) for k in 'x y a b c h k n r t u v'.split()}
-SYM.update({'m': sympy.Symbol('m', real=True)})
+SYM.update({'m': sympy.Symbol('m', real=True)}, **{k: sympy.Symbol(k) for k in 'p q s w'.split()})
 NS = dict(vars(sympy)); NS.update(SYM)
 def check(lhs, rhs, where):
     L = eval(lhs, NS)
