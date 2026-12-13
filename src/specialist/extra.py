@@ -6,7 +6,7 @@
 # source; x, y, a, b, c, h, k, n, r, t, u, v are positive symbols. Equal if the difference simplifies to 0;
 # if `expected` is a decimal, equal when it matches to the number of decimal places shown.
 from week1 import A
-from week3 import TT, V, imp, KM
+from week3 import TT, V, imp, KM, PRE
 
 X = []
 
@@ -328,4 +328,144 @@ X.append(dict(ch=7, focus="Extra exam-style practice on Chapter 7: set algebra, 
   s=r"<p>a \(\boxed{A=s(d+w)}\)</p><p>b \(s=1\) and not both \(d,w\) are 0: \(4-1=\boxed{3}\) combinations.</p>"+
    r"<p>c</p>"+A(r"sd+sw&=s(d+w)&&\text{distributive law}")+r"<p>\(s(d+w)\) needs one OR and one AND gate; \(sd+sw\) needs two AND gates and one OR gate. The factorised form uses fewer.</p>"+
    r"<p>d</p>"+A(r"A&=d+s(d+w)=d+sd+sw",r"&=d(1+s)+sw=\boxed{d+sw}")),
+]))
+
+# ---------------- Chapter 8: Algorithms ----------------
+X.append(dict(ch=8, focus="Extra exam-style practice on Chapter 8: tracing algorithms, selection and iteration, writing pseudocode, and functions such as the Euclidean algorithm and bisection.", qs=[
+ dict(id="d70q1",sec="8A",kind="drill",tech="TF",q=r"Trace this algorithm for the input \(n=6\) and state the output."+PRE("""
+input n
+c ← 0
+while n > 1
+    if n is even then
+        n ← n / 2
+    else
+        n ← 3n + 1
+    end if
+    c ← c + 1
+end while
+print c"""),
+  s=r"<p>Values of \(n\): \(6\to3\to10\to5\to16\to8\to4\to2\to1\). The loop body ran 8 times.</p><p>Output: \(\boxed{8}\)</p>"),
+ dict(id="d70q2",sec="8B",kind="drill",tech="TF",q=r"A (made-up) tax rule is written as pseudocode."+PRE("""
+input income
+if income ≤ 18200 then
+    tax ← 0
+else if income ≤ 45000 then
+    tax ← 0.19 × (income − 18200)
+else
+    tax ← 5092 + 0.325 × (income − 45000)
+end if
+print tax"""),parts=[r"Find the output for an income of 30 000.",r"Find the output for an income of 60 000.",r"Show that the two formulas agree at an income of 45 000."],
+  chk=[("Rational(19,100)*(30000-18200)","2242"),("5092+Rational(325,1000)*(60000-45000)","9967"),("Rational(19,100)*(45000-18200)","5092")],
+  s=A(r"\text{a}\quad0.19(30000-18200)&=0.19\times11800=\boxed{2242}",r"\text{b}\quad5092+0.325(15000)&=5092+4875=\boxed{9967}",r"\text{c}\quad0.19(45000-18200)&=0.19\times26800=5092")+r"<p>which matches the 5092 in the last branch, so there is no jump at 45 000.</p>"),
+ dict(id="d70q3",sec="8C",kind="worded",tech="TF",q=r"Write pseudocode that inputs a natural number \(n\) and prints \(n!\). Trace it for \(n=5\).",
+  chk=[("factorial(5)","120")],
+  s=PRE("""
+input n
+f ← 1
+for k from 1 to n
+    f ← f × k
+end for
+print f""")+r"<p>Trace: \(f=1,2,6,24,120\). Output \(\boxed{120}\).</p>"),
+ dict(id="d70q4",sec="8C",kind="drill",tech="TF",q=r"Trace this algorithm for \(n=4728\). What does it compute?"+PRE("""
+input n
+s ← 0
+while n > 0
+    s ← s + (n mod 10)
+    n ← (n − (n mod 10)) / 10
+end while
+print s"""),chk=[("sum(int(d) for d in '4728')","21")],
+  s=r"<p>\((s,n)\): \((8,472)\), \((10,47)\), \((17,4)\), \((21,0)\). Output \(\boxed{21}\).</p><p>It adds the digits of \(n\).</p>"),
+ dict(id="d70q5",sec="8D",kind="drill",tech="TF",q=r"Trace the function below for \(f(252,198)\)."+PRE("""
+define f(a, b)
+    while b ≠ 0
+        r ← a mod b
+        a ← b
+        b ← r
+    end while
+    return a"""),parts=[r"Give each value of \((a,b)\) and the value returned.",r"What does \(f\) compute?"],chk=[("gcd(252,198)","18")],
+  s=r"<p>a \((252,198)\to(198,54)\to(54,36)\to(36,18)\to(18,0)\). Returns \(\boxed{18}\).</p><p>b The highest common factor of \(a\) and \(b\) (the Euclidean algorithm).</p>"),
+ dict(id="d70q6",sec="8D",kind="worded",tech="TF",q=r"The bisection method is used to estimate the positive root of \(x^2-2=0\), starting with the interval \([1,2]\). At each step the midpoint \(m\) is found, and the half-interval where \(x^2-2\) changes sign is kept.",
+  parts=[r"Carry out three steps, giving the interval after each.",r"Give the midpoint of the final interval as the estimate, and state the largest possible error."],
+  chk=[("1.375**2-2<0<1.5**2-2","True"),("(1.375+1.5)/2","1.4375")],
+  s=A(r"m=1.5:&\ 0.25>0\Rightarrow[1,1.5]",r"m=1.25:&\ -0.4375<0\Rightarrow[1.25,1.5]",r"m=1.375:&\ -0.109\ldots<0\Rightarrow[1.375,1.5]")+r"<p>b Estimate \(\boxed{1.4375}\), within \(0.0625\) of the root (half the interval width). In fact \(\sqrt2\approx1.4142\).</p>"),
+ dict(id="d70q7",sec="8B",kind="drill",tech="TF",q=r"Find the output."+PRE("""
+x ← 1
+for i from 1 to 5
+    x ← 2x + i
+end for
+print x"""),chk=[("2*(2*(2*(2*(2*1+1)+2)+3)+4)+5","89")],
+  s=r"<p>\(x\): \(3,\ 8,\ 19,\ 42,\ 89\). Output \(\boxed{89}\).</p>"),
+ dict(id="d70q8",sec="Mixed",kind="mc",tech="TF",q=r"How many times does the body of the loop “for i from 2 to 20 step 3” run?",
+  opts=[r"\(6\)",r"\(7\)",r"\(8\)",r"\(18\)",r"\(19\)"],chk=[("len(range(2,21,3))","7")],
+  s=r"<p>\(i=2,5,8,11,14,17,20\): 7 times. \(\boxed{\text{B}}\)</p>"),
+ dict(id="d70q9",sec="Mixed",kind="mc",tech="TF",q=r"After running the code below, what is printed?"+PRE("""
+a ← 5
+b ← 3
+a ← a + b
+b ← a − b
+a ← a − b
+print a, b"""),opts=[r"\(5,\ 3\)",r"\(3,\ 5\)",r"\(8,\ 5\)",r"\(8,\ 3\)",r"\(3,\ 3\)"],
+  s=r"<p>\(a=8\), then \(b=8-3=5\), then \(a=8-5=3\). It swaps the values. \(\boxed{\text{B}}\)</p>"),
+ dict(id="d70q10",sec="Mixed",kind="mc",tech="TF",q=r"An algorithm adds \(1+2+3+\dots\) and stops as soon as the total is more than 100. How many numbers has it added?",
+  opts=[r"\(10\)",r"\(13\)",r"\(14\)",r"\(15\)",r"\(100\)"],chk=[("14*15/2>100 and not 13*14/2>100","True")],
+  s=A(r"\frac{13\times14}{2}&=91\le100,\quad\frac{14\times15}{2}=105>100")+r"<p>\(\boxed{\text{C}}\)</p>"),
+ dict(id="d70q11",sec="Mixed",kind="ext",tech="TF",min=18,q=r"A natural number \(n\ge2\) is prime if no whole number from 2 up to \(\sqrt n\) divides it.",
+  parts=[r"Explain why it is enough to test divisors up to \(\sqrt n\).",r"Write pseudocode that inputs \(n\ge2\) and prints “prime” or “not prime”, using a while loop that stops early when a divisor is found.",r"Trace your algorithm for \(n=91\).",r"How many divisions does it do for \(n=97\)?"],
+  chk=[("91 % 7","0"),("isprime(97)","True"),("floor(sqrt(97))-1","8")],
+  s=r"<p>a If \(n=ab\) with \(1<a\le b\), then \(a^2\le ab=n\), so \(a\le\sqrt n\). Any composite \(n\) has a divisor no bigger than \(\sqrt n\).</p>"+PRE("""
+input n
+d ← 2
+isPrime ← true
+while d × d ≤ n and isPrime
+    if n mod d = 0 then
+        isPrime ← false
+    end if
+    d ← d + 1
+end while
+if isPrime then print "prime" else print "not prime\"""")+
+   r"<p>c \(d=2,3,4,5,6\) leave remainders; \(d=7\): \(91=7\times13\), so isPrime becomes false. Output: not prime.</p><p>d \(\sqrt{97}\approx9.8\), so \(d=2,3,\dots,9\): \(\boxed{8}\) divisions, none exact, so 97 is prime.</p>"),
+]))
+
+# ---------------- Chapter 9: Combinatorics ----------------
+X.append(dict(ch=9, focus="Extra exam-style practice on Chapter 9: multiplication principle, permutations with and without restrictions, like objects, combinations, Pascal's triangle, pigeonhole and inclusion–exclusion.", qs=[
+ dict(id="d71q1",sec="9A",kind="drill",tech="TF",q=r"A number plate has three letters followed by three digits.",
+  parts=[r"How many plates are possible?",r"How many have no repeated letter?"],chk=[("26**3*10**3","17576000"),("26*25*24*1000","15600000")],
+  s=A(r"\text{a}\quad26^3\times10^3&=\boxed{17\,576\,000}",r"\text{b}\quad26\times25\times24\times10^3&=\boxed{15\,600\,000}")),
+ dict(id="d71q2",sec="9B",kind="drill",tech="TF",q=r"The letters of the word NUMBERS are arranged in a row.",
+  parts=[r"How many arrangements are there?",r"How many start with N and end with S?",r"How many have the vowels U and E next to each other?"],chk=[("factorial(7)","5040"),("factorial(5)","120"),("2*factorial(6)","1440")],
+  s=A(r"\text{a}\quad7!&=\boxed{5040}",r"\text{b}\quad5!&=\boxed{120}&&\text{middle five letters}",r"\text{c}\quad2!\times6!&=\boxed{1440}&&\text{treat UE as one block}")),
+ dict(id="d71q3",sec="9C",kind="drill",tech="TF",q=r"Six people sit in a row. Two of them, Ana and Ben, are friends.",
+  parts=[r"In how many ways can they sit with Ana and Ben together?",r"In how many ways with Ana and Ben apart?"],chk=[("2*factorial(5)","240"),("factorial(6)-240","480")],
+  s=A(r"\text{a}\quad2\times5!&=\boxed{240}",r"\text{b}\quad6!-240&=\boxed{480}")),
+ dict(id="d71q4",sec="9D",kind="drill",tech="TF",q=r"How many different arrangements are there of the letters of PARALLEL?",chk=[("factorial(8)/(factorial(2)*factorial(3))","3360")],
+  s=A(r"\text{8 letters: A}\times2,\ \text{L}\times3",r"\frac{8!}{2!\,3!}&=\boxed{3360}")),
+ dict(id="d71q5",sec="9E",kind="drill",tech="TF",q=r"A committee of 4 is chosen from 7 men and 5 women.",
+  parts=[r"How many committees are possible?",r"How many contain exactly 2 women?",r"How many contain at least one woman?"],chk=[("binomial(12,4)","495"),("binomial(5,2)*binomial(7,2)","210"),("binomial(12,4)-binomial(7,4)","460")],
+  s=A(r"\text{a}\quad\binom{12}{4}&=\boxed{495}",r"\text{b}\quad\binom52\binom72&=10\times21=\boxed{210}",r"\text{c}\quad495-\binom74&=495-35=\boxed{460}")),
+ dict(id="d71q6",sec="9F",kind="drill",tech="TF",q=r"Five cards are dealt from a standard 52-card pack. How many hands contain exactly three hearts?",chk=[("binomial(13,3)*binomial(39,2)","211926")],
+  s=A(r"\binom{13}{3}\binom{39}{2}&=286\times741=\boxed{211\,926}")),
+ dict(id="d71q7",sec="9G",kind="drill",tech="TF",q=r"Pascal's triangle and subsets.",
+  parts=[r"How many subsets does a set with 10 elements have?",r"Use Pascal's identity to find \(\binom{10}{3}+\binom{10}{4}\) as a single binomial coefficient, and evaluate it."],chk=[("2**10","1024"),("binomial(10,3)+binomial(10,4)","binomial(11,4)"),("binomial(11,4)","330")],
+  s=A(r"\text{a}\quad2^{10}&=\boxed{1024}",r"\text{b}\quad\binom{10}{3}+\binom{10}{4}&=\binom{11}{4}=\boxed{330}")),
+ dict(id="d71q8",sec="9H",kind="worded",tech="TF",q=r"Use the pigeonhole principle.",
+  parts=[r"How many people are needed to be sure that two share a birth month?",r"How many to be sure that three share a birth month?"],chk=[("12*2+1","25")],
+  s=r"<p>a With 12 people everyone could have a different month; with \(\boxed{13}\), two must share.</p><p>b With 24 people each month could hold just 2; with \(\boxed{25}\), some month holds at least 3.</p>"),
+ dict(id="d71q9",sec="9I",kind="worded",tech="TF",q=r"How many of the numbers \(1,2,\dots,1000\) are divisible by 3, 5 or 7?",
+  chk=[("len([k for k in range(1,1001) if k%3==0 or k%5==0 or k%7==0])","543")],
+  s=A(r"|A_3|+|A_5|+|A_7|&=333+200+142=675",r"|A_{15}|+|A_{21}|+|A_{35}|&=66+47+28=141",r"|A_{105}|&=9",r"675-141+9&=\boxed{543}")),
+ dict(id="d71q10",sec="Mixed",kind="mc",tech="TF",q=r"If \(\binom n2=45\), then \(n\) equals",
+  opts=[r"\(9\)",r"\(10\)",r"\(11\)",r"\(15\)",r"\(45\)"],chk=[("binomial(10,2)","45")],
+  s=A(r"\frac{n(n-1)}{2}&=45\Rightarrow n^2-n-90=0\Rightarrow n=10")+r"<p>\(\boxed{\text{B}}\)</p>"),
+ dict(id="d71q11",sec="Mixed",kind="mc",tech="TF",q=r"The number of diagonals of a decagon (10 sides) is",
+  opts=[r"\(10\)",r"\(20\)",r"\(35\)",r"\(45\)",r"\(90\)"],chk=[("binomial(10,2)-10","35")],
+  s=A(r"\binom{10}{2}-10&=45-10=35")+r"<p>Every pair of vertices gives a side or a diagonal. \(\boxed{\text{C}}\)</p>"),
+ dict(id="d71q12",sec="Mixed",kind="mc",tech="TF",q=r"How many even four-digit numbers can be made from the digits 1, 2, 3, 4, 5 with no digit repeated?",
+  opts=[r"\(24\)",r"\(48\)",r"\(60\)",r"\(96\)",r"\(120\)"],chk=[("2*4*3*2","48")],
+  s=A(r"\text{last digit: 2 choices},\ \text{then }4\times3\times2&=48")+r"<p>\(\boxed{\text{B}}\)</p>"),
+ dict(id="d71q13",sec="Mixed",kind="ext",tech="TF",min=16,q=r"A club has 6 men and 4 women.",
+  parts=[r"How many teams of 5 contain at least 2 women?",r"A team of 5 is chosen at random. Find the probability it contains at least 2 women.",r"All 10 members stand in a line for a photo. In how many ways can this be done with the 4 women standing together?"],
+  chk=[("binomial(4,2)*binomial(6,3)+binomial(4,3)*binomial(6,2)+binomial(4,4)*binomial(6,1)","186"),("Rational(186,binomial(10,5))","Rational(31,42)"),("factorial(7)*factorial(4)","120960")],
+  s=r"<p>a</p>"+A(r"\binom42\binom63+\binom43\binom62+\binom44\binom61&=120+60+6=\boxed{186}")+
+   r"<p>b</p>"+A(r"\frac{186}{\binom{10}{5}}&=\frac{186}{252}=\boxed{\frac{31}{42}}")+
+   r"<p>c</p>"+A(r"7!\times4!&=5040\times24=\boxed{120\,960}&&\text{women as one block}")),
 ]))
