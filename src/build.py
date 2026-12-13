@@ -4,6 +4,7 @@
 Each subject's content comes from its own generator as a data file:
   src/specialist/data.js  <- cd src/specialist && python3 build.py   (works anywhere; Mathematica output cached)
   src/methods/data.js     <- node src/methods/build.js               (needs wolframscript)
+  src/methods/testprep.js <- python3 src/methods/testprep.py         (Part 11, lessons 64+; needs sympy)
 This script only wraps those data files in the shared page (shell.html, style.css, common.js).
 Usage: python3 src/build.py
 """
@@ -20,9 +21,10 @@ SUBJ = {
    notes=["Lessons follow the textbook's chapters. Revision chapters 5, 10, 13, 19 and 22 have no lessons of their own: the chapter reviews and the revision lessons cover them.",
           "Chapter 1 (Reviewing algebra) is one lesson because it revises Year 10 skills. Kinematics comes last and uses basic differentiation and antidifferentiation from Mathematical Methods."]),
  'methods': dict(title='Methods 3&4', h1='Methods Units 3&amp;4', unit='Part', unitword='part',
-   blurb='Probability, integration and differentiation, each starting from first principles, then mixed revision and two practice exams.',
+   blurb='Probability, integration and differentiation, each starting from first principles, then mixed revision, two practice exams and a timed prep part for the differentiation Orientation Test.',
    search='Self-study lessons for VCE Mathematical Methods Units 3 and 4 (differentiation, integration, probability): concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order.',
    notes=["Three topics: probability (Parts 6 to 10, starting from zero), integration (Parts 4 and 5) and differentiation (Parts 1 to 3). Integration uses differentiation, so if you've never differentiated, do Parts 1 to 3 before Parts 4 and 5.",
+          "Part 11 is prep for the technology-free Orientation Test on differentiation: coordinate geometry, domain and range, the chain, product and quotient rules, exponential, log and circular derivatives, and applications, ending with a timed 50-minute practice test. Book practice: Cambridge exercises 9A to 9K, 10A and 10C.",
           "CAS code is written for Mathematica and every block was run to produce the outputs shown. On a TI-Nspire or ClassPad the same steps use solve, d/dx, the integral template, binomPdf/binomCdf and normCdf/invNorm."]),
 }
 COMMON_NOTES = ["Minutes: about 4 per routine part and 10 per worded or multi-step problem, plus time for the summary and examples.",
@@ -42,6 +44,8 @@ info = {}
 for k, v in SUBJ.items():
     data = rd(f'{k}/data.js').strip()
     assert data.startswith('const DATA=') and data.endswith(';'), k
+    if os.path.exists(os.path.join(here, k, 'testprep.js')):  # extra lessons appended after the generated ones
+        data += '\n' + rd(f'{k}/testprep.js').strip()
     data = re.sub(r'(notes:|"notes":)\[.*?\](,\s*"?days"?:)', lambda m: m.group(1) + json.dumps(v['notes'] + COMMON_NOTES) + m.group(2), data, count=1, flags=re.S)
     meta = load_days(data)
     assert all(isinstance(i, str) and re.fullmatch(r'd\d+q\d+', i) for i in meta['ids']), k + ': every question needs a permanent id'
