@@ -47,6 +47,10 @@ node src/methods/build.js                            # only if Methods content c
 python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
 ```
 
+Answer check: `cd src/specialist && python3 verify_answers.py` (needs `pip install sympy antlr4-python3-runtime==4.11`)
+recomputes every Specialist answer it can read with SymPy, prints checked / matched / mismatched / skipped, and writes
+`src/specialist/answer_report.md` listing each mismatch. It never edits a question.
+
 Checks: `npm install katex@0.16.11` somewhere, copy `src/specialist/check.mjs` next to it, then
 `node check.mjs /path/to/specialist.html` (and `methods.html`) renders every formula.
 `src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
