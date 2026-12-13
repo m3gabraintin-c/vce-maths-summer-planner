@@ -8,8 +8,10 @@ lessons with concept summaries, worked examples and practice questions with step
 - `methods.html`: Methods 3&4 (probability, integration, differentiation), 63 lessons, 725 questions
 - `specialist.html`: Specialist 1&2, 81 lessons, 800 questions (lessons 64 to 81 are extra exam-style practice, one per chapter)
 
-Topics can be done in any order. **Continue** opens the first lesson you haven't finished, and the
-"Redo flagged questions" lessons collect every question you've marked *Got wrong / redo*.
+Topics can be done in any order. **Continue** opens the first lesson you haven't finished.
+**Practice set** builds a random set from the topics you pick (optionally technology-free or CAS
+only, skipping questions you've done). **Redo pile** steps through every question marked
+*Got wrong / redo* that you haven't redone yet; the "Redo flagged questions" lessons show them too.
 
 ## Your progress stays on your device
 

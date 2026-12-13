@@ -126,6 +126,13 @@ footer{margin:30px 0 10px}
 .card p{margin:0;color:var(--soft)}
 .card .ctl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
 .card .ctl a.pri{background:var(--blue);color:var(--paper)}
+a.hbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
+a.hbtn.back{background:var(--blue);color:var(--paper)}
+fieldset.pick{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+fieldset.pick legend{font-weight:700;padding:0 6px}
+.pgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pgs small{color:var(--soft)}
+select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
 
 </style>
 </head>
@@ -197,7 +204,7 @@ const INFO={"specialist": {"name": "Specialist Maths 1&amp;2", "blurb": "Algebra
 function render(){
   $('#subjs').innerHTML=Object.entries(INFO).map(([k,v])=>{const S=loadSubj(k);const done=v.ids.filter(id=>S.done[id]).length,wrong=v.ids.filter(id=>S.wrong[id]&&!S.redo[id]).length;
     return '<section class="card"><h2>'+v.name+'</h2><p>'+v.blurb+'</p><div class="overall"><span>Done</span><div class="bar"><i style="width:'+(100*done/v.ids.length)+'%"></i></div><span>'+done+' / '+v.ids.length+'</span></div>'+
-      '<p>'+v.lessons+' lessons · '+(wrong?wrong+' flagged to redo':'nothing flagged to redo')+'</p><div class="ctl"><a class="pri" href="'+SUBJECTS[k].file+'#continue">'+(done?'Continue':'Start')+'</a><a href="'+SUBJECTS[k].file+'">All lessons</a></div></section>'}).join('');
+      '<p>'+v.lessons+' lessons · '+(wrong?wrong+' flagged to redo':'nothing flagged to redo')+'</p><div class="ctl"><a class="pri" href="'+SUBJECTS[k].file+'#continue">'+(done?'Continue':'Start')+'</a><a href="'+SUBJECTS[k].file+'">All lessons</a><a href="'+SUBJECTS[k].file+'#practice">Practice set</a>'+(wrong?'<a href="'+SUBJECTS[k].file+'#redo">Redo pile ('+wrong+')</a>':'')+'</div></section>'}).join('');
   if(!canStore)$('#msg').textContent=STORE_MSG;
 }
 wireBackup($,()=>({}),render);

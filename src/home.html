@@ -40,7 +40,7 @@ const INFO=/*INFO*/;
 function render(){
   $('#subjs').innerHTML=Object.entries(INFO).map(([k,v])=>{const S=loadSubj(k);const done=v.ids.filter(id=>S.done[id]).length,wrong=v.ids.filter(id=>S.wrong[id]&&!S.redo[id]).length;
     return '<section class="card"><h2>'+v.name+'</h2><p>'+v.blurb+'</p><div class="overall"><span>Done</span><div class="bar"><i style="width:'+(100*done/v.ids.length)+'%"></i></div><span>'+done+' / '+v.ids.length+'</span></div>'+
-      '<p>'+v.lessons+' lessons · '+(wrong?wrong+' flagged to redo':'nothing flagged to redo')+'</p><div class="ctl"><a class="pri" href="'+SUBJECTS[k].file+'#continue">'+(done?'Continue':'Start')+'</a><a href="'+SUBJECTS[k].file+'">All lessons</a></div></section>'}).join('');
+      '<p>'+v.lessons+' lessons · '+(wrong?wrong+' flagged to redo':'nothing flagged to redo')+'</p><div class="ctl"><a class="pri" href="'+SUBJECTS[k].file+'#continue">'+(done?'Continue':'Start')+'</a><a href="'+SUBJECTS[k].file+'">All lessons</a><a href="'+SUBJECTS[k].file+'#practice">Practice set</a>'+(wrong?'<a href="'+SUBJECTS[k].file+'#redo">Redo pile ('+wrong+')</a>':'')+'</div></section>'}).join('');
   if(!canStore)$('#msg').textContent=STORE_MSG;
 }
 wireBackup($,()=>({}),render);

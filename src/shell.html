@@ -19,11 +19,13 @@
  <h1>{{H1}}</h1>
  <div class="ctl">
   <button class="pri" id="cont">Continue</button>
+  <a class="hbtn" href="#practice">Practice set</a>
+  <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
   <button id="exp">Export progress</button>
   <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
  </div>
  <div class="overall"><span>Overall</span><div class="bar"><i id="ob"></i></div><span id="ot"></span></div>
- <p class="note">Do the topics in any order you like, but inside a topic the lessons build on each other. Continue opens the first lesson you haven't finished.</p>
+ <p class="note">Do the topics in any order you like, but inside a topic the lessons build on each other. Continue opens the first lesson you haven't finished. Practice set gives you a random mix from the topics you pick, and the Redo pile holds every question you've marked "Got wrong / redo".</p>
  <p class="msg" id="msg" role="status"></p>
  <details class="io" id="io" hidden><summary>Progress file</summary>
   <textarea id="iotext" aria-label="Progress JSON"></textarea>
@@ -153,20 +155,76 @@ addEventListener('afterprint',()=>{document.body.classList.remove('printing');$(
 
 function renderProgress(){
   const a=allQ();const done=a.filter(([,id])=>S.done[id]).length;
+  const rn=redoIds().length;$('#redobtn').textContent='Redo pile ('+rn+')';
   $('#ob').style.width=(a.length?100*done/a.length:0)+'%';$('#ot').textContent=done+' / '+a.length+' questions';
   const bar=(name,q)=>{const k=q.filter(([,id])=>S.done[id]).length;return '<div><span>'+esc(name)+'</span><span>'+k+'/'+q.length+'</span><div class="bar"><i style="width:'+(q.length?100*k/q.length:0)+'%"></i></div></div>'};
   $('#chs').innerHTML=groups().map(([k])=>k==='mix'?bar('Redo, revision and exams',a.filter(([d])=>!d.ch)):bar(UNIT+' '+k+' '+DATA.chapters[k],a.filter(([d])=>String(d.ch)===k))).join('');
 }
 
+// ----- practice sets and the redo pile -----
+const QBY={};DAYS.forEach(d=>d.qs.forEach((q,i)=>{QBY[q.id]=[d,q,i]}));
+const gname=k=>k==='mix'?'Revision and practice exams':UNIT+' '+k+' · '+DATA.chapters[k];
+const gkey=d=>topical(d)?String(d.ch):'mix';
+let PS=null; // current set: {kind:'practice'|'redo', ids:[...], n:index}
+try{PS=JSON.parse(sessionStorage.getItem('ps-'+SUBJ)||'null')}catch(e){}
+const keepPS=()=>{try{sessionStorage.setItem('ps-'+SUBJ,JSON.stringify(PS))}catch(e){}};
+const redoIds=()=>Object.keys(QBY).filter(id=>S.wrong[id]&&!S.redo[id]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function renderPracticeSetup(){
+  const opts=groups().map(([k,ds])=>{const n=ds.reduce((a,d)=>a+d.qs.length,0);return '<label class="chk"><input type="checkbox" name="pg" value="'+k+'" checked> '+esc(gname(k))+' <small>('+n+')</small></label>'}).join('');
+  $('#page').innerHTML='<h2>Practice set</h2><p class="focus">A random mix of questions from the topics you pick. Ticks here count towards your progress, and anything you mark wrong goes to the redo pile.</p>'+
+   '<fieldset class="pick"><legend>Topics</legend><div class="ctl"><button type="button" id="pall">All</button><button type="button" id="pnone">None</button></div><div class="pgs">'+opts+'</div></fieldset>'+
+   '<div class="ctl"><label for="pnum">Questions</label><select id="pnum"><option>5</option><option selected>10</option><option>20</option><option>40</option></select>'+
+   '<label for="ptech">Type</label><select id="ptech"><option value="">Any</option><option value="TF">Technology-free only</option><option value="CAS">CAS-active only</option></select>'+
+   '<label class="chk"><input type="checkbox" id="pnew" checked> Skip questions I\'ve done</label></div>'+
+   '<div class="ctl" style="margin-top:14px"><button class="pri" id="pgo">Start</button>'+link('#days','← All lessons','hbtn')+'</div><p class="msg" id="pmsg" role="status"></p>';
+}
+function startPractice(){
+  const ks=new Set([...document.querySelectorAll('input[name=pg]:checked')].map(c=>c.value));
+  const tech=$('#ptech').value,fresh=$('#pnew').checked,n=+$('#pnum').value;
+  let pool=Object.keys(QBY).filter(id=>{const [d,q]=QBY[id];return ks.has(gkey(d))&&(!tech||q.tech===tech)&&(!fresh||!S.done[id])});
+  if(!pool.length){$('#pmsg').textContent=ks.size?'No questions match. Untick "Skip questions I\'ve done" or pick more topics.':'Pick at least one topic.';return}
+  PS={kind:'practice',ids:shuffle(pool).slice(0,n),n:0};keepPS();location.hash='#set';
+}
+function setBox(){
+  const ids=PS.ids.filter(id=>QBY[id]);if(!ids.length)return '<p class="empty">'+(PS.kind==='redo'?'Your redo pile is empty. Questions you mark "Got wrong / redo" will show up here.':'This set is empty.')+'</p>';
+  const n=Math.min(ids.length-1,Math.max(0,PS.n)),id=ids[n],[d,q,i]=QBY[id],redo=PS.kind==='redo';
+  const pb=(k,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-pn="'+k+'">'+t+'</button>';
+  return '<h3>Question '+(n+1)+' of '+ids.length+'</h3><p class="meta">From '+link('#day-'+d.d,'Lesson '+d.d)+' · '+esc(label(d))+'</p>'+qHTML(d,q,i,redo?id:undefined)+
+   '<nav class="dnav bot" aria-label="Question navigation"><span>'+(n>0?pb(n-1,'← Previous'):'')+'</span><span>'+(n<ids.length-1?pb(n+1,'Next →','pri'):pb('end','Finish','pri'))+'</span></nav>';
+}
+function renderSet(){
+  if(!PS){location.replace('#practice');return}
+  const redo=PS.kind==='redo';
+  $('#page').innerHTML='<h2>'+(redo?'Redo pile':'Practice set')+'</h2>'+(redo?'<p class="focus">Try each one again without looking at the answer first. Tick Redone when you get it right; it then leaves the pile.</p>':'')+
+   '<section class="block qbox" id="qbox">'+setBox()+'</section><nav class="dnav bot">'+link('#days','← All lessons','back')+(redo?'':link('#practice','New practice set'))+'</nav>';
+  math($('#page'));
+}
+function renderSetEnd(){
+  const ids=PS.ids.filter(id=>QBY[id]),redo=PS.kind==='redo';
+  const done=ids.filter(id=>redo?S.redo[id]:S.done[id]).length,wrong=ids.filter(id=>S.wrong[id]&&!S.redo[id]).length;
+  $('#qbox').innerHTML='<h3>Set finished</h3><p class="focus">'+(redo?done+' of '+ids.length+' redone. '+redoIds().length+' left in the redo pile.':done+' of '+ids.length+' ticked done, '+wrong+' marked to redo.')+'</p>'+
+   '<div class="ctl">'+(redo?link('#redo','Go through the pile again','back'):link('#practice','Another practice set','back'))+(wrong&&!redo?link('#redo','Open the redo pile'):'')+'</div>';
+  $('#qbox').querySelectorAll('.ctl a').forEach(a=>a.classList.add('hbtn'));
+}
 function route(){
-  if(location.hash==='#continue'){location.replace('#day-'+nextLesson());return}
-  const m=location.hash.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
-  $('#list').hidden=!!cur;$('#page').hidden=!cur;$('#chblock').hidden=!!cur;document.body.classList.toggle('dayview',!!cur);
-  if(cur){scrollTo(0,0);renderDay(/-q/.test(location.hash)?Math.max(1,+m[2]||1):0)}else renderList();
+  const h=location.hash;
+  if(h==='#continue'){location.replace('#day-'+nextLesson());return}
+  if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
+  const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
+  const other=h==='#practice'||h==='#set',open=!!cur||other;
+  $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
+  if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
+  else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
+  else if(h==='#set'){scrollTo(0,0);renderSet()}
+  else renderList();
 }
 function all(){renderProgress();route()}
 
-$('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
+$('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}
+  if(e.target.closest('#pgo')){startPractice();return}
+  if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
+  const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
   const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
 $('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
   const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
