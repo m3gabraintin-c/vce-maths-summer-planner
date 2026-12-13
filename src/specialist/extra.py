@@ -7,6 +7,7 @@
 # if `expected` is a decimal, equal when it matches to the number of decimal places shown.
 from week1 import A
 from week3 import TT, V, imp, KM, PRE
+from common import M, G
 
 X = []
 
@@ -468,4 +469,92 @@ X.append(dict(ch=9, focus="Extra exam-style practice on Chapter 9: multiplicatio
   s=r"<p>a</p>"+A(r"\binom42\binom63+\binom43\binom62+\binom44\binom61&=120+60+6=\boxed{186}")+
    r"<p>b</p>"+A(r"\frac{186}{\binom{10}{5}}&=\frac{186}{252}=\boxed{\frac{31}{42}}")+
    r"<p>c</p>"+A(r"7!\times4!&=5040\times24=\boxed{120\,960}&&\text{women as one block}")),
+]))
+
+# ---------------- Chapter 11: Matrices ----------------
+X.append(dict(ch=11, focus="Extra exam-style practice on Chapter 11: matrix arithmetic and products, 2x2 inverses and determinants, matrix equations, and solving systems of two and three equations.", qs=[
+ dict(id="d72q1",sec="11B",kind="drill",tech="TF",q=r"Let \(A="+M([[2,-1],[3,0]])+r"\) and \(B="+M([[1,4],[-2,5]])+r"\). Find \(3A-2B\).",
+  chk=[("3*Matrix([[2,-1],[3,0]])-2*Matrix([[1,4],[-2,5]])","Matrix([[4,-11],[13,-10]])")],
+  s=A(r"3A-2B&="+M([[6,-3],[9,0]])+"-"+M([[2,8],[-4,10]])+"="+r"\boxed{"+M([[4,-11],[13,-10]])+"}")),
+ dict(id="d72q2",sec="11C",kind="drill",tech="TF",q=r"With \(A\) and \(B\) as in the previous question, find \(AB\) and \(BA\). What does this show?",
+  chk=[("Matrix([[2,-1],[3,0]])*Matrix([[1,4],[-2,5]])","Matrix([[4,3],[3,12]])"),("Matrix([[1,4],[-2,5]])*Matrix([[2,-1],[3,0]])","Matrix([[14,-1],[11,2]])")],
+  s=A(r"AB&="+M([[r"2+2",r"8-5"],[r"3+0",r"12+0"]])+"="+r"\boxed{"+M([[4,3],[3,12]])+"}",r"BA&="+M([[r"2+12",r"-1+0"],[r"-4+15",r"2+0"]])+"="+r"\boxed{"+M([[14,-1],[11,2]])+"}")+r"<p>\(AB\ne BA\): matrix multiplication is not commutative.</p>"),
+ dict(id="d72q3",sec="11C",kind="drill",tech="TF",q=r"Let \(C="+M([[1,0,2],[-1,3,1]])+r"\) and \(D="+M([[2],[1],[-1]])+r"\).",
+  parts=[r"State the order of \(CD\), and explain why \(DC\) is not defined.",r"Find \(CD\)."],chk=[("Matrix([[1,0,2],[-1,3,1]])*Matrix([2,1,-1])","Matrix([0,0])")],
+  s=r"<p>a \(C\) is \(2\times3\) and \(D\) is \(3\times1\), so \(CD\) is \(2\times1\). For \(DC\), \(D\) has 1 column but \(C\) has 2 rows, so it is not defined.</p>"+A(r"\text{b}\quad CD&="+M([[r"2+0-2"],[r"-2+3-1"]])+"="+r"\boxed{"+M([[0],[0]])+"}")),
+ dict(id="d72q4",sec="11D",kind="drill",tech="TF",q=r"Inverses and determinants.",
+  parts=[r"Find the inverse of "+r"\("+M([[3,5],[1,2]])+r"\)."+"",r"Find the values of \(k\) for which "+r"\("+M([["k",4],[3,"k-1"]])+r"\)"+" has no inverse."],
+  chk=[("Matrix([[3,5],[1,2]]).inv()","Matrix([[2,-5],[-1,3]])"),("solve(Symbol('K')*(Symbol('K')-1)-12,Symbol('K'))","[-3,4]")],
+  s=r"<p>a</p>"+A(r"\det&=6-5=1",r"\text{inverse}&=\boxed{"+M([[2,-5],[-1,3]])+"}")+
+   r"<p>b</p>"+A(r"k(k-1)-12&=0",r"k^2-k-12&=0\Rightarrow(k-4)(k+3)=0",r"k&=\boxed{4\text{ or }{-3}}")),
+ dict(id="d72q5",sec="11E",kind="drill",tech="TF",q=r"Use an inverse matrix to solve \(2x+3y=8\) and \(5x-y=3\).",
+  chk=[("Matrix([[2,3],[5,-1]]).inv()*Matrix([8,3])","Matrix([1,2])")],
+  s=A(M([[2,3],[5,-1]])+M([["x"],["y"]])+"&="+M([[8],[3]]),r"\det&=-2-15=-17",M([["x"],["y"]])+r"&=-\frac1{17}"+M([[-1,-3],[-5,2]])+M([[8],[3]])+r"=-\frac1{17}"+M([[-17],[-34]]))+r"<p>\(\boxed{x=1,\ y=2}\)</p>"),
+ dict(id="d72q6",sec="11D",kind="drill",tech="TF",q=r"Let \(A="+M([[2,1],[1,1]])+r"\) and \(B="+M([[3,0],[2,1]])+r"\).",
+  parts=[r"Find \(A^{-1}\).",r"Solve \(AX=B\) for \(X\).",r"Solve \(YA=B\) for \(Y\)."],
+  chk=[("Matrix([[2,1],[1,1]]).inv()*Matrix([[3,0],[2,1]])","Matrix([[1,-1],[1,2]])"),("Matrix([[3,0],[2,1]])*Matrix([[2,1],[1,1]]).inv()","Matrix([[3,-3],[1,0]])")],
+  s=A(r"\text{a}\quad A^{-1}&="+M([[1,-1],[-1,2]])+r"&&\det A=1",r"\text{b}\quad X&=A^{-1}B="+r"\boxed{"+M([[1,-1],[1,2]])+"}",r"\text{c}\quad Y&=BA^{-1}="+r"\boxed{"+M([[3,-3],[1,0]])+"}")+r"<p>The order matters: multiply by \(A^{-1}\) on the same side as \(A\).</p>"),
+ dict(id="d72q7",sec="11F",kind="drill",tech="CAS",q=r"Let \(P="+M([[1,2,0],[3,-1,4],[2,0,1]])+r"\).",parts=[r"Find \(\det P\) by hand.",r"Use CAS to find \(P^{-1}\)."],
+  chk=[("Matrix([[1,2,0],[3,-1,4],[2,0,1]]).det()","9"),("Matrix([[1,2,0],[3,-1,4],[2,0,1]]).inv()","Matrix([[-1,-2,8],[5,1,-4],[2,4,-7]])/9")],
+  s=A(r"\det P&=1\begin{vmatrix}-1&4\\0&1\end{vmatrix}-2\begin{vmatrix}3&4\\2&1\end{vmatrix}+0",r"&=1(-1)-2(3-8)=\boxed{9}")+
+   r"<p>b</p>"+A(r"P^{-1}&=\boxed{\frac19"+M([[-1,-2,8],[5,1,-4],[2,4,-7]])+"}")),
+ dict(id="d72q8",sec="11G",kind="drill",tech="CAS",q=r"Solve \(x+y+z=6\), \(2x-y+z=3\), \(x+2y-z=2\).",
+  chk=[("Matrix([[1,1,1],[2,-1,1],[1,2,-1]]).inv()*Matrix([6,3,2])","Matrix([1,2,3])")],
+  s=A(M([[1,1,1],[2,-1,1],[1,2,-1]])+M([["x"],["y"],["z"]])+"&="+M([[6],[3],[2]]))+r"<p>With CAS, \(X=A^{-1}B\) gives \(\boxed{x=1,\ y=2,\ z=3}\). Check in equation 3: \(1+4-3=2\).</p>"),
+ dict(id="d72q9",sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is a \(2\times3\) matrix and \(B\) is a \(3\times4\) matrix. The order of \(AB\) is",
+  opts=[r"\(2\times3\)",r"\(2\times4\)",r"\(3\times3\)",r"\(3\times4\)",r"not defined"],
+  s=r"<p>Inner orders match (3); the outer orders give \(2\times4\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d72q10",sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is a \(2\times2\) matrix with \(\det A=5\). Then \(\det(2A)\) equals",
+  opts=[r"\(5\)",r"\(7\)",r"\(10\)",r"\(20\)",r"\(25\)"],chk=[("(2*Matrix([[a,b],[c,k]])).det()","4*(a*k-b*c)")],
+  s=r"<p>Each of the two rows is doubled, so the determinant is multiplied by \(2^2\): \(4\times5=20\). \(\boxed{\text{D}}\)</p>"),
+ dict(id="d72q11",sec="Mixed",kind="mc",tech="TF",q=r"The equations \(x+2y=3\) and \(2x+ky=5\) have no solution when \(k\) equals",
+  opts=[r"\(-4\)",r"\(0\)",r"\(2\)",r"\(4\)",r"\(5\)"],chk=[("Matrix([[1,2],[2,4]]).det()","0")],
+  s=r"<p>\(\det=k-4=0\Rightarrow k=4\). Then the equations are \(2x+4y=6\) and \(2x+4y=5\): parallel lines, no solution. \(\boxed{\text{D}}\)</p>"),
+ dict(id="d72q12",sec="Mixed",kind="ext",tech="CAS",min=16,q=r"A café sells muffins ($\(x\) each), juices ($\(y\)) and wraps ($\(z\)). Order 1: 2 muffins, 1 juice, 3 wraps for $22. Order 2: 1 muffin, 2 juices, 1 wrap for $17. Order 3: 3 muffins, 1 juice, 2 wraps for $23.",
+  parts=[r"Write the information as a matrix equation \(AX=B\).",r"Find \(\det A\) and explain what it tells you.",r"Find the price of each item.",r"All prices rise by 10%. Find the new cost of Order 1."],
+  chk=[("Matrix([[2,1,3],[1,2,1],[3,1,2]]).det()","-8"),("Matrix([[2,1,3],[1,2,1],[3,1,2]]).inv()*Matrix([22,17,23])","Matrix([4,5,3])"),("1.1*22","24.2")],
+  s=A(r"\text{a}\quad"+M([[2,1,3],[1,2,1],[3,1,2]])+M([["x"],["y"],["z"]])+"&="+M([[22],[17],[23]]))+
+   r"<p>b</p>"+A(r"\det A&=2(4-1)-1(2-3)+3(1-6)=6+1-15=\boxed{-8}")+r"<p>It is not zero, so \(A^{-1}\) exists and there is exactly one solution.</p>"+
+   r"<p>c CAS: \(X=A^{-1}B\) gives \(\boxed{\text{muffin }\$4,\ \text{juice }\$5,\ \text{wrap }\$3}\).</p>"+
+   r"<p>d Every price is multiplied by 1.1, so the order cost is too: \(1.1\times22=\boxed{\$24.20}\).</p>"),
+]))
+
+# ---------------- Chapter 12: Graph theory ----------------
+_g = G({"A":(10,10),"B":(90,10),"C":(10,90),"D":(90,90)},[("A","B"),("A","C"),("B","C"),("C","D"),("B","D")])
+_w = G({"A":(10,50),"B":(50,8),"C":(50,92),"D":(92,8),"E":(92,92)},[("A","B",4),("A","C",2),("B","C",5),("B","D",10),("C","E",3),("D","E",7),("B","E",8)],size=200)
+X.append(dict(ch=12, focus="Extra exam-style practice on Chapter 12: degrees and adjacency matrices, Euler and Hamilton, counting walks, special graphs, trees and spanning trees, and Euler's formula.", qs=[
+ dict(id="d73q1",sec="12A",kind="drill",tech="TF",q=r"Use the graph \(G\) below."+_g,parts=[r"Give the degree of each vertex and check the handshaking lemma.",r"Write the adjacency matrix with the vertices in the order A, B, C, D."],
+  chk=[("2+3+3+2","2*5")],
+  s=r"<p>a \(\deg A=2,\ \deg B=3,\ \deg C=3,\ \deg D=2\). Sum \(=10=2\times5\) edges.</p>"+A(r"\text{b}\quad&"+M([[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]]))),
+ dict(id="d73q2",sec="12B",kind="drill",tech="TF",q=r"For the graph \(G\) in the previous question, does it have an Euler circuit or an Euler trail? Give one if it exists.",
+  s=r"<p>B and C have odd degree, every other vertex even. So there is no Euler circuit, but there is an Euler trail from B to C, for example \(\boxed{B\,A\,C\,B\,D\,C}\) (uses AB, AC, CB, BD, DC once each).</p>"),
+ dict(id="d73q3",sec="12C",kind="drill",tech="TF",q=r"Find a Hamiltonian cycle in \(G\) from question 1.",
+  s=r"<p>\(\boxed{A\,B\,D\,C\,A}\): it uses edges AB, BD, DC, CA and visits every vertex once before returning.</p>"),
+ dict(id="d73q4",sec="12D",kind="drill",tech="CAS",q=r"Let \(M\) be the adjacency matrix of \(G\) from question 1.",parts=[r"How many walks of length 2 go from A to D? List them.",r"Use CAS to find the number of walks of length 3 from A back to A."],
+  chk=[("(Matrix([[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]])**2)[0,3]","2"),("(Matrix([[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]])**3)[0,0]","2")],
+  s=r"<p>a The \((A,D)\) entry of \(M^2\) is \(\boxed{2}\): A–B–D and A–C–D.</p><p>b The \((A,A)\) entry of \(M^3\) is \(\boxed{2}\): A–B–C–A and A–C–B–A.</p>"),
+ dict(id="d73q5",sec="12E",kind="drill",tech="TF",q=r"Count the edges.",parts=[r"The complete graph \(K_6\).",r"The complete bipartite graph \(K_{3,4}\).",r"A 3-regular graph with 8 vertices."],
+  chk=[("binomial(6,2)","15"),("3*4","12"),("8*3/2","12")],
+  s=A(r"\text{a}\quad\binom62&=\boxed{15}",r"\text{b}\quad3\times4&=\boxed{12}",r"\text{c}\quad\frac{8\times3}{2}&=\boxed{12}&&\text{handshaking lemma}")),
+ dict(id="d73q6",sec="12F",kind="drill",tech="TF",q=r"Trees and forests.",parts=[r"How many edges does a tree with 12 vertices have?",r"A forest has 20 vertices and 3 components (each a tree). How many edges does it have?"],
+  chk=[("12-1","11"),("20-3","17")],
+  s=r"<p>a A tree on \(n\) vertices has \(n-1\) edges: \(\boxed{11}\).</p><p>b Each tree has one fewer edge than vertices, so the forest has \(20-3=\boxed{17}\).</p>"),
+ dict(id="d73q7",sec="12G",kind="drill",tech="TF",q=r"Planar graphs.",parts=[r"A connected planar graph has 10 vertices and 15 edges. How many faces does any planar drawing have?",r"For a simple connected planar graph with \(v\ge3\), \(e\le3v-6\). Use this to show \(K_5\) is not planar."],
+  chk=[("2-10+15","7"),("binomial(5,2)>3*5-6","True")],
+  s=A(r"\text{a}\quad v-e+f&=2\Rightarrow f=2-10+15=\boxed{7}")+r"<p>b \(K_5\) has \(v=5\), \(e=10\), but \(3v-6=9<10\). So \(K_5\) cannot be planar.</p>"),
+ dict(id="d73q8",sec="12A",kind="proof",tech="TF",q=r"Prove that every graph has an even number of vertices of odd degree.",
+  s=r"<p>Each edge adds 1 to the degree of each of its two ends, so the sum of all degrees is \(2e\), which is even.</p><p>The even-degree vertices contribute an even total. So the odd-degree vertices must also contribute an even total, and a sum of odd numbers is even only when there is an even number of them. \(\blacksquare\)</p>"),
+ dict(id="d73q9",sec="Mixed",kind="mc",tech="TF",q=r"A graph has vertex degrees \(3,3,2,2,1,1\). The number of edges is",
+  opts=[r"\(5\)",r"\(6\)",r"\(12\)",r"\(3\)",r"impossible to tell"],chk=[("(3+3+2+2+1+1)/2","6")],
+  s=r"<p>\(12/2=6\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d73q10",sec="Mixed",kind="mc",tech="TF",q=r"Which one of these graphs has an Euler circuit?",
+  opts=[r"\(K_4\)",r"\(K_5\)",r"\(K_{3,3}\)",r"\(K_{1,3}\)",r"a path with 4 vertices"],
+  s=r"<p>A connected graph has an Euler circuit exactly when every degree is even. \(K_5\) is 4-regular; \(K_4\) and \(K_{3,3}\) are 3-regular, and the others have degree-1 vertices. \(\boxed{\text{B}}\)</p>"),
+ dict(id="d73q11",sec="12F",kind="worded",tech="TF",q=r"Find a minimum spanning tree for the weighted graph below, and its total weight."+_w,
+  chk=[("2+3+4+7","16")],
+  s=r"<p>Kruskal: take edges in order of weight, skipping any that make a cycle.</p>"+A(r"AC(2),\ CE(3),\ AB(4)&\ \text{added}",r"BC(5)&\ \text{skipped (cycle A–B–C)}",r"DE(7)&\ \text{added: all 5 vertices joined}")+r"<p>Total weight \(\boxed{16}\).</p>"),
+ dict(id="d73q12",sec="Mixed",kind="ext",tech="TF",min=16,q=r"The cube graph \(Q_3\) has the 8 corners of a cube as vertices and its 12 edges as edges. Label the corners with the strings 000, 001, …, 111, joining two corners when their labels differ in exactly one place.",
+  parts=[r"Verify Euler's formula for a planar drawing of \(Q_3\) with 6 faces.",r"Explain why \(Q_3\) is bipartite.",r"Does \(Q_3\) have an Euler circuit?",r"Find a Hamiltonian cycle in \(Q_3\)."],
+  chk=[("8-12+6","2")],
+  s=r"<p>a \(v-e+f=8-12+6=2\). \(\checkmark\)</p><p>b Put labels with an even number of 1s in one set and an odd number of 1s in the other. Each edge changes one digit, so it joins the two sets.</p><p>c Every vertex has degree 3 (odd), so \(\boxed{\text{no}}\).</p><p>d Change one digit at a time: \(\boxed{000\to001\to011\to010\to110\to111\to101\to100\to000}\).</p>"),
 ]))

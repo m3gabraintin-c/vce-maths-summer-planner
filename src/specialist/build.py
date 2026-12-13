@@ -74,6 +74,8 @@ def check(lhs, rhs, where):
         R = eval(rhs, NS)
         B = (bool, sympy.logic.boolalg.BooleanAtom)
         if isinstance(L, B) or isinstance(R, B): ok = bool(L) == bool(R)
+        elif isinstance(L, sympy.MatrixBase): ok = (L - R).applyfunc(sympy.simplify).is_zero_matrix
+        elif isinstance(L, (list, tuple, set)): ok = sorted(map(sympy.sympify, L), key=str) == sorted(map(sympy.sympify, R), key=str)
         elif isinstance(L, sympy.logic.boolalg.Boolean) and not isinstance(L, sympy.Expr):
             ok = L == R or sympy.simplify(sympy.Equivalent(L, R)) == True
         else: ok = sympy.simplify(sympy.sympify(L) - sympy.sympify(R)) == 0
