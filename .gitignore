@@ -1,2 +1,5 @@
-src/.run.wl
 .DS_Store
+node_modules/
+__pycache__/
+src/methods/.run.wl
+.claude/

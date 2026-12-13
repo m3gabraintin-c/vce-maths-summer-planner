@@ -1,5 +1,5 @@
-// Build methods.html: load the day data, run every Mathematica block and answer check
-// through wolframscript, then write one self-contained page like index.html.
+// Build src/methods/data.js: load the day data, run every Mathematica block and answer check
+// through wolframscript, then write the data file that ../build.py puts into methods.html.
 // Usage: node src/build.js [--no-wl]   (--no-wl skips Wolfram, for a quick syntax check)
 const fs = require('fs'), vm = require('vm'), path = require('path'), cp = require('child_process');
 const dir = __dirname, root = path.join(dir, '..');
@@ -83,8 +83,6 @@ const mmHTML = i => {
 let json = JSON.stringify({ chapters: DATA.chapters, sections: DATA.sections, notes: DATA.notes, days: DATA.days });
 json = json.replace(/@@MM(\d+)@@/g, (_, i) => JSON.stringify(mmHTML(+i)).slice(1, -1)).replace(/<\//g, '<\\/');
 if (errs.length) console.log('STRUCTURE ERRORS\n' + errs.join('\n'));
-const html = fs.readFileSync(path.join(dir, 'head.html'), 'utf8') +
-  '<script>\n/* ===== DATA: all plan content (days -> questions -> solution). Rendering code is below. ===== */\nconst DATA=' + json + ';\n</script>\n' +
-  fs.readFileSync(path.join(dir, 'tail.html'), 'utf8');
-fs.writeFileSync(path.join(root, 'methods.html'), html);
-console.log('wrote methods.html', (html.length / 1024).toFixed(0) + ' KB');
+const data = 'const DATA=' + json + ';\n';
+fs.writeFileSync(path.join(dir, 'data.js'), data);
+console.log('wrote src/methods/data.js', (data.length / 1024).toFixed(0) + ' KB');

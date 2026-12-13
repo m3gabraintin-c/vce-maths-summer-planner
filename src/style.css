@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methods Maths 3&amp;4 summer planner</title>
-<meta name="claude:search" content="A 63-day self-study planner for VCE Mathematical Methods Units 3 and 4, covering differentiation, integration and probability from the fundamentals up, laid out like a maths exercise book on grid paper. Pick a start date, open any day to read a concept summary, step-by-step methods, common mistakes and worked examples, then tick off practice questions with hidden step-by-step solutions. Wrong answers are flagged into the weekly consolidation day. Also known as a study timetable or revision schedule.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
-<style>
-/* Same design as the Specialist page (index.html): exercise book on grid paper, ink blue, margin red. */
+/* VOICE: calm, studious, encouraging; a tool used daily until the course is done.
+   IDEA: a maths exercise book: grid-paper ground, ruled red margin on each day's page, ink-blue writing.
+   PICTURE: the open lesson page itself, with the topic groups of lesson cards above it as the book's tabs.
+   COLOUR and TYPE: paper white, ink blue #1f3a8a, margin red #d8402f, highlighter yellow for flags; Zilla Slab headings, Source Sans 3 text.
+   LAYOUT: header with progress, topic groups of lesson cards, then one wide page; stacks on phones. */
 :root{color-scheme:light;
  --bg:light-dark(#f7f8fb,#0e1428);--paper:light-dark(#ffffff,#151d38);--grid:light-dark(#e6ebf5,#1d2747);
  --ink:light-dark(#1a2340,#e7ebf7);--soft:light-dark(#5a6482,#a4adc8);--blue:light-dark(#1f3a8a,#8fb0ff);
@@ -74,6 +67,9 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .parts li::before{content:counter(p,lower-alpha);position:absolute;left:4px;font-weight:700;color:var(--blue)}
 .opts li::before{content:counter(p,upper-alpha)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.subj{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.subj a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
+.subj a[aria-current=page]{background:var(--blue);color:var(--paper)}
 .chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;font-weight:600}
 .chk input{width:20px;height:20px;accent-color:var(--ok)}
 .chk.wr input{accent-color:var(--red)}
@@ -90,40 +86,33 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 details.io{margin-top:12px}details.io textarea{width:100%;min-height:110px;margin:8px 0;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
 .msg{font-size:14px;color:var(--red);min-height:1em}
 footer{margin:30px 0 10px}
+#print{display:none}
+@media print{
+ @page{margin:14mm 14mm 16mm}
+ html,body{background:#fff!important;color:#000;font-size:11.5pt}
+ body{background-image:none!important}
+ .wrap{max-width:none;padding:0}
+ body.printing .wrap>:not(#print){display:none!important}
+ body.printing #print{display:block}
+ #print h2{font-size:20pt;margin-bottom:4pt}#print h3{font-size:13pt;margin:14pt 0 6pt}
+ #print .meta{color:#333;font-size:10pt;margin:4pt 0 8pt}
+ #print .focus{font-size:12pt}
+ #print .katex-display,#print pre{break-inside:avoid}
+ .pq{break-inside:avoid;border-top:1px solid #999;padding:8pt 0 4pt}
+ .pq .qh{margin-bottom:4pt}.pq .tag{background:none;border:1px solid #777;color:#000;padding:0 6px}
+ .work{margin-top:6pt;border:1px solid #aaa;border-radius:4px;padding:0 6pt}
+ .work i{display:block;height:7.5mm;border-bottom:1px solid #c8cfdd}.work i:last-child{border-bottom:0}
+ .pans{break-before:page}
+ .pa{border-top:1px solid #ccc;padding:6pt 0}
+ .pa pre{font-size:9pt;white-space:pre-wrap;overflow-wrap:anywhere}
+ .katex-display{overflow:visible}
+}
 @media(max-width:600px){.overall{grid-template-columns:minmax(0,1fr) auto}.overall .bar{grid-column:1/-1;grid-row:2}}
-.subj{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.subj a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
-.subj a[aria-current=page]{background:var(--blue);color:var(--paper)}
 .sum ol{padding-left:22px}.sum ol li{margin:6px 0}
 .sum .warn{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:14px 0}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav class="subj" aria-label="Subject"><a href="methods.html" aria-current="page">Methods</a><a href="index.html">Specialist</a></nav>
-<header>
- <h1>Methods Units 3&amp;4 in 63 days</h1>
- <div class="ctl">
-  <label for="start">Start date</label><input type="date" id="start">
-  <button class="pri" id="today">Today</button>
-  <button id="exp">Export progress</button>
-  <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
- </div>
- <div class="overall"><span>Overall</span><div class="bar"><i id="ob"></i></div><span id="ot"></span></div>
- <p class="msg" id="msg" role="status"></p>
- <details class="io" id="io" hidden><summary>Progress file</summary>
-  <textarea id="iotext" aria-label="Progress JSON"></textarea>
-  <div class="ctl"><button id="copy">Copy</button><button id="load">Load pasted progress</button></div>
- </details>
-</header>
-
-<main class="list" id="list" aria-label="All days"></main>
-<main class="page" id="page" hidden></main>
-
-<section class="block" id="chblock">
- <h3>Progress by part</h3>
- <div class="chs" id="chs"></div>
-</section>
-<footer class="note" id="notes"></footer>
-</div>
-
+.day.fin{border-color:var(--ok)}.day.fin b::after{content:" ✓";color:var(--ok)}
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:22px 0}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.card p{margin:0;color:var(--soft)}
+.card .ctl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
+.card .ctl a.pri{background:var(--blue);color:var(--paper)}

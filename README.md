@@ -1,24 +1,47 @@
-**Live site: https://claude.ai/artifact/SJQKeWBiHsGoosuXhddu5V**
+# VCE Maths study
 
-# VCE Maths summer planner
+One site for self-study in VCE Mathematical Methods Units 3&4 and Specialist Mathematics Units 1&2:
+lessons with concept summaries, worked examples and practice questions with step-by-step solutions
+(Mathematica code for every CAS-active question).
 
-Two 63-day self-study planners on one site, switched with the Methods / Specialist buttons at the top of each page.
+- `index.html`: home page, with progress for both subjects
+- `methods.html`: Methods 3&4 (probability, integration, differentiation), 63 lessons, 725 questions
+- `specialist.html`: Specialist 1&2, 63 lessons, 583 questions
 
-- `index.html`: Specialist Mathematics Units 1&2
-- `methods.html`: Mathematical Methods Units 3&4 (Differentiation, Integration, Probability from first principles), 725 questions with worked solutions
+Topics can be done in any order. **Continue** opens the first lesson you haven't finished, and the
+"Redo flagged questions" lessons collect every question you've marked *Got wrong / redo*.
 
-Both pages are single self-contained HTML files. Open either in a browser; KaTeX and fonts load from CDNs. Progress is saved in the browser's localStorage, separately for each page.
+## Your progress stays on your device
 
-## Rebuilding methods.html
+Ticks are saved in your browser's `localStorage`, under the same keys the two old separate sites used
+(`sm12-planner-v1` and `mm34-planner-v1`). On the same web address (`m3gabraintin-c.github.io`) the
+old ticks show up here without doing anything. **Export progress** downloads one file holding both
+subjects; **Import progress** loads it, and also accepts files exported from the old sites.
 
-`methods.html` is generated from the content in `src/`:
+Each question's tick is keyed by its id. Specialist questions carry a permanent `id` in
+`src/specialist/week*.py`; a new question needs an id that has never been used (the build refuses
+duplicates). Methods ids are still positional (`d{lesson}q{n}`), so don't move Methods questions
+between lessons until they get permanent ids too.
 
-- `src/meta.js`: parts, sections and notes
-- `src/d01.js` to `src/d09.js`: the days, one week per file
-- `src/head.html`, `src/tail.html`: page shell and renderer
+## Building
 
-```bash
-node src/build.js
+```
+src/
+  build.py          wraps each subject's data in the shared page; writes the three .html files
+  shell.html        subject page (layout and all page code)
+  home.html         home page
+  style.css         shared styles
+  common.js         saved progress and the shared Export/Import
+  specialist/       Specialist generator -> specialist/data.js
+  methods/          Methods generator    -> methods/data.js
 ```
 
-The build runs every Mathematica block and every answer check (`chk`) through `wolframscript`, so it needs the Wolfram Engine. Use `node src/build.js --no-wl` to skip that step (the Mathematica blocks then show no output lines).
+```bash
+cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed
+node src/methods/build.js                            # only if Methods content changed (needs wolframscript)
+python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
+```
+
+Checks: `npm install katex@0.16.11` somewhere, copy `src/specialist/check.mjs` next to it, then
+`node check.mjs /path/to/specialist.html` (and `methods.html`) renders every formula.
+`src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
