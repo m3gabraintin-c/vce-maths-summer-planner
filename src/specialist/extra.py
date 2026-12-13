@@ -1217,3 +1217,76 @@ X.append(dict(ch=9, focus="Second extra set for Chapter 9: counting digits, orde
   chk=[("binomial(8,3)","56"),("binomial(3,1)*binomial(5,2)","30"),("Rational(30,56)","Rational(15,28)")],
   s=A(r"\text{a}\quad\binom83&=\boxed{56}&&\text{choose where the 3 U steps go}",r"\text{b}\quad\binom31\binom52&=3\times10=\boxed{30}",r"\text{c}\quad56-30&=\boxed{26}",r"\text{d}\quad\frac{30}{56}&=\boxed{\frac{15}{28}}")),
 ]))
+
+# ---------------- Chapter 11, set 2 ----------------
+X.append(dict(ch=11, focus="Second extra set for Chapter 11: matrix equations, powers and patterns, using a matrix identity to find an inverse, systems with a parameter, and a population transition matrix.", qs=[
+ dict(id="d90q1",sec="11B",kind="drill",tech="TF",q=r"Find \(x\) and \(y\) if \("+M([["x",3],[2,"y"]])+"+"+M([[1,-1],["y",4]])+"="+M([[5,2],[5,7]])+r"\).",chk=[("4+1","5"),("2+3","5"),("3+4","7")],
+  s=A(r"x+1&=5\Rightarrow x=4",r"2+y&=5\Rightarrow y=3\quad(\text{check: }y+4=7)")+r"<p>\(\boxed{x=4,\ y=3}\)</p>"),
+ dict(id="d90q2",sec="11D",kind="drill",tech="TF",q=r"Let \(A="+M([[1,2],[3,4]])+r"\).",parts=[r"Find \(A^2\).",r"Show that \(A^2-5A-2I=O\).",r"Hence show that \(A^{-1}=\tfrac12(A-5I)\), and find \(A^{-1}\)."],
+  chk=[("Matrix([[1,2],[3,4]])**2-5*Matrix([[1,2],[3,4]])-2*eye(2)","zeros(2,2)"),("Matrix([[1,2],[3,4]]).inv()","(Matrix([[1,2],[3,4]])-5*eye(2))/2")],
+  s=A(r"\text{a}\quad A^2&=\boxed{"+M([[7,10],[15,22]])+"}",r"\text{b}\quad"+M([[7,10],[15,22]])+"-"+M([[5,10],[15,20]])+"-"+M([[2,0],[0,2]])+"&="+M([[0,0],[0,0]]),
+     r"\text{c}\quad A(A-5I)&=2I\Rightarrow A^{-1}=\tfrac12(A-5I)=\boxed{"+M([[-2,1],[r"\tfrac32",r"-\tfrac12"]])+"}")),
+ dict(id="d90q3",sec="11C",kind="drill",tech="TF",q=r"Let \(P="+M([[1,1],[0,1]])+r"\). Find \(P^2\) and \(P^3\), and suggest a formula for \(P^n\).",chk=[("Matrix([[1,1],[0,1]])**3","Matrix([[1,3],[0,1]])")],
+  s=A(r"P^2&="+M([[1,2],[0,1]])+r",\quad P^3="+M([[1,3],[0,1]]),r"P^n&=\boxed{"+M([[1,"n"],[0,1]])+"}")+r"<p>(Each multiplication by \(P\) adds 1 to the top-right entry.)</p>"),
+ dict(id="d90q4",sec="11D",kind="drill",tech="TF",q=r"Find the matrix \(X\) with \("+M([[2,1],[5,3]])+"X="+M([[1,0],[2,1]])+r"\).",chk=[("Matrix([[2,1],[5,3]]).inv()*Matrix([[1,0],[2,1]])","Matrix([[1,-1],[-1,2]])")],
+  s=A(r"\det&=6-5=1,\quad A^{-1}="+M([[3,-1],[-5,2]]),r"X&=A^{-1}B="+M([[3,-1],[-5,2]])+M([[1,0],[2,1]])+"="+r"\boxed{"+M([[1,-1],[-1,2]])+"}")),
+ dict(id="d90q5",sec="11E",kind="drill",tech="TF",q=r"Consider \(3x-2y=4\) and \(kx+4y=1\).",parts=[r"For which \(k\) is there a unique solution?",r"Solve the system when \(k=1\)."],chk=[("Matrix([[3,-2],[1,4]]).inv()*Matrix([4,1])","Matrix([Rational(9,7),Rational(-1,14)])")],
+  s=A(r"\text{a}\quad\det&=12+2k\ne0\Rightarrow\boxed{k\ne-6}",r"\text{b}\quad"+M([["x"],["y"]])+r"&=\frac1{14}"+M([[4,2],[-1,3]])+M([[4],[1]])+r"=\frac1{14}"+M([[18],[-1]]))+r"<p>\(\boxed{x=\tfrac97,\ y=-\tfrac1{14}}\)</p>"),
+ dict(id="d90q6",sec="11F",kind="drill",tech="TF",q=r"Find \(\det"+M([[2,0,1],[1,3,-1],[0,1,4]])+r"\).",chk=[("Matrix([[2,0,1],[1,3,-1],[0,1,4]]).det()","27")],
+  s=A(r"&2\begin{vmatrix}3&-1\\1&4\end{vmatrix}-0+1\begin{vmatrix}1&3\\0&1\end{vmatrix}",r"&=2(13)+1(1)=\boxed{27}")),
+ dict(id="d90q7",sec="11G",kind="worded",tech="CAS",q=r"A jar holds 12 coins, all $1, $2 or $5, worth $30 in total. There are twice as many $2 coins as $5 coins. How many of each are there?",
+  chk=[("Matrix([[1,1,1],[1,2,5],[0,1,-2]]).inv()*Matrix([12,30,0])","Matrix([3,6,3])")],
+  s=A(r"x+y+z&=12,\quad x+2y+5z=30,\quad y-2z=0")+r"<p>CAS (or substitution: \(x+3z=12\), \(x+9z=30\Rightarrow z=3\)) gives \(\boxed{3\text{ of }\$1,\ 6\text{ of }\$2,\ 3\text{ of }\$5}\).</p>"),
+ dict(id="d90q8",sec="11G",kind="worded",tech="TF",q=r"Show that the system \(x+y+z=3\), \(2x-y+z=2\), \(3x+2z=5\) does not have a unique solution, and give the general solution using \(z=t\).",
+  chk=[("Matrix([[1,1,1],[2,-1,1],[3,0,2]]).det()","0"),("simplify((5-2*t)/3+(4-t)/3+t)","3")],
+  s=r"<p>Equation 3 is the sum of equations 1 and 2, so there are only two independent equations (the determinant is 0) and infinitely many solutions.</p>"+
+   A(r"z=t:\ 3x&=5-2t\Rightarrow x=\tfrac{5-2t}3",r"y&=3-x-t=\tfrac{4-t}3")+r"<p>\(\boxed{(x,y,z)=\left(\tfrac{5-2t}3,\ \tfrac{4-t}3,\ t\right),\ t\in\mathbb R}\)</p>"),
+ dict(id="d90q9",sec="Mixed",kind="mc",tech="TF",q=r"For invertible matrices \(A\) and \(B\) of the same order, \((AB)^{-1}\) equals",opts=[r"\(A^{-1}B^{-1}\)",r"\(B^{-1}A^{-1}\)",r"\(BA\)",r"\((BA)^{-1}\)",r"\(A^{-1}+B^{-1}\)"],
+  s=r"<p>\((AB)(B^{-1}A^{-1})=AIA^{-1}=I\). \(\boxed{\text{B}}\)</p>"),
+ dict(id="d90q10",sec="Mixed",kind="mc",tech="TF",q=r"\("+M([[2,3],[1,"k"]])+r"\) has no inverse when \(k\) equals",opts=[r"\(-\tfrac32\)",r"\(\tfrac23\)",r"\(\tfrac32\)",r"\(3\)",r"\(6\)"],
+  s=r"<p>\(2k-3=0\Rightarrow k=\tfrac32\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d90q11",sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is \(3\times2\) and \(B\) is \(2\times3\). The order of \(BA\) is",opts=[r"\(2\times2\)",r"\(3\times3\)",r"\(2\times3\)",r"\(3\times2\)",r"not defined"],
+  s=r"<p>\((2\times3)(3\times2)\) gives \(2\times2\). \(\boxed{\text{A}}\)</p>"),
+ dict(id="d90q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"Each year 10% of the people in town A move to town B and 20% of those in B move to A; nobody else moves. Now A has 5000 people and B has 4000. Let \(T="+M([[0.9,0.2],[0.1,0.8]])+r"\) and \(S_0="+M([[5000],[4000]])+r"\).",
+  parts=[r"Find \(S_1=TS_0\) and explain what it represents.",r"Find \(S_2\).",r"Find the steady state, where \(TS=S\).",r"Check your answer to part c."],
+  chk=[("Matrix([[Rational(9,10),Rational(2,10)],[Rational(1,10),Rational(8,10)]])*Matrix([5000,4000])","Matrix([5300,3700])"),("Matrix([[Rational(9,10),Rational(2,10)],[Rational(1,10),Rational(8,10)]])**2*Matrix([5000,4000])","Matrix([5510,3490])"),("Matrix([[Rational(9,10),Rational(2,10)],[Rational(1,10),Rational(8,10)]])*Matrix([6000,3000])","Matrix([6000,3000])")],
+  s=A(r"\text{a}\quad S_1&="+M([[r"4500+800"],[r"500+3200"]])+"="+r"\boxed{"+M([[5300],[3700]])+"}")+r"<p>The populations of A and B after one year.</p>"+
+   A(r"\text{b}\quad S_2&=TS_1="+M([[r"4770+740"],[r"530+2960"]])+"="+r"\boxed{"+M([[5510],[3490]])+"}",
+     r"\text{c}\quad0.9x+0.2y&=x\Rightarrow x=2y,\quad x+y=9000",r"&\boxed{x=6000,\ y=3000}",r"\text{d}\quad T"+M([[6000],[3000]])+"&="+M([[r"5400+600"],[r"600+2400"]])+"="+M([[6000],[3000]])+r"\ \checkmark")),
+]))
+
+# ---------------- Chapter 12, set 2 ----------------
+_g2 = G({"A":(10,10),"B":(90,10),"C":(90,90),"D":(10,90)},[("A","B"),("B","C"),("C","D"),("D","A"),("B","D")])
+_w2 = G({"P":(10,50),"Q":(50,8),"R":(50,92),"S":(92,50),"T":(92,95)},[("P","Q",3),("P","R",1),("Q","R",4),("Q","S",6),("R","S",5),("R","T",7),("S","T",2)],size=200)
+_w3 = G({"A":(10,10),"B":(90,10),"C":(90,90),"D":(10,90)},[("A","B",5),("B","C",4),("C","D",6),("D","A",3),("A","C",7)],size=190)
+X.append(dict(ch=12, focus="Second extra set for Chapter 12: graphs from adjacency matrices, Euler and Hamilton, walks, bipartite and regular graphs, Kruskal's algorithm, Platonic solids, leaves of trees and a route-inspection problem.", qs=[
+ dict(id="d91q1",sec="12A",kind="drill",tech="TF",q=r"Draw the graph with adjacency matrix "+r"\("+M([[0,1,0,1],[1,0,1,1],[0,1,0,1],[1,1,1,0]])+r"\)"+" (vertices A, B, C, D in order). Give the number of edges and each degree.",chk=[("(2+3+2+3)/2","5")],
+  s=r"<p>Edges AB, AD, BC, BD, CD (drawn as a square ABCD with diagonal BD):</p>"+_g2+r"<p>\(\boxed{5}\) edges; degrees \(A=2,\ B=3,\ C=2,\ D=3\).</p>"),
+ dict(id="d91q2",sec="12B",kind="drill",tech="TF",q=r"For the graph of question 1, explain why there is no Euler circuit, and give an Euler trail.",
+  s=r"<p>B and D have odd degree, so there is no Euler circuit. An Euler trail must run between them: \(\boxed{B\,A\,D\,C\,B\,D}\) (edges BA, AD, DC, CB, BD).</p>"),
+ dict(id="d91q3",sec="12C",kind="drill",tech="TF",q=r"Find a Hamiltonian cycle in the graph of question 1. Is it also an Euler circuit?",
+  s=r"<p>\(\boxed{A\,B\,C\,D\,A}\). It misses edge BD, so it is not an Euler circuit (which must use every edge).</p>"),
+ dict(id="d91q4",sec="12D",kind="drill",tech="CAS",q=r"Let \(M\) be the adjacency matrix from question 1.",parts=[r"Without CAS, find the number of walks of length 2 from B to D.",r"Use CAS to find the number of walks of length 3 from A to C."],
+  chk=[("(Matrix([[0,1,0,1],[1,0,1,1],[0,1,0,1],[1,1,1,0]])**2)[1,3]","2"),("(Matrix([[0,1,0,1],[1,0,1,1],[0,1,0,1],[1,1,1,0]])**3)[0,2]","2")],
+  s=r"<p>a Walks B–?–D need a common neighbour of B and D: A or C. \(\boxed{2}\)</p><p>b The \((A,C)\) entry of \(M^3\) is \(\boxed{2}\): A–B–D–C and A–D–B–C.</p>"),
+ dict(id="d91q5",sec="12E",kind="drill",tech="TF",q=r"Special graphs.",parts=[r"How many edges does \(K_{m,n}\) have, and when is it regular?",r"How many edges and what degree does the cycle \(C_7\) have?",r"Explain why a cycle with an odd number of vertices is not bipartite."],
+  s=r"<p>a \(\boxed{mn}\) edges. Vertices have degree \(n\) or \(m\), so it is regular exactly when \(m=n\).</p><p>b \(\boxed{7}\) edges, every vertex degree \(\boxed{2}\).</p><p>c Colour the vertices alternately around the cycle; with an odd number, the last vertex is next to the first and gets the same colour, so no 2-colouring exists.</p>"),
+ dict(id="d91q6",sec="12F",kind="worded",tech="TF",q=r"Use Kruskal's algorithm to find a minimum spanning tree and its weight."+_w2,chk=[("1+2+3+5","11")],
+  s=A(r"PR(1),\ ST(2),\ PQ(3)&\ \text{added}",r"QR(4)&\ \text{skipped (cycle P–Q–R)}",r"RS(5)&\ \text{added, joining }\{P,Q,R\}\text{ to }\{S,T\}")+r"<p>Weight \(\boxed{11}\).</p>"),
+ dict(id="d91q7",sec="12G",kind="drill",tech="TF",q=r"An icosahedron has 12 vertices and 20 triangular faces.",parts=[r"Use Euler's formula to find the number of edges.",r"Check your answer by counting face edges."],chk=[("12+20-2","30"),("3*20/2","30")],
+  s=A(r"\text{a}\quad e&=v+f-2=12+20-2=\boxed{30}",r"\text{b}\quad\frac{3\times20}{2}&=30&&\text{each edge borders two faces}")),
+ dict(id="d91q8",sec="12F",kind="proof",tech="TF",q=r"Prove that every tree with at least two vertices has at least two vertices of degree 1.",
+  s=r"<p>Take a longest path \(v_1v_2\dots v_k\) in the tree (\(k\ge2\)). If \(v_1\) had another neighbour \(w\ne v_2\): \(w\) cannot be on the path (that would make a cycle), and if it is off the path, \(wv_1\dots v_k\) is longer. Both are impossible, so \(\deg v_1=1\). The same argument gives \(\deg v_k=1\). \(\blacksquare\)</p>"),
+ dict(id="d91q9",sec="Mixed",kind="mc",tech="TF",q=r"The number of edges of \(K_{10}\) is",opts=[r"\(10\)",r"\(20\)",r"\(45\)",r"\(90\)",r"\(100\)"],chk=[("binomial(10,2)","45")],
+  s=r"<p>\(\binom{10}2=45\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d91q10",sec="Mixed",kind="mc",tech="TF",q=r"A connected planar graph has 8 vertices and 12 edges. A planar drawing of it has how many faces?",opts=[r"\(4\)",r"\(5\)",r"\(6\)",r"\(7\)",r"\(22\)"],chk=[("2-8+12","6")],
+  s=r"<p>\(f=2-v+e=6\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d91q11",sec="Mixed",kind="mc",tech="TF",q=r"A graph has 9 edges. The sum of its vertex degrees is",opts=[r"\(9\)",r"\(10\)",r"\(18\)",r"\(27\)",r"it depends on the graph"],
+  s=r"<p>Handshaking lemma: \(2e=18\). \(\boxed{\text{C}}\)</p>"),
+ dict(id="d91q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"A council worker must walk along every street below (lengths in km), starting and finishing at A."+_w3,
+  parts=[r"Find the degree of each vertex.",r"Explain why the worker cannot walk each street exactly once and return to A.",r"Which street should be walked twice to make the shortest possible route? Find the length of that route.",r"If the worker may finish anywhere, how long is the shortest route that covers every street?"],
+  chk=[("5+4+6+3+7","25"),("25+7","32")],
+  s=r"<p>a \(\deg A=3\), \(\deg B=2\), \(\deg C=3\), \(\deg D=2\).</p><p>b A and C have odd degree, so there is no Euler circuit.</p>"+
+   r"<p>c Repeat the shortest path from A to C. Options: AC \(=7\), ABC \(=9\), ADC \(=9\). Repeat \(\boxed{AC}\); route length \(25+7=\boxed{32\text{ km}}\).</p>"+
+   r"<p>d An Euler trail from A to C uses every street once: \(\boxed{25\text{ km}}\).</p>"),
+]))
