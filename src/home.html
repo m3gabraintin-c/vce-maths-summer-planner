@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCE Maths study</title>
+<meta name="claude:search" content="Self-study site for VCE Mathematical Methods Units 3&4 and Specialist Mathematics Units 1&2: lessons with summaries, worked examples and practice questions with step-by-step solutions, done in any order, with progress saved in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="subj" aria-label="Subject">{{NAV}}</nav>
+<header>
+ <h1>VCE Maths study</h1>
+ <p class="note">Lessons, worked examples and practice questions with full solutions. Work through them in any order, as fast as you like. Your ticks are saved in this browser.</p>
+ <div class="ctl">
+  <button id="exp">Export progress</button>
+  <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
+ </div>
+ <p class="msg" id="msg" role="status"></p>
+ <details class="io" id="io" hidden><summary>Progress file</summary>
+  <textarea id="iotext" aria-label="Progress JSON"></textarea>
+  <div class="ctl"><button id="copy">Copy</button><button id="load">Load pasted progress</button></div>
+ </details>
+</header>
+<main class="subjs" id="subjs"></main>
+<footer class="note"><p>Export saves one file with both subjects. Progress files from the old separate Methods and Specialist sites still load: import them on that subject's page.</p></footer>
+</div>
+<script>
+/*COMMON*/
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const INFO=/*INFO*/;
+function render(){
+  $('#subjs').innerHTML=Object.entries(INFO).map(([k,v])=>{const S=loadSubj(k);const done=v.ids.filter(id=>S.done[id]).length,wrong=v.ids.filter(id=>S.wrong[id]&&!S.redo[id]).length;
+    return '<section class="card"><h2>'+v.name+'</h2><p>'+v.blurb+'</p><div class="overall"><span>Done</span><div class="bar"><i style="width:'+(100*done/v.ids.length)+'%"></i></div><span>'+done+' / '+v.ids.length+'</span></div>'+
+      '<p>'+v.lessons+' lessons · '+(wrong?wrong+' flagged to redo':'nothing flagged to redo')+'</p><div class="ctl"><a class="pri" href="'+SUBJECTS[k].file+'#continue">'+(done?'Continue':'Start')+'</a><a href="'+SUBJECTS[k].file+'">All lessons</a><a href="'+SUBJECTS[k].file+'#practice">Practice set</a>'+(wrong?'<a href="'+SUBJECTS[k].file+'#redo">Redo pile ('+wrong+')</a>':'')+'</div></section>'}).join('');
+  if(!canStore)$('#msg').textContent=STORE_MSG;
+}
+wireBackup($,()=>({}),render);
+addEventListener('pageshow',render);
+render();
+}
+</script>
+</body>
+</html>

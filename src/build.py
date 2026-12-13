@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Build the site: index.html (home), specialist.html and methods.html.
+
+Each subject's content comes from its own generator as a data file:
+  src/specialist/data.js  <- cd src/specialist && python3 build.py   (works anywhere; Mathematica output cached)
+  src/methods/data.js     <- node src/methods/build.js               (needs wolframscript)
+This script only wraps those data files in the shared page (shell.html, style.css, common.js).
+Usage: python3 src/build.py
+"""
+import json, os, re, subprocess
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(here)
+rd = lambda p: open(os.path.join(here, p), encoding='utf-8').read()
+css, common, shell = rd('style.css'), rd('common.js'), rd('shell.html')
+
+SUBJ = {
+ 'specialist': dict(title='Specialist Maths 1&2', h1='Specialist Maths Units 1&amp;2', unit='Ch', unitword='chapter',
+   blurb='Algebra, number systems, sequences, trigonometry, vectors, complex numbers, matrices, proof, kinematics and more, chapter by chapter.',
+   search='Self-study lessons for VCE Specialist Mathematics Units 1 and 2: concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order, with questions you get wrong collected into a redo list.',
+   notes=["Lessons follow the textbook's chapters. Revision chapters 5, 10, 13, 19 and 22 have no lessons of their own: the chapter reviews and the revision lessons cover them.",
+          "Chapter 1 (Reviewing algebra) is one lesson because it revises Year 10 skills. Kinematics comes last and uses basic differentiation and antidifferentiation from Mathematical Methods."]),
+ 'methods': dict(title='Methods 3&4', h1='Methods Units 3&amp;4', unit='Part', unitword='part',
+   blurb='Probability, integration and differentiation, each starting from first principles, then mixed revision and two practice exams.',
+   search='Self-study lessons for VCE Mathematical Methods Units 3 and 4 (differentiation, integration, probability): concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order.',
+   notes=["Three topics: probability (Parts 6 to 10, starting from zero), integration (Parts 4 and 5) and differentiation (Parts 1 to 3). Integration uses differentiation, so if you've never differentiated, do Parts 1 to 3 before Parts 4 and 5.",
+          "CAS code is written for Mathematica and every block was run to produce the outputs shown. On a TI-Nspire or ClassPad the same steps use solve, d/dx, the integral template, binomPdf/binomCdf and normCdf/invNorm."]),
+}
+COMMON_NOTES = ["Minutes: about 4 per routine part and 10 per worded or multi-step problem, plus time for the summary and examples.",
+                "The \"Redo flagged questions\" lessons collect every question you've marked Got wrong / redo, from any lesson.",
+                "Your ticks are saved in this browser only. Use Export progress now and then to keep a backup file."]
+
+def nav(cur):
+    items = [('index.html', 'Home', 'home'), ('methods.html', 'Methods 3&amp;4', 'methods'), ('specialist.html', 'Specialist 1&amp;2', 'specialist')]
+    return ''.join(f'<a href="{h}"' + (' aria-current="page"' if k == cur else '') + f'>{t}</a>' for h, t, k in items)
+
+def load_days(data):
+    """Question ids and lesson count, read by running the data file in node."""
+    js = data + '\nconsole.log(JSON.stringify({n:DATA.days.length,ids:DATA.days.flatMap(d=>d.qs.map(q=>q.id))}));'
+    return json.loads(subprocess.run(['node', '-'], input=js, capture_output=True, text=True, check=True).stdout)
+
+info = {}
+for k, v in SUBJ.items():
+    data = rd(f'{k}/data.js').strip()
+    assert data.startswith('const DATA=') and data.endswith(';'), k
+    data = re.sub(r'(notes:|"notes":)\[.*?\](,\s*"?days"?:)', lambda m: m.group(1) + json.dumps(v['notes'] + COMMON_NOTES) + m.group(2), data, count=1, flags=re.S)
+    meta = load_days(data)
+    assert all(isinstance(i, str) and re.fullmatch(r'd\d+q\d+', i) for i in meta['ids']), k + ': every question needs a permanent id'
+    assert len(meta['ids']) == len(set(meta['ids'])), k + ': duplicate question ids'
+    info[k] = dict(name=v['title'].replace('&', '&amp;'), blurb=v['blurb'], lessons=meta['n'], ids=meta['ids'])
+    page = shell
+    for a, b in {'{{TITLE}}': v['title'].replace('&', '&amp;'), '{{H1}}': v['h1'], '{{SUBJ}}': k, '{{UNIT}}': v['unit'],
+                 '{{UNITWORD}}': v['unitword'], '{{SEARCH}}': v['search'], '{{NAV}}': nav(k)}.items():
+        page = page.replace(a, b)
+    page = page.replace("const COURSE='Specialist Maths 1&amp;2'", "const COURSE='Specialist Maths 1&2'").replace("const COURSE='Methods 3&amp;4'", "const COURSE='Methods 3&4'")
+    assert '{{' not in page, k
+    page = page.replace('/*CSS*/', css).replace('/*COMMON*/', common).replace('/*DATA*/', data)
+    open(os.path.join(root, f'{k}.html'), 'w', encoding='utf-8').write(page)
+    print(f'wrote {k}.html: {meta["n"]} lessons, {len(meta["ids"])} questions, {len(page)//1024} KB')
+
+home = rd('home.html').replace('{{NAV}}', nav('home')).replace('/*CSS*/', css).replace('/*COMMON*/', common).replace('/*INFO*/', json.dumps(info))
+open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(home)
+print(f'wrote index.html: {len(home)//1024} KB')

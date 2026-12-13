@@ -1,5 +1,5 @@
-// Build methods.html: load the day data, run every Mathematica block and answer check
-// through wolframscript, then write one self-contained page like index.html.
+// Build src/methods/data.js: load the day data, run every Mathematica block and answer check
+// through wolframscript, then write the data file that ../build.py puts into methods.html.
 // Usage: node src/build.js [--no-wl]   (--no-wl skips Wolfram, for a quick syntax check)
 const fs = require('fs'), vm = require('vm'), path = require('path'), cp = require('child_process');
 const dir = __dirname, root = path.join(dir, '..');
@@ -17,7 +17,7 @@ const files = ['meta.js', ...fs.readdirSync(dir).filter(f => /^d\d+.*\.js$/.test
 for (const f of files) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 
 // structural checks
-const errs = [];
+const errs = [], seenIds = new Set();
 DATA.days.sort((a, b) => a.d - b.d);
 DATA.days.forEach((d, i) => {
   if (d.d !== i + 1) errs.push('day order: expected ' + (i + 1) + ' got ' + d.d);
@@ -30,6 +30,10 @@ DATA.days.forEach((d, i) => {
     if (!q.sec || !q.kind || !q.tech || !q.q || !q.s) errs.push(w + ' missing field');
     if (q.kind === 'mc' && (!q.opts || q.opts.length !== 5)) errs.push(w + ' mc needs 5 opts');
     if (!['drill', 'worded', 'mc', 'proof', 'ext'].includes(q.kind)) errs.push(w + ' kind');
+    // permanent id: saved ticks are keyed by it, so a question keeps its tick when it moves lesson.
+    // A new question needs an id never used before (never reuse a deleted question's id).
+    if (!/^d\d+q\d+$/.test(q.id || '')) errs.push(w + ' needs an id like "d40q13"');
+    else if (seenIds.has(q.id)) errs.push(w + ' duplicate id ' + q.id); else seenIds.add(q.id);
   });
 });
 const counts = DATA.days.map(d => d.qs.length);
@@ -83,8 +87,6 @@ const mmHTML = i => {
 let json = JSON.stringify({ chapters: DATA.chapters, sections: DATA.sections, notes: DATA.notes, days: DATA.days });
 json = json.replace(/@@MM(\d+)@@/g, (_, i) => JSON.stringify(mmHTML(+i)).slice(1, -1)).replace(/<\//g, '<\\/');
 if (errs.length) console.log('STRUCTURE ERRORS\n' + errs.join('\n'));
-const html = fs.readFileSync(path.join(dir, 'head.html'), 'utf8') +
-  '<script>\n/* ===== DATA: all plan content (days -> questions -> solution). Rendering code is below. ===== */\nconst DATA=' + json + ';\n</script>\n' +
-  fs.readFileSync(path.join(dir, 'tail.html'), 'utf8');
-fs.writeFileSync(path.join(root, 'methods.html'), html);
-console.log('wrote methods.html', (html.length / 1024).toFixed(0) + ' KB');
+const data = 'const DATA=' + json + ';\n';
+fs.writeFileSync(path.join(dir, 'data.js'), data);
+console.log('wrote src/methods/data.js', (data.length / 1024).toFixed(0) + ' KB');

@@ -1,24 +1,52 @@
-**Live site: https://claude.ai/artifact/SJQKeWBiHsGoosuXhddu5V**
+# VCE Maths study
 
-# VCE Maths summer planner
+One site for self-study in VCE Mathematical Methods Units 3&4 and Specialist Mathematics Units 1&2:
+lessons with concept summaries, worked examples and practice questions with step-by-step solutions
+(Mathematica code for every CAS-active question).
 
-Two 63-day self-study planners on one site, switched with the Methods / Specialist buttons at the top of each page.
+- `index.html`: home page, with progress for both subjects
+- `methods.html`: Methods 3&4 (probability, integration, differentiation), 63 lessons, 725 questions
+- `specialist.html`: Specialist 1&2, 81 lessons, 800 questions (lessons 64 to 81 are extra exam-style practice, one per chapter)
 
-- `index.html`: Specialist Mathematics Units 1&2
-- `methods.html`: Mathematical Methods Units 3&4 (Differentiation, Integration, Probability from first principles), 725 questions with worked solutions
+Topics can be done in any order. **Continue** opens the first lesson you haven't finished.
+**Practice set** builds a random set from the topics you pick (optionally technology-free or CAS
+only, skipping questions you've done). **Redo pile** steps through every question marked
+*Got wrong / redo* that you haven't redone yet; the "Redo flagged questions" lessons show them too.
 
-Both pages are single self-contained HTML files. Open either in a browser; KaTeX and fonts load from CDNs. Progress is saved in the browser's localStorage, separately for each page.
+## Your progress stays on your device
 
-## Rebuilding methods.html
+Ticks are saved in your browser's `localStorage`, under the same keys the two old separate sites used
+(`sm12-planner-v1` and `mm34-planner-v1`). On the same web address (`m3gabraintin-c.github.io`) the
+old ticks show up here without doing anything. **Export progress** downloads one file holding both
+subjects; **Import progress** loads it, and also accepts files exported from the old sites.
 
-`methods.html` is generated from the content in `src/`:
+Extra Specialist practice lives in `src/specialist/extra.py`. Each question there can carry `chk` answer checks, which
+the Specialist build runs through SymPy; a wrong answer stops the build.
 
-- `src/meta.js`: parts, sections and notes
-- `src/d01.js` to `src/d09.js`: the days, one week per file
-- `src/head.html`, `src/tail.html`: page shell and renderer
+Every question has a permanent `id` (in `src/specialist/week*.py` and `src/methods/d0*.js`), and its
+tick is saved against that id, not the lesson it sits in, so questions can move between lessons
+without losing progress. A new question needs an id that has never been used (the builds refuse
+duplicates), and a deleted question's id must not be reused.
 
-```bash
-node src/build.js
+## Building
+
+```
+src/
+  build.py          wraps each subject's data in the shared page; writes the three .html files
+  shell.html        subject page (layout and all page code)
+  home.html         home page
+  style.css         shared styles
+  common.js         saved progress and the shared Export/Import
+  specialist/       Specialist generator -> specialist/data.js
+  methods/          Methods generator    -> methods/data.js
 ```
 
-The build runs every Mathematica block and every answer check (`chk`) through `wolframscript`, so it needs the Wolfram Engine. Use `node src/build.js --no-wl` to skip that step (the Mathematica blocks then show no output lines).
+```bash
+cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed (needs: pip install sympy)
+node src/methods/build.js                            # only if Methods content changed (needs wolframscript)
+python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
+```
+
+Checks: `npm install katex@0.16.11` somewhere, copy `src/specialist/check.mjs` next to it, then
+`node check.mjs /path/to/specialist.html` (and `methods.html`) renders every formula.
+`src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
