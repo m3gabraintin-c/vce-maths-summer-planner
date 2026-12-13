@@ -9,7 +9,12 @@ for i in range(1, 10):
 # Mathematica code for every CAS question, with outputs from a real run (run_mma.py -> mma_out.json)
 from week3 import PRE
 MMA = json.load(open('mma_out.json'))
-cas = {f'd{d}q{i+1}': q for d, v in WEEKS.items() for i, q in enumerate(v.get('qs', [])) if q['tech'] == 'CAS'}
+# Every question carries a permanent id (saved ticks and flags are keyed by it), so moving a question
+# to another day keeps its progress. A new question gets a new, never-reused id.
+ids = [q.get('id') for v in WEEKS.values() for q in v.get('qs', [])]
+assert all(isinstance(i, str) and re.fullmatch(r'd\d+q\d+', i) for i in ids), [i for i in ids if not isinstance(i, str)][:5]
+assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
+cas = {q['id']: q for v in WEEKS.values() for q in v.get('qs', []) if q['tech'] == 'CAS'}
 ex = {f'd{d}e{i+1}': e for d, v in WEEKS.items() for i, e in enumerate(v.get('examples', []))}
 assert set(cas) | set(ex) >= set(MMA) and set(cas) <= set(MMA), (set(MMA) - set(cas) - set(ex), set(cas) - set(MMA))
 for k, code in MMA.items():

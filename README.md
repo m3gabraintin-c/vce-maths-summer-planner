@@ -18,6 +18,13 @@ to load it on another device or browser.
 
 Clearing your browser's site data, or using a private window, removes it.
 
+Each question has a permanent `id` in `src/week*.py` (for example `id="d5q3"`), and
+ticks are saved against that id, not against the day it sits on. Moving a question
+to another day keeps its tick. The ids match where each question first appeared, so
+progress saved before this change still lines up. When you add a new question, give
+it an id that has never been used; `build.py` refuses duplicates. Don't reuse the id
+of a deleted question, or its old tick would show up on the new one.
+
 ## Files
 
 - `index.html` – the whole website (one file; KaTeX loads from cdn.jsdelivr.net).
