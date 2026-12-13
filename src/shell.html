@@ -60,7 +60,7 @@ const save=()=>{if(!saveSubj(SUBJ,S))$('#msg').textContent=STORE_MSG};
 const DAYS=DATA.days, N=DAYS.length;
 const TYPE={learn:'New content',review:UNIT==='Ch'?'Chapter review':'Part review',consol:'Redo flagged questions',revise:'Revision',exam:'Practice exam'};
 const KIND={drill:'Routine',worded:'Worded',mc:'Multiple choice',proof:'Proof',ext:'Extended response'};
-const qid=(d,i)=>DAYS[d-1].qs[i].id||'d'+d+'q'+(i+1); // ticks are keyed by this id
+const qid=(d,i)=>DAYS[d-1].qs[i].id; // permanent per-question id: ticks survive moving a question to another lesson
 const qmin=q=>q.min||(q.kind==='drill'?4*Math.max(1,(q.parts||[]).length):q.kind==='mc'?4:10);
 const base={learn:20,review:10,consol:15,revise:10,exam:0};
 const dayMin=d=>d.qs.length?base[d.type]+d.qs.reduce((a,q)=>a+qmin(q),0):d.est;

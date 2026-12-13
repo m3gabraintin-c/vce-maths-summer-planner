@@ -17,7 +17,7 @@ const files = ['meta.js', ...fs.readdirSync(dir).filter(f => /^d\d+.*\.js$/.test
 for (const f of files) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 
 // structural checks
-const errs = [];
+const errs = [], seenIds = new Set();
 DATA.days.sort((a, b) => a.d - b.d);
 DATA.days.forEach((d, i) => {
   if (d.d !== i + 1) errs.push('day order: expected ' + (i + 1) + ' got ' + d.d);
@@ -30,6 +30,10 @@ DATA.days.forEach((d, i) => {
     if (!q.sec || !q.kind || !q.tech || !q.q || !q.s) errs.push(w + ' missing field');
     if (q.kind === 'mc' && (!q.opts || q.opts.length !== 5)) errs.push(w + ' mc needs 5 opts');
     if (!['drill', 'worded', 'mc', 'proof', 'ext'].includes(q.kind)) errs.push(w + ' kind');
+    // permanent id: saved ticks are keyed by it, so a question keeps its tick when it moves lesson.
+    // A new question needs an id never used before (never reuse a deleted question's id).
+    if (!/^d\d+q\d+$/.test(q.id || '')) errs.push(w + ' needs an id like "d40q13"');
+    else if (seenIds.has(q.id)) errs.push(w + ' duplicate id ' + q.id); else seenIds.add(q.id);
   });
 });
 const counts = DATA.days.map(d => d.qs.length);

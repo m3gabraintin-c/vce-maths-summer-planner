@@ -35,7 +35,7 @@ def nav(cur):
 
 def load_days(data):
     """Question ids and lesson count, read by running the data file in node."""
-    js = data + '\nconsole.log(JSON.stringify({n:DATA.days.length,ids:DATA.days.flatMap(d=>d.qs.map((q,i)=>q.id||"d"+d.d+"q"+(i+1)))}));'
+    js = data + '\nconsole.log(JSON.stringify({n:DATA.days.length,ids:DATA.days.flatMap(d=>d.qs.map(q=>q.id))}));'
     return json.loads(subprocess.run(['node', '-'], input=js, capture_output=True, text=True, check=True).stdout)
 
 info = {}
@@ -44,6 +44,7 @@ for k, v in SUBJ.items():
     assert data.startswith('const DATA=') and data.endswith(';'), k
     data = re.sub(r'(notes:|"notes":)\[.*?\](,\s*"?days"?:)', lambda m: m.group(1) + json.dumps(v['notes'] + COMMON_NOTES) + m.group(2), data, count=1, flags=re.S)
     meta = load_days(data)
+    assert all(isinstance(i, str) and re.fullmatch(r'd\d+q\d+', i) for i in meta['ids']), k + ': every question needs a permanent id'
     assert len(meta['ids']) == len(set(meta['ids'])), k + ': duplicate question ids'
     info[k] = dict(name=v['title'].replace('&', '&amp;'), blurb=v['blurb'], lessons=meta['n'], ids=meta['ids'])
     page = shell

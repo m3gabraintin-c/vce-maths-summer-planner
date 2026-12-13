@@ -18,10 +18,10 @@ Ticks are saved in your browser's `localStorage`, under the same keys the two ol
 old ticks show up here without doing anything. **Export progress** downloads one file holding both
 subjects; **Import progress** loads it, and also accepts files exported from the old sites.
 
-Each question's tick is keyed by its id. Specialist questions carry a permanent `id` in
-`src/specialist/week*.py`; a new question needs an id that has never been used (the build refuses
-duplicates). Methods ids are still positional (`d{lesson}q{n}`), so don't move Methods questions
-between lessons until they get permanent ids too.
+Every question has a permanent `id` (in `src/specialist/week*.py` and `src/methods/d0*.js`), and its
+tick is saved against that id, not the lesson it sits in, so questions can move between lessons
+without losing progress. A new question needs an id that has never been used (the builds refuse
+duplicates), and a deleted question's id must not be reused.
 
 ## Building
 
