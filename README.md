@@ -51,6 +51,12 @@ Answer check: `cd src/specialist && python3 verify_answers.py` (needs `pip insta
 recomputes every Specialist answer it can read with SymPy, prints checked / matched / mismatched / skipped, and writes
 `src/specialist/answer_report.md` listing each mismatch. It never edits a question.
 
-Checks: `npm install katex@0.16.11` somewhere, copy `src/specialist/check.mjs` next to it, then
-`node check.mjs /path/to/specialist.html` (and `methods.html`) renders every formula.
+Checks: `npm install --no-save katex@0.16.11` in the repo root, then `node src/specialist/check.mjs specialist.html`
+(and `methods.html`) renders every formula and exits with an error if any fail.
+
+CI (`.github/workflows/check.yml`) runs on every push and pull request, with SymPy only (no wolframscript):
+it rebuilds the Specialist data (every `chk` answer check), rebuilds the site, reruns `verify_answers.py`,
+fails if any rebuilt file or `answer_report.md` differs from what's committed, then runs the KaTeX check on
+both subject pages. So after changing content, rebuild, rerun `verify_answers.py` and commit all of it; a new
+mismatch then shows up in the report's diff for review. Methods isn't rebuilt in CI (it needs wolframscript).
 `src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
