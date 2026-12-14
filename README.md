@@ -7,7 +7,7 @@ lessons with concept summaries, worked examples and practice questions with step
 - `index.html`: home page, with progress for both subjects
 - `methods.html`: Methods 3&4 (probability, integration, differentiation), 68 lessons, 782 questions (lessons 64 to 68 are Part 11, prep for the
   technology-free differentiation Orientation Test, ending with a timed 50-minute practice test)
-- `specialist.html`: Specialist 1&2, 99 lessons, 1,017 questions (lessons 64 to 99 are extra exam-style practice, two sets per chapter)
+- `specialist.html`: Specialist 1&2, 103 lessons, 1,043 questions (lessons 64 to 99 are extra exam-style practice, two sets per chapter; lessons 100 to 103 are test prep for the Chapter 4 test on Mon 1 Feb 2027)
 
 Topics can be done in any order. **Continue** opens the first lesson you haven't finished.
 **Practice set** builds a random set from the topics you pick (optionally technology-free or CAS
@@ -49,6 +49,10 @@ node src/methods/build.js                            # only if Methods content c
 python3 src/methods/testprep.py                      # only if Part 11 (Methods lessons 64+) changed (needs sympy)
 python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
 ```
+
+Answer check: `cd src/specialist && python3 verify_answers.py` (needs `pip install sympy antlr4-python3-runtime==4.11`)
+recomputes every Specialist answer it can read with SymPy, prints checked / matched / mismatched / skipped, and writes
+`src/specialist/answer_report.md` listing each mismatch. It never edits a question.
 
 Checks: `npm install katex@0.16.11` somewhere, copy `src/specialist/check.mjs` next to it, then
 `node check.mjs /path/to/specialist.html` (and `methods.html`) renders every formula.
