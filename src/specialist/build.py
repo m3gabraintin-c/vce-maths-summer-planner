@@ -62,25 +62,9 @@ for i, (t, ch, ss, focus) in enumerate(P, 1):
 
 # extra practice lessons (extra.py) come after the 63 planned days; their answers are checked with SymPy
 from extra import X
-import sympy
-SYM = {k: sympy.Symbol(k, positive=True) for k in 'x y a b c h k n r t u v'.split()}
-SYM.update({'m': sympy.Symbol('m', real=True)}, **{k: sympy.Symbol(k) for k in 'p q s w'.split()})
-NS = dict(vars(sympy)); NS.update(SYM)
-def check(lhs, rhs, where):
-    L = eval(lhs, NS)
-    if re.fullmatch(r'-?\d+\.\d+', rhs.strip()):  # decimal answer: match to the places shown
-        dp = len(rhs.strip().split('.')[1]); ok = abs(float(L) - float(rhs)) <= 0.5001 * 10 ** -dp
-    else:
-        R = eval(rhs, NS)
-        B = (bool, sympy.logic.boolalg.BooleanAtom)
-        if isinstance(L, B) or isinstance(R, B): ok = bool(L) == bool(R)
-        elif isinstance(L, sympy.MatrixBase): ok = (L - R).applyfunc(sympy.simplify).is_zero_matrix
-        elif isinstance(L, (list, tuple, set)): ok = sorted(map(sympy.sympify, L), key=str) == sorted(map(sympy.sympify, R), key=str)
-        elif isinstance(L, sympy.logic.boolalg.Boolean) and not isinstance(L, sympy.Expr):
-            ok = L == R or sympy.simplify(sympy.Equivalent(L, R)) == True
-        else: ok = sympy.simplify(sympy.sympify(L) - sympy.sympify(R)) == 0
-    assert ok, f'answer check failed at {where}: {lhs} = {L}, expected {rhs}'
+from answer_check import check
 nchk = 0
+TIMED = {}  # timed test lessons: question minutes must add up to the test length
 for j, les in enumerate(X):
     n = 64 + j
     assert les['ch'] in CH, n
@@ -92,7 +76,8 @@ for j, les in enumerate(X):
         for lhs, rhs in q.pop('chk', []):
             check(lhs, rhs, q['id']); nchk += 1
         qs.append(q)
-    days.append(dict(d=n, type='extra', ch=les['ch'], secs=[], focus=les['focus'], est=0, refs='', summary='', examples=[], qs=qs))
+    if 'timed' in les: TIMED[n] = les['timed']
+    days.append(dict(d=n, type='extra', ch=les['ch'], secs=[], focus=les['focus'], est=les.get('est', 0), refs='', summary='', examples=[], qs=qs))
 ids = [q['id'] for d in days for q in d['qs']]
 assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
 print('extra lessons', len(X), 'answer checks passed', nchk)
@@ -104,6 +89,8 @@ for d in days:
     if d['qs']:
         m = base[d['type']] + sum(qmin(q) for q in d['qs'])
         print('day', d['d'], d['type'], m, 'min', len(d['qs']), 'qs')
+        if d['d'] in TIMED:
+            assert m - base[d['type']] == TIMED[d['d']], d['d']; continue
         assert 60 <= m <= 120, d['d']
         if d['type'] == 'review':
             kinds = [q['kind'] for q in d['qs']]
