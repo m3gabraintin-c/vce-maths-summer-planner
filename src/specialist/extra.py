@@ -463,7 +463,7 @@ X.append(dict(ch=9, focus="Extra exam-style practice on Chapter 9: multiplicatio
   s=A(r"\binom{10}{2}-10&=45-10=35")+r"<p>Every pair of vertices gives a side or a diagonal. \(\boxed{\text{C}}\)</p>"),
  dict(id="d71q12",sec="Mixed",kind="mc",tech="TF",q=r"How many even four-digit numbers can be made from the digits 1, 2, 3, 4, 5 with no digit repeated?",
   opts=[r"\(24\)",r"\(48\)",r"\(60\)",r"\(96\)",r"\(120\)"],chk=[("2*4*3*2","48")],
-  s=A(r"\text{last digit: 2 choices},\ \text{then }4\times3\times2&=48")+r"<p>\(\boxed{\text{B}}\)</p>"),
+  s=A(r"\text{last digit: 2 choices, then }4\times3\times2\text{ for the rest: }2\times4\times3\times2&=48")+r"<p>\(\boxed{\text{B}}\)</p>"),
  dict(id="d71q13",sec="Mixed",kind="ext",tech="TF",min=16,q=r"A club has 6 men and 4 women.",
   parts=[r"How many teams of 5 contain at least 2 women?",r"A team of 5 is chosen at random. Find the probability it contains at least 2 women.",r"All 10 members stand in a line for a photo. In how many ways can this be done with the 4 women standing together?"],
   chk=[("binomial(4,2)*binomial(6,3)+binomial(4,3)*binomial(6,2)+binomial(4,4)*binomial(6,1)","186"),("Rational(186,binomial(10,5))","Rational(31,42)"),("factorial(7)*factorial(4)","120960")],
