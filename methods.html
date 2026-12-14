@@ -68,6 +68,7 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .block{margin:22px 0}
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
 .qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .qh .n{font-family:"Zilla Slab",serif;font-size:20px;color:var(--blue);margin-right:6px}
@@ -274,10 +275,15 @@ function qHTML(d,q,i,redoOf){
 function dayQs(d){return (d.type==='consol'?flagged().map(([dd,q,i])=>[dd,q,i,qid(dd.d,i)]):[]).concat(d.qs.map((q,i)=>[d,q,i]))}
 const link=(href,t,c)=>'<a'+(c?' class="'+c+'"':'')+' href="'+href+'">'+t+'</a>';
 const btn=(n,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-qn="'+n+'">'+t+'</button>';
+function scHTML(d){ // quick self-check at the end of a lesson: not ticked or counted, answers behind a button
+  if(!d.sc||!d.sc.length)return '';
+  return '<section class="sc" aria-label="Quick self-check"><h3>Quick self-check</h3><p class="meta">Three short questions on this lesson, about 5 minutes. Not counted in your progress.</p>'+
+    d.sc.map((c,i)=>{const id='sc'+d.d+'-'+(i+1);return '<div class="scq"><p><b>'+(i+1)+'.</b> '+c.q+'</p><button data-sol="'+id+'" aria-expanded="false">Show answer</button><div class="sol" id="s-'+id+'" hidden>'+c.a+'</div></div>'}).join('')+'</section>';
+}
 function qBox(d,qn){ // one question at a time; Previous/Next swap it in place
-  const qs=dayQs(d);if(!qs.length)return '<p class="empty">'+(d.type==='consol'?'Nothing flagged yet. Questions you mark "Got wrong / redo" in any lesson show up here.':'No questions in this lesson.')+'</p>';
+  const qs=dayQs(d);if(!qs.length)return '<p class="empty">'+(d.type==='consol'?'Nothing flagged yet. Questions you mark "Got wrong / redo" in any lesson show up here.':'No questions in this lesson.')+'</p>'+scHTML(d);
   qn=Math.min(qs.length,Math.max(1,qn));const [dd,q,i,redo]=qs[qn-1];
-  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Lesson '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+
+  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Lesson '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+(qn===qs.length?scHTML(d):'')+
     '<nav class="dnav bot" aria-label="Question navigation"><span>'+(qn>1?btn(qn-1,'← Previous'):'')+'</span><span>'+(qn<qs.length?btn(qn+1,'Next →','pri'):link('#continue','Finished: next lesson','back'))+'</span></nav>';
 }
 function lessonHead(d){
@@ -310,7 +316,9 @@ function buildPrint(){ // every question of the lesson on paper, with ruled work
       const opts=q.opts?'<ol class="parts opts">'+q.opts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
       const lines=q.kind==='mc'?2:Math.min(14,3+Math.round(qmin(q)*0.6));
       return '<div class="pq"><div class="qh"><span class="n">'+num(x,n+1)+'</span><span class="tag">'+esc(q.sec)+'</span><span class="tag">'+KIND[q.kind]+'</span><span class="tag">'+(q.tech==='CAS'?'CAS-active':'Technology-free')+'</span><span class="tag">'+qmin(q)+' min</span></div><div>'+q.q+'</div>'+parts+opts+'<div class="work">'+'<i></i>'.repeat(lines)+'</div></div>'}).join('');
-    h+='<section class="pans"><h3>Answers · Lesson '+d.d+'</h3>'+qs.map((x,n)=>'<div class="pa"><b>'+num(x,n+1)+'</b>'+x[1].s+'</div>').join('')+'</section>';
+    const sc=d.sc||[];
+    if(sc.length)h+='<h3>Quick self-check</h3>'+sc.map((c,i)=>'<div class="pq"><div class="qh"><span class="n">Self-check '+(i+1)+'</span></div><div>'+c.q+'</div><div class="work">'+'<i></i>'.repeat(3)+'</div></div>').join('');
+    h+='<section class="pans"><h3>Answers · Lesson '+d.d+'</h3>'+qs.map((x,n)=>'<div class="pa"><b>'+num(x,n+1)+'</b>'+x[1].s+'</div>').join('')+sc.map((c,i)=>'<div class="pa"><b>Self-check '+(i+1)+'</b><p>'+c.a+'</p></div>').join('')+'</section>';
   }
   $('#print').innerHTML=h;math($('#print'));document.body.classList.add('printing');
 }
