@@ -5,7 +5,8 @@ lessons with concept summaries, worked examples and practice questions with step
 (Mathematica code for every CAS-active question).
 
 - `index.html`: home page, with progress for both subjects
-- `methods.html`: Methods 3&4 (probability, integration, differentiation), 63 lessons, 725 questions
+- `methods.html`: Methods 3&4 (probability, integration, differentiation), 68 lessons, 782 questions (lessons 64 to 68 are Part 11, prep for the
+  technology-free differentiation Orientation Test, ending with a timed 50-minute practice test)
 - `specialist.html`: Specialist 1&2, 103 lessons, 1,043 questions (lessons 64 to 99 are extra exam-style practice, two sets per chapter; lessons 100 to 103 are test prep for the Chapter 4 test on Mon 1 Feb 2027)
 
 Topics can be done in any order. **Continue** opens the first lesson you haven't finished.
@@ -39,11 +40,13 @@ src/
   common.js         saved progress and the shared Export/Import
   specialist/       Specialist generator -> specialist/data.js
   methods/          Methods generator    -> methods/data.js
+                    methods/testprep.py  -> methods/testprep.js (Part 11, appended after data.js; every answer SymPy-checked)
 ```
 
 ```bash
 cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed (needs: pip install sympy)
 node src/methods/build.js                            # only if Methods content changed (needs wolframscript)
+python3 src/methods/testprep.py                      # only if Part 11 (Methods lessons 64+) changed (needs sympy)
 python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
 ```
 
