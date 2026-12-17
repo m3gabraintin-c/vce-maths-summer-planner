@@ -1,0 +1,122 @@
+// Saved progress (src/common.js): what survives in localStorage, the Methods day-order remap, Export/Import.
+// If one of these fails, a change has put Tian's saved ticks at risk. Fix the code, not the test,
+// unless the change was meant to alter how progress is stored (and then old saves must still load).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadCommon, pageData } from './helpers.mjs';
+
+const MM = 'mm34-planner-v1', SM = 'sm12-planner-v1';
+// The Methods reorder of 13 Dec 2026: old day -> new day (probability moved to the front).
+const oldToNew = n => n <= 17 ? n + 32 : n <= 28 ? n + 4 : n <= 49 ? n - 28 : n;
+
+test('localStorage keys are the ones the old separate sites used', () => {
+  const { SUBJECTS } = loadCommon();
+  assert.equal(SUBJECTS.specialist.key, SM, 'changing this key hides every saved Specialist tick');
+  assert.equal(SUBJECTS.methods.key, MM, 'changing this key hides every saved Methods tick');
+});
+
+test('Methods remap sends each old day to the documented new day', () => {
+  const { remapMethods } = loadCommon();
+  for (let n = 1; n <= 70; n++) {
+    const o = remapMethods({ done: { [`d${n}q3`]: 1 } });
+    assert.deepEqual(Object.keys(o.done), [`d${oldToNew(n)}q3`], `old day ${n}`);
+    assert.equal(o.v, 2);
+  }
+});
+
+test('Methods remap is a one-to-one reshuffle of days 1-63 (no two old days land on one new day)', () => {
+  const seen = new Set();
+  for (let n = 1; n <= 63; n++) seen.add(oldToNew(n));
+  assert.equal(seen.size, 63);
+  assert.ok([...seen].every(n => n >= 1 && n <= 63));
+});
+
+test('Methods remap moves done, wrong and redo together and only runs once', () => {
+  const { remapMethods } = loadCommon();
+  const o = remapMethods({ done: { d1q1: 1 }, wrong: { d18q2: 1 }, redo: { d29q4: 1 } });
+  assert.deepEqual(o, { done: { d33q1: 1 }, wrong: { d22q2: 1 }, redo: { d1q4: 1 }, v: 2 });
+  const again = remapMethods(structuredClone(o));
+  assert.deepEqual(again, o, 'a v:2 save must never be remapped a second time');
+});
+
+test('every current Methods question in lessons 1-63 is reachable from an old-order tick', () => {
+  // A tick saved before the reorder (old id) must land on a question that exists now.
+  const { remapMethods } = loadCommon();
+  const newToOld = new Map(Array.from({ length: 63 }, (_, i) => [oldToNew(i + 1), i + 1]));
+  for (const d of pageData('methods').days.filter(d => d.d <= 63)) for (const q of d.qs) {
+    const [, n, k] = q.id.match(/^d(\d+)q(\d+)$/);
+    const old = `d${newToOld.get(+n)}q${k}`;
+    assert.deepEqual(Object.keys(remapMethods({ done: { [old]: 1 } }).done), [q.id], `old tick ${old}`);
+  }
+});
+
+test('clean() keeps done/wrong/redo, drops anything else, and survives junk', () => {
+  const { clean } = loadCommon();
+  assert.deepEqual(clean('specialist', { done: { d1q1: 1 }, wrong: {}, redo: {}, junk: 5 }), { done: { d1q1: 1 }, wrong: {}, redo: {} });
+  for (const bad of [null, undefined, 7, 'x', []]) assert.deepEqual(clean('specialist', bad), { done: {}, wrong: {}, redo: {} });
+  assert.deepEqual(clean('methods', null), { done: {}, wrong: {}, redo: {}, v: 2 });
+});
+
+test('loading an old Methods save remaps it and writes it back with v:2', () => {
+  const c = loadCommon({ storage: { [MM]: { done: { d1q1: 1, d50q2: 1 } } } });
+  assert.deepEqual(c.loadSubj('methods').done, { d33q1: 1, d50q2: 1 });
+  assert.deepEqual(c.saved(MM), { done: { d33q1: 1, d50q2: 1 }, wrong: {}, redo: {}, v: 2 });
+  assert.deepEqual(c.loadSubj('methods').done, { d33q1: 1, d50q2: 1 }, 'second load must not move ticks again');
+});
+
+test('loading a Specialist save leaves ids alone and does not rewrite storage', () => {
+  const raw = { done: { d1q1: 1, d70q2: 1 }, wrong: { d5q5: 1 }, redo: {} };
+  const c = loadCommon({ storage: { [SM]: raw } });
+  assert.deepEqual(c.loadSubj('specialist'), raw);
+  assert.deepEqual(c.saved(SM), raw);
+});
+
+test('saveSubj then loadSubj round-trips for both subjects', () => {
+  const c = loadCommon();
+  const S = { done: { d3q1: 1 }, wrong: { d3q2: 1 }, redo: { d3q2: 1 } };
+  assert.equal(c.saveSubj('specialist', S), true);
+  assert.deepEqual(c.loadSubj('specialist'), S);
+  assert.equal(c.saveSubj('methods', { ...S, v: 2 }), true);
+  assert.deepEqual(c.loadSubj('methods'), { ...S, v: 2 });
+});
+
+test('Import: a two-subject export file restores both subjects', () => {
+  const c = loadCommon({ subj: 'specialist' });
+  const file = { vce: 1, specialist: { done: { d2q1: 1 }, wrong: {}, redo: {} }, methods: { done: { d40q1: 1 }, wrong: {}, redo: {}, v: 2 } };
+  const { got, msg } = c.importText(file);
+  assert.match(msg, /Progress loaded for Specialist Maths 1&2 and Methods 3&4/);
+  assert.deepEqual(got.specialist.done, { d2q1: 1 });
+  assert.deepEqual(c.saved(SM).done, { d2q1: 1 });
+  assert.deepEqual(c.saved(MM).done, { d40q1: 1 });
+});
+
+test('Import: an export made on any page loads back to the same state (round trip)', () => {
+  const S = { specialist: { done: { d9q1: 1 }, wrong: { d9q2: 1 }, redo: {} }, methods: { done: { d1q1: 1 }, wrong: {}, redo: {}, v: 2 } };
+  const a = loadCommon({ storage: { [SM]: S.specialist, [MM]: S.methods } });
+  const exported = { vce: 1, specialist: a.loadSubj('specialist'), methods: a.loadSubj('methods') };
+  const b = loadCommon();
+  b.importText(exported);
+  assert.deepEqual(b.loadSubj('specialist'), S.specialist);
+  assert.deepEqual(b.loadSubj('methods'), S.methods);
+});
+
+test('Import: old single-subject files go to the right subject', () => {
+  // Old Methods files carry v:2 and load from any page; old files without v belong to the page they are imported on.
+  const home = loadCommon();
+  assert.deepEqual(Object.keys(home.importText({ done: { d33q1: 1 }, wrong: {}, redo: {}, v: 2 }).got), ['methods']);
+  assert.match(home.importText({ done: { d1q1: 1 } }).msg, /Open that subject's page/);
+  const spec = loadCommon({ subj: 'specialist' });
+  spec.importText({ done: { d1q1: 1 }, wrong: {}, redo: {} });
+  assert.deepEqual(spec.saved(SM).done, { d1q1: 1 });
+  const meth = loadCommon({ subj: 'methods' });
+  meth.importText({ done: { d1q1: 1 }, wrong: {}, redo: {} }); // pre-reorder Methods file: remapped on import
+  assert.deepEqual(meth.saved(MM).done, { d33q1: 1 });
+});
+
+test('Import: rubbish is refused and nothing is saved', () => {
+  const c = loadCommon({ subj: 'specialist' });
+  for (const bad of ['not json', 'null', '42', '{}', '{"vce":1}']) {
+    assert.match(c.importText(bad).msg, /not a valid progress file/, bad);
+  }
+  assert.deepEqual(c.localStorage.store, {});
+});

@@ -1,0 +1,93 @@
+# CLAUDE.md
+
+A static self-study site for VCE Mathematical Methods Units 3&4 and Specialist Mathematics Units 1&2.
+One student (Tian, Melbourne) uses it daily on GitHub Pages (`m3gabraintin-c.github.io`), and their
+saved ticks live only in their browser. Losing or scrambling those ticks is the worst bug this repo can have.
+
+## Before you commit
+
+```bash
+bash tests/check.sh
+```
+
+It rebuilds everything that can be rebuilt here, runs every SymPy answer check, runs the tests in `tests/`,
+and fails if a committed output differs from a fresh build. First-time setup:
+
+```bash
+pip install sympy antlr4-python3-runtime==4.11
+npm install --no-save katex@0.16.11     # optional: adds the KaTeX formula check
+```
+
+Playwright's Chromium is preinstalled in the Claude cloud container; elsewhere the page tests skip themselves.
+`npm test` runs only the tests (about 2 seconds) against the committed `.html` files, so rebuild first.
+
+Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`,
+`src/specialist/data.js`, `src/methods/testprep.js` and `src/specialist/answer_report.md` are all generated:
+never edit them by hand.
+
+## Layout
+
+```
+index.html, methods.html, specialist.html   built pages (generated, committed, served by Pages)
+src/build.py        wraps each subject's data in shell.html/home.html with style.css + common.js
+src/shell.html      subject page: lesson list, lesson view, practice sets, redo pile, print (all the page JS)
+src/home.html       home page: progress for both subjects
+src/common.js       saved progress (localStorage), Methods day-order remap, Export/Import
+src/style.css       shared styles (light grid-paper theme only)
+src/specialist/     Python generator -> data.js
+  plan.py             chapters, sections, the original 63-lesson skeleton
+  week1-9.py          lessons 1-63 content
+  extra.py            lessons 64+ (extra practice, test prep), each question can carry chk answer checks
+  answer_check.py     the chk evaluator shared by build.py and verify_answers.py
+  verify_answers.py   recomputes every answer it can read; writes answer_report.md
+  mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
+src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolframscript to rebuild)
+  testprep.py         lessons 64+ (Part 11), SymPy-checked -> testprep.js, appended after data.js
+tests/              node --test suites, check.sh, question-id registry
+```
+
+Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, then
+`python3 src/methods/testprep.py`, then `python3 src/build.py`, then `cd src/specialist && python3 verify_answers.py`.
+
+## Saved progress: rules that protect Tian's ticks
+
+- localStorage keys are `sm12-planner-v1` (Specialist) and `mm34-planner-v1` (Methods), shared with the old
+  separate sites. Never rename them.
+- A save is `{done:{id:1}, wrong:{id:1}, redo:{id:1}}`; Methods saves also carry `v:2`.
+- Ticks are keyed by each question's permanent `id` (`d{lesson}q{n}` from when it was written), not by
+  position. Moving a question to another lesson keeps its id. A new question gets an id never used before.
+- Every id ever used is listed in `tests/question-ids/{specialist,methods}.txt`. After adding questions,
+  run `python3 src/build.py && node tests/question-ids.mjs`. Deleting a question for good: add ` retired`
+  after its id in that file. Never reuse a retired id: old ticks would attach to the new question.
+- Methods saves from before 13 Dec 2026 used the old day order; `remapMethods` in common.js moves them once
+  and marks `v:2`. Don't change that mapping. Specialist has no version flag and needs none.
+- Append new lessons at the END (`X` in extra.py, `L` in testprep.py) so lesson numbers never shift.
+  `testprep.js` throws if Methods doesn't have exactly 63 lessons before it.
+- Anything that changes how progress is stored needs old saves and old Export files to keep loading.
+  The tests in `tests/progress.test.mjs` cover today's formats; add a case for any new one.
+
+## Content conventions
+
+- Questions are fresh VCAA-style, never copied from the textbook or past exams. Every answer is checked:
+  `chk=[(expr, expected)]` in extra.py / testprep.py runs through SymPy and a failure stops the build.
+  In Specialist chk, `x y a b c h k n r t u v` are positive symbols and `m` is real (use `m` when solving for
+  negative roots); write `Integer(3)/4` or `Rational(3,4)`, not `3/4`.
+- Don't `\boxed` a partial-fraction form that still has unknowns: verify_answers flags it as a mismatch.
+- A question dict: `id, sec, kind (drill|worded|mc|proof|ext), tech (TF|CAS), q, s`, optional `parts`,
+  `opts` (exactly 5 for mc), `min`. Specialist build.py requires each lesson's minutes to land in 60-120, except
+  timed tests (`timed=N`, question minutes must add up to N).
+- Maths is KaTeX: `\(...\)` inline, `\[...\]` display. Write `\lt`/`\gt` inside maths, never a bare `<` or `>`
+  (it would be read as an HTML tag; the Specialist generator converts them, testprep.py doesn't).
+- Australian spelling (factorise, analyse). Plain, direct wording; no filler.
+- Methods lessons 1-63 can't be rebuilt without wolframscript. To fix their content, edit BOTH the
+  `d0*.js` source and `src/methods/data.js`; a test fails if their questions drift apart.
+
+## Working in this repo
+
+- Tian wants no fixed day order: topics in any order, finish the course fast. Don't add dates or pacing.
+- Work on a branch and open a PR. PRs for steps of Tian's prompt tracker merge once their checks pass
+  (Tian's rule since 14 Dec 2026); any other PR waits for Tian to merge it.
+- Parallel PRs usually conflict on README.md and the built `.html` files: merge main, keep both README
+  lines, then rebuild instead of hand-merging the `.html`.
+- The cloud container can't reach `*.github.io` or `cdn.jsdelivr.net`; the page tests serve the files
+  locally and run without KaTeX.
