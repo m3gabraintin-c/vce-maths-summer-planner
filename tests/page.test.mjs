@@ -1,0 +1,94 @@
+// The built pages in headless Chromium: lessons render, ticks save and reload, old Methods saves migrate,
+// the home page counts progress. Skips itself when Playwright isn't installed (the cloud container has it).
+// KaTeX's CDN is blocked here, so maths shows as raw TeX; that's fine for these checks.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { ROOT, pageData } from './helpers.mjs';
+
+let chromium = null;
+try { ({ chromium } = createRequire(import.meta.url)('playwright')) } catch { }
+const skip = chromium ? false : 'Playwright not installed';
+const SITE = 'http://site.test/'; // served from disk, one origin for all pages like github.io
+
+async function open(t, storage = {}) {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const ctx = await browser.newContext();
+  await ctx.route('**/*', r => {
+    const u = new URL(r.request().url());
+    if (u.host !== 'site.test') return r.abort();
+    const f = path.join(ROOT, u.pathname === '/' ? 'index.html' : u.pathname.slice(1));
+    return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/html' }) : r.fulfill({ status: 404 });
+  });
+  await ctx.addInitScript(s => { if (!sessionStorage.getItem('seeded')) { for (const k in s) localStorage.setItem(k, s[k]); sessionStorage.setItem('seeded', 1) } },
+    Object.fromEntries(Object.entries(storage).map(([k, v]) => [k, JSON.stringify(v)])));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  t.after(() => assert.deepEqual(errors, [], 'page threw errors'));
+  const saved = async key => JSON.parse(await page.evaluate(k => localStorage.getItem(k), key) || 'null');
+  return { page, saved };
+}
+
+for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1']]) {
+  test(`${subj}.html: lesson list, ticking a question, reload keeps it`, { skip }, async t => {
+    const { page, saved } = await open(t);
+    const data = pageData(subj);
+    await page.goto(SITE + subj + '.html');
+    assert.equal(await page.locator('#list a.day').count(), data.days.length, 'one link per lesson');
+    const total = data.days.reduce((a, d) => a + d.qs.length, 0);
+    assert.equal(await page.textContent('#ot'), `0 / ${total} questions`);
+
+    const d = data.days.find(d => d.qs.length >= 2 && d.d > 1);
+    await page.goto(SITE + subj + `.html#day-${d.d}`);
+    await page.check(`input[data-k=done][data-id=${d.qs[0].id}]`);
+    assert.deepEqual((await saved(key)).done, { [d.qs[0].id]: 1 });
+    await page.reload();
+    assert.ok(await page.isChecked(`input[data-k=done][data-id=${d.qs[0].id}]`), 'tick survives a reload');
+    assert.equal(await page.textContent('#ot'), `1 / ${total} questions`);
+
+    // Next question, mark it wrong: it joins the redo pile
+    await page.click('button[data-qn="2"]');
+    await page.check(`input[data-k=wrong][data-id=${d.qs[1].id}]`);
+    assert.deepEqual((await saved(key)).wrong, { [d.qs[1].id]: 1 });
+    await page.goto(SITE + subj + '.html#redo');
+    await page.waitForSelector(`input[data-k=redo][data-id=${d.qs[1].id}]`);
+    await page.check(`input[data-k=redo][data-id=${d.qs[1].id}]`);
+    assert.deepEqual((await saved(key)).redo, { [d.qs[1].id]: 1 });
+  });
+
+  test(`${subj}.html: Continue opens the first unfinished lesson`, { skip }, async t => {
+    const data = pageData(subj);
+    const first = data.days.find(d => d.qs.length);
+    const done = Object.fromEntries(first.qs.map(q => [q.id, 1]));
+    const next = data.days.find(d => d.qs.length && d !== first);
+    const { page } = await open(t, { [key]: { done, wrong: {}, redo: {}, ...(subj === 'methods' ? { v: 2 } : {}) } });
+    await page.goto(SITE + subj + '.html#continue');
+    await page.waitForFunction(() => /^#day-\d+$/.test(location.hash));
+    assert.equal(await page.evaluate(() => location.hash), `#day-${next.d}`);
+  });
+}
+
+test('methods.html: a tick saved before the 13 Dec reorder shows on the moved question', { skip }, async t => {
+  const { page, saved } = await open(t, { 'mm34-planner-v1': { done: { d1q1: 1 }, wrong: {}, redo: {} } });
+  await page.goto(SITE + 'methods.html#day-33');
+  assert.ok(await page.isChecked('input[data-k=done][data-id=d33q1]'), 'old Day 1 Q1 is now Lesson 33 Q1');
+  assert.deepEqual(await saved('mm34-planner-v1'), { done: { d33q1: 1 }, wrong: {}, redo: {}, v: 2 });
+});
+
+test('index.html: home page counts both subjects', { skip }, async t => {
+  const spec = pageData('specialist'), meth = pageData('methods');
+  const s1 = spec.days[0].qs[0].id, m1 = meth.days[0].qs[0].id;
+  const { page } = await open(t, {
+    'sm12-planner-v1': { done: { [s1]: 1 }, wrong: { [s1]: 1 }, redo: {} },
+    'mm34-planner-v1': { done: { [m1]: 1 }, wrong: {}, redo: {}, v: 2 },
+  });
+  await page.goto(SITE);
+  const cards = await page.locator('#subjs .card').allTextContents();
+  const total = d => d.days.reduce((a, x) => a + x.qs.length, 0);
+  assert.ok(cards.some(c => c.includes('Specialist') && c.includes(`1 / ${total(spec)}`) && c.includes('1 flagged to redo')), cards.join('\n'));
+  assert.ok(cards.some(c => c.includes('Methods') && c.includes(`1 / ${total(meth)}`)), cards.join('\n'));
+});
