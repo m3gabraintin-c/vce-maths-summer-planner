@@ -87,13 +87,14 @@ function groups(){
   const mix=g.get('mix');g.delete('mix');const out=[...g.entries()];if(mix)out.push(['mix',mix]);return out;
 }
 const RATE=['','Shaky','Okay','Solid'];
+const rates=()=>S.rate||(S.rate={}); // ratings live in S.rate only once there is one
 function testFor(d){ // the soonest test still to come that covers this lesson's topic
   const today=new Date().toISOString().slice(0,10);
   return TESTS.filter(t=>t.date>=today&&topical(d)&&t.ch.includes(d.ch)).sort((a,b)=>a.date<b.date?-1:1)[0];
 }
 const testDate=t=>new Date(t.date+'T12:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
 function revisitHTML(){ // lessons rated shaky, those whose test is soonest first
-  const sh=DAYS.filter(d=>S.rate[d.d]===1).map(d=>[d,testFor(d)]);
+  const sh=DAYS.filter(d=>rates()[d.d]===1).map(d=>[d,testFor(d)]);
   if(!sh.length)return '';
   sh.sort(([a,ta],[b,tb])=>ta&&tb?(ta.date<tb.date?-1:ta.date>tb.date?1:a.d-b.d):ta?-1:tb?1:a.d-b.d);
   return '<section class="wkblk revisit"><div class="wkh"><h3>Revisit</h3><span>'+sh.length+' lesson'+(sh.length>1?'s':'')+' you rated shaky</span></div><div class="dl">'+
@@ -102,7 +103,7 @@ function revisitHTML(){ // lessons rated shaky, those whose test is soonest firs
 }
 function rateHTML(d){
   if(!d.qs.length)return '';
-  const r=S.rate[d.d]||0;
+  const r=rates()[d.d]||0;
   return '<section class="block rate" aria-label="Rate this lesson"><h3>How did this lesson go?</h3><p class="meta">Rate it when you\'ve finished. Shaky lessons go on the Revisit list at the top of All lessons.</p><div class="ctl" role="group" aria-label="Rating">'+
     [1,2,3].map(v=>'<button data-rate="'+v+'" aria-pressed="'+(r===v)+'"'+(r===v?' class="pri"':'')+'>'+v+' · '+RATE[v]+'</button>').join('')+'</div></section>';
 }
@@ -251,7 +252,7 @@ function route(){
 function all(){renderProgress();route()}
 
 $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}
-  const rb=e.target.closest('[data-rate]');if(rb){const v=+rb.dataset.rate;if(S.rate[cur]===v)delete S.rate[cur];else S.rate[cur]=v;save();$('#ratebox').innerHTML=rateHTML(DAYS[cur-1]);$('#ratebox [data-rate="'+v+'"]')?.focus();return}
+  const rb=e.target.closest('[data-rate]');if(rb){const v=+rb.dataset.rate;if(rates()[cur]===v)delete rates()[cur];else rates()[cur]=v;save();$('#ratebox').innerHTML=rateHTML(DAYS[cur-1]);$('#ratebox [data-rate="'+v+'"]')?.focus();return}
   if(e.target.closest('#pgo')){startPractice();return}
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
   const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}

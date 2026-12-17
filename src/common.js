@@ -10,8 +10,9 @@ const remapMethods=o=>{if(o.v===2)return o;const m=n=>n<=17?n+32:n<=28?n+4:n<=49
 const clean=(subj,o)=>{o=o&&typeof o==='object'?o:{};if(subj==='methods')remapMethods(o);
  const r={done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};if(subj==='methods')r.v=2;
  // rate: {lesson number: 1 shaky, 2 okay, 3 solid}, added 14 Dec 2026; files without it just have no ratings
- r.rate={};if(o.rate&&typeof o.rate==='object')for(const k in o.rate)if(/^\d+$/.test(k)&&[1,2,3].includes(o.rate[k]))r.rate[k]=o.rate[k];
- return r};
+ // only kept when it holds a rating, so saves without ratings stay exactly as they were
+ const rate={};if(o.rate&&typeof o.rate==='object')for(const k in o.rate)if(/^\d+$/.test(k)&&[1,2,3].includes(o.rate[k]))rate[k]=o.rate[k];
+ if(Object.keys(rate).length)r.rate=rate;return r};
 let canStore=true;
 function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
