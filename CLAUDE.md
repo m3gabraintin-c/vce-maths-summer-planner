@@ -85,8 +85,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 ## Working in this repo
 
 - Tian wants no fixed day order: topics in any order, finish the course fast. Don't add dates or pacing.
-- Work on a branch and open a PR. Leave merging to Tian. PRs that only add content or tests can be
-  described as such; anything that changes how the site behaves waits for Tian's review.
+- Work on a branch and open a PR. PRs for steps of Tian's prompt tracker merge once their checks pass
+  (Tian's rule since 14 Dec 2026); any other PR waits for Tian to merge it.
 - Parallel PRs usually conflict on README.md and the built `.html` files: merge main, keep both README
   lines, then rebuild instead of hand-merging the `.html`.
 - The cloud container can't reach `*.github.io` or `cdn.jsdelivr.net`; the page tests serve the files
