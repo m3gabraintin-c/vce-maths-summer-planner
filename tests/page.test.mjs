@@ -221,6 +221,23 @@ test('methods.html: Past exams page links to VCAA and covers every part', { skip
   assert.ok(parts.every(p => /Lesson \d+/.test(p)), parts.join('\n'));
 });
 
+test('specialist34.html: Formulas and Past exams pages link to lessons and VCAA', { skip }, async t => {
+  const { page } = await open(t);
+  await page.goto(SITE + 'specialist34.html');
+  await page.locator('#rulesbtn').click();
+  await page.locator('#page .rules dt a').first().waitFor();
+  const links = await page.locator('#page .rules dt a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.ok(links.length >= 30 && links.every(h => /^#day-\d+$/.test(h)), links.join(' '));
+  await page.goto(SITE + 'specialist34.html');
+  await page.locator('#examsbtn').click();
+  await page.locator('#page .links a').first().waitFor();
+  const hrefs = await page.locator('#page .links a').evaluateAll(as => as.map(a => [a.href, a.target]));
+  assert.ok(hrefs.length >= 1 && hrefs.every(([h, tg]) => h.startsWith('https://vcaa.vic.edu.au/') && tg === '_blank'), JSON.stringify(hrefs));
+  const parts = await page.locator('#page .exparts dt').allTextContents();
+  assert.equal(parts.length, 14);
+  assert.ok(parts.every(p => /Lesson \d+/.test(p)), parts.join('\n'));
+});
+
 test('Progress page: questions done and ratings per topic, without changing the save', { skip }, async t => {
   const meth = pageData('methods');
   const l1 = meth.days[0], save = { v: 2, done: { [l1.qs[0].id]: 1, [l1.qs[1].id]: 1 }, wrong: { [l1.qs[2].id]: 1 }, redo: {}, rate: { [l1.d]: 1, [meth.days[1].d]: 3 } };

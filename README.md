@@ -10,9 +10,9 @@ lessons with concept summaries, worked examples and practice questions with step
   are tech-free drills, ten exact-answer questions for each of Parts 1 to 10)
 - `specialist.html`: Specialist 1&2, 103 lessons, 1,043 questions (lessons 64 to 99 are extra exam-style practice, two sets per chapter; lessons 100 to 103 are test prep for the Chapter 4 test on Mon 1 Feb 2027)
 
-- `specialist34.html`: Specialist 3&4, being built chapter by chapter from a 58-lesson plan that follows the Cambridge
-  Units 3&4 textbook (`src/specialist34/plan.py`). Lessons 1 to 53 so far: preliminary topics, logic and proof, circular
-  functions, vectors, vector equations of lines and planes, complex numbers, a revision lesson on Chapters 1 to 6, differentiation and rational functions, integration techniques and applications, differential equations, kinematics, vector calculus, mixed calculus revision, linear combinations of random variables, the sample mean, confidence intervals and hypothesis tests. Every answer is SymPy-checked at build time; CAS questions show TI-Nspire and ClassPad steps. Progress saves
+- `specialist34.html`: Specialist 3&4, built from a 58-lesson plan that follows the Cambridge
+  Units 3&4 textbook (`src/specialist34/plan.py`). All 58 lessons: preliminary topics, logic and proof, circular
+  functions, vectors, vector equations of lines and planes, complex numbers, a revision lesson on Chapters 1 to 6, differentiation and rational functions, integration techniques and applications, differential equations, kinematics, vector calculus, mixed calculus revision, linear combinations of random variables, the sample mean, confidence intervals and hypothesis tests, then whole-course revision, two timed practice exams (tech-free and CAS) and a final redo. It also has a Formulas page and a Past exams page linking to VCAA. Every answer is SymPy-checked at build time; CAS questions show TI-Nspire and ClassPad steps. Progress saves
   under its own key, `sm34-planner-v1`.
 
 Topics can be done in any order. **Continue** opens the first lesson you haven't finished.

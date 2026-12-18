@@ -70,8 +70,25 @@ for i in range(1, K + 1):
     days.append(d)
 assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
 
+# Formulas page (each rule links to the first learn lesson teaching its section) and Past exams page, from rules.py.
+# They only appear once every lesson is written, since a rule can't link to a lesson that isn't there yet.
+extra = ''
+if K == len(P):
+    from rules import R, SHEET, EXAMS
+    first = {}
+    for d in days:
+        if d['type'] == 'learn':
+            for sc in d['secs']: first.setdefault(sc, d['d'])
+    rules = []
+    for topic, rs in R:
+        for sec, name, tex in rs: assert sec in first, f'rule {name}: no learn lesson teaches {sec}'
+        rules.append(dict(t=topic, r=[dict(n=name, f=tex, sec=sec, d=first[sec]) for sec, name, tex in rs]))
+    assert all(int(k) in CH for k in EXAMS['parts']), 'Past exams parts must be chapter numbers'
+    assert all(u.startswith('https://vcaa.vic.edu.au/') for u, _, _ in EXAMS['links'])
+    extra = ',\nrules:' + js(rules) + ',\nrulesLink:' + json.dumps(SHEET) + ',\nexams:' + json.dumps(EXAMS, ensure_ascii=False)
+
 notes = []  # src/build.py fills these in
-data = ('const DATA={chapters:' + json.dumps({str(k): v for k, v in CH.items()}) + ',\nsections:' + json.dumps(SEC) +
+data = ('const DATA={chapters:' + json.dumps({str(k): v for k, v in CH.items()}) + ',\nsections:' + json.dumps(SEC) + extra +
         ',\nnotes:' + json.dumps(notes) + ',\ndays:[\n' + ',\n'.join(js(d) for d in days) + '\n]};')
 open(os.path.join(here, 'data.js'), 'w', encoding='utf-8').write(data + '\n')
 print(f'wrote data.js: {K} of {len(P)} lessons, {len(ids)} questions, {nchk} answer checks passed')
