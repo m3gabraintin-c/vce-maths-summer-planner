@@ -70,6 +70,9 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
 .revisit{border-left:4px solid var(--red);padding-left:12px}
 .hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}
+.tool summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tool input{width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
+.argand{display:block;width:100%;max-width:340px;margin:12px 0;background:var(--paper);border:1.5px solid var(--line);border-radius:10px}.argand .gr{stroke:var(--line);stroke-width:1}.argand .ax{stroke:var(--ink);stroke-width:1.5}.argand text{font-size:13px;fill:var(--ink)}
+.tt{border-collapse:collapse;width:100%;font-size:15px}.tt th,.tt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tt td:nth-child(2),.tt th{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
 .qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
@@ -336,6 +339,35 @@ function qBox(d,qn){ // one question at a time; Previous/Next swap it in place
 function lessonHead(d){
   return '<div class="meta"><span class="t-'+d.type+'"><b>'+TYPE[d.type]+'</b></span><span>'+esc(label(d))+'</span>'+(d.type==='learn'?'<span>Sections '+d.secs.map(s=>esc(s+' '+DATA.sections[s])).join('; ')+'</span>':'')+'<span><b>'+dayMin(d)+' min</b> estimated</span></div>';
 }
+/* ===== Interactive tools on some lessons (plain SVG, no library). TOOLS[subject][chapter] = {title, html(), update(box)} ===== */
+const cx={ // complex numbers as [re, im]
+  parse(t){t=String(t).replace(/\s+/g,'').replace(/[jJ]/g,'i').replace(/−/g,'-');if(!t)return null;
+    const m=t.match(/^([+-]?(?:\d+\.?\d*|\.\d+))?(?:([+-])((?:\d+\.?\d*|\.\d+)?)i)?$/)||t.match(/^()([+-]?)((?:\d+\.?\d*|\.\d+)?)i$/);
+    if(!m||(!m[1]&&m[2]===undefined))return null;const re=m[1]?+m[1]:0;const im=m[2]===undefined?0:(m[2]==='-'?-1:1)*(m[3]===''||m[3]===undefined?1:+m[3]);
+    return Number.isFinite(re)&&Number.isFinite(im)?[re,im]:null},
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],conj:a=>[a[0],-a[1]],
+  mod:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1]+0,a[0]+0), // +0 turns −0 into 0, so Arg(−1) is π, not −π
+};
+const num=x=>{const r=Math.round(x*1000)/1000;return r===0?'0':String(r).replace('-','−')};
+const cstr=a=>{const [r,i]=a.map(v=>Math.round(v*1000)/1000);if(!i)return num(r);const im=(Math.abs(i)===1?'':num(Math.abs(i)))+'i';return r?num(r)+(i<0?' − ':' + ')+im:(i<0?'−':'')+im};
+const argstr=a=>{if(!cx.mod(a))return 'undefined';const t=cx.arg(a),k=t/Math.PI*12,kr=Math.round(k);const frac=Math.abs(k-kr)<1e-9?(()=>{const g=(x,y)=>y?g(y,x%y):x,n=Math.abs(kr),d=g(n,12)||12;const p=n/d,q=12/d;return kr===0?'0':(kr<0?'−':'')+(p===1?'':p)+'π'+(q===1?'':'/'+q)})():null;
+  if(frac==='0')return '0';return (frac?frac+' ≈ ':'')+num(t)+' rad ('+num(t*180/Math.PI)+'°)'};
+const TOOLS={specialist:{18:{title:'Argand diagram',
+  html:()=>'<p>Type two complex numbers such as <b>3+2i</b>, <b>-1-i</b> or <b>2i</b>. The diagram and the table update as you type.</p>'+
+    '<div class="ctl"><label>z = <input id="az" value="3+2i" inputmode="text" autocomplete="off" spellcheck="false" size="10"></label><label>w = <input id="aw" value="1-2i" inputmode="text" autocomplete="off" spellcheck="false" size="10"></label></div>'+
+    '<div id="aout" aria-live="polite"></div>',
+  update(){const z=cx.parse($('#az').value),w=cx.parse($('#aw').value),o=$('#aout');
+    if(!z||!w){o.innerHTML='<p class="msg">Write each number as a + bi, for example 3-2i, 4 or -i.</p>';return}
+    const pts=[['z',z,'#1f4fa3'],['w',w,'#c2410c'],['z + w',cx.add(z,w),'#15803d'],['zw',cx.mul(z,w),'#7c3aed'],['z̄',cx.conj(z),'#64748b']];
+    const R=Math.max(1,...pts.map(([,p])=>Math.max(Math.abs(p[0]),Math.abs(p[1]))))*1.15,S=300,c=S/2,k=c/R,X=v=>c+v*k,Y=v=>c-v*k;
+    const step=R>12?Math.ceil(R/6):R>6?2:1;let g='';for(let v=-Math.floor(R/step)*step;v<=R;v+=step)if(v)g+='<line x1="'+X(v)+'" y1="0" x2="'+X(v)+'" y2="'+S+'" class="gr"/><line x1="0" y1="'+Y(v)+'" x2="'+S+'" y2="'+Y(v)+'" class="gr"/>';
+    const svg='<svg viewBox="0 0 '+S+' '+S+'" class="argand" role="img" aria-label="Argand diagram of the five numbers listed in the table">'+g+
+      '<line x1="0" y1="'+c+'" x2="'+S+'" y2="'+c+'" class="ax"/><line x1="'+c+'" y1="0" x2="'+c+'" y2="'+S+'" class="ax"/><text x="'+(S-4)+'" y="'+(c-6)+'" text-anchor="end">Re</text><text x="'+(c+6)+'" y="14">Im</text>'+
+      pts.map(([n,p,col])=>'<line x1="'+c+'" y1="'+c+'" x2="'+X(p[0])+'" y2="'+Y(p[1])+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+col+'"/><text x="'+(p[0]>R*0.4?X(p[0])-7:X(p[0])+7)+'" y="'+(Y(p[1])-7)+'" fill="'+col+'" text-anchor="'+(p[0]>R*0.4?'end':'start')+'">'+n+'</text>').join('')+'</svg>';
+    o.innerHTML=svg+'<table class="tt"><thead><tr><th scope="col"></th><th scope="col">a + bi</th><th scope="col">Modulus</th><th scope="col">Argument</th></tr></thead><tbody>'+
+      pts.map(([n,p,col])=>'<tr><th scope="row" title="'+(n==='z̄'?'conjugate of z':n)+'"><span class="dot" style="background:'+col+'"></span>'+n+'</th><td>'+cstr(p)+'</td><td>'+num(cx.mod(p))+'</td><td>'+argstr(p)+'</td></tr>').join('')+'</tbody></table><p class="meta">z̄ is the conjugate of z. Arguments are principal values, in (−π, π].</p>'}}}};
+const toolFor=d=>topical(d)&&TOOLS[SUBJ]?.[d.ch];
+function toolHTML(d){const t=toolFor(d);return t?'<details class="block tool" id="tool"><summary><b>'+t.title+'</b>&nbsp;· interactive</summary><div id="toolbody">'+t.html()+'</div></details>':''}
 function renderDay(qn){ // the lesson screen: preview, then its questions one at a time
   const d=DAYS[cur-1];
   let h='<h2>Lesson '+d.d+'</h2>'+lessonHead(d);
@@ -344,9 +376,10 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
   if(d.refs)pv+='<p class="refs">Extra practice in book: '+esc(d.refs)+'</p>';
   if(!(qn>1))h+='<div id="preview">'+pv+'</div>'; // the preview shows once, on arrival; moving between questions removes it
   h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
+  h+=toolHTML(d);
   h+='<div id="ratebox">'+rateHTML(d)+'</div>';
   h+='<nav class="dnav bot" aria-label="Lesson navigation">'+link('#days','← All lessons','back')+'<span><button id="pday">Print this lesson</button>'+(d.d>1?link('#day-'+(d.d-1),'← Lesson '+(d.d-1)):'')+(d.d<N?link('#day-'+(d.d+1),'Lesson '+(d.d+1)+' →'):'')+'</span></nav>';
-  $('#page').innerHTML=h;math($('#page'));
+  $('#page').innerHTML=h;math($('#page'));if($('#tool'))toolFor(d).update();
   if(qn)$('#qbox').scrollIntoView({block:'start'});
 }
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
@@ -454,6 +487,7 @@ $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
   const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
   const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
+$('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update()});
 $('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
   const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
 $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
