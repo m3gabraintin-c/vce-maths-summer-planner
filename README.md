@@ -41,6 +41,9 @@ see the shaded graph, the probability to 4 decimal places and the matching TI-Ns
 **Formulas (Methods).** 54 rules in 10 topics, each linked to the lesson that teaches it, plus a link to the VCAA
 Mathematical Methods exams page for the official formula sheet. Source: `src/methods/rules.py`.
 
+**Past exams (Methods).** Links to the VCAA past papers, examination reports and formula sheets (links only), and
+for each part the question types to look for. Source: `src/methods/rules.py` (`EXAMS`).
+
 **Up next.** The home page shows the next unfinished lesson in each subject, with its minutes and how many questions
 are done, so one screen says where to pick up.
 

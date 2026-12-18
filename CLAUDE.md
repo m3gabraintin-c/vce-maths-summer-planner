@@ -48,7 +48,7 @@ src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolfram
   sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
   testprep.py         lessons 64-68 (Part 11), SymPy-checked -> testprep.js, appended after data.js
   drills.py           lessons 69-78: a 10-question tech-free drill per Part 1-10 -> drills.js, appended after testprep.js
-  rules.py            the Methods Formulas page (DATA.rules, linked to lessons, plus the VCAA exams page link) -> rules.js
+  rules.py            Methods Formulas page (DATA.rules) and Past exams page (DATA.exams, VCAA links only) -> rules.js
 tests/              node --test suites, check.sh, question-id registry
 ```
 
