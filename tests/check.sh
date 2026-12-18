@@ -10,6 +10,8 @@ step() { printf '\n== %s\n' "$1"; }
 
 step "Specialist build (SymPy chk on every extra question)"
 (cd src/specialist && python3 build.py | tail -2)
+step "Specialist 3&4 build (SymPy chk on every question)"
+python3 src/specialist34/build.py | tail -1
 step "Methods Part 11 build (SymPy chk)"
 python3 src/methods/testprep.py | tail -1
 step "Methods tech-free drills build (SymPy chk)"
@@ -25,13 +27,13 @@ step "Tests"
 node --test --test-reporter=spec 'tests/*.test.mjs'
 step "KaTeX renders every formula"
 if [ -d node_modules/katex ]; then
-  for f in specialist.html methods.html; do
+  for f in specialist.html methods.html specialist34.html; do
     out=$(node src/specialist/check.mjs "$f"); echo "$f: ${out##*$'\n'}"
     grep -q ' errors 0 ' <<<"$out" || { echo "$out" | head -20 >&2; exit 1; }
   done
 else echo "skipped: run npm install --no-save katex@0.16.11 to include it"; fi
 step "Committed outputs are up to date"
-if ! git diff --exit-code --stat -- index.html methods.html specialist.html src/specialist/data.js src/methods/testprep.js src/methods/drills.js src/methods/rules.js src/specialist/answer_report.md src/methods/chk_report.md sw.js; then
+if ! git diff --exit-code --stat -- index.html methods.html specialist.html specialist34.html src/specialist/data.js src/specialist34/data.js src/methods/testprep.js src/methods/drills.js src/methods/rules.js src/specialist/answer_report.md src/methods/chk_report.md sw.js; then
   echo "Rebuilt files differ from what's committed: commit the rebuilt files with your source change." >&2; exit 1
 fi
 echo "All checks passed."

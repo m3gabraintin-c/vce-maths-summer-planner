@@ -33,7 +33,7 @@ async function open(t, storage = {}) {
   return { page, saved };
 }
 
-for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1']]) {
+for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1'], ['specialist34', 'sm34-planner-v1']]) {
   test(`${subj}.html: lesson list, ticking a question, reload keeps it`, { skip }, async t => {
     const { page, saved } = await open(t);
     const data = pageData(subj);
@@ -142,7 +142,7 @@ test('specialist.html: matrix transformation tool on transformations lessons', {
   assert.match(await page.textContent('#mout'), /must be a number/);
 });
 
-for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1']]) {
+for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1'], ['specialist34', 'sm34-planner-v1']]) {
   test(`${subj}.html: lesson notes save, survive reload and list on My notes`, { skip }, async t => {
     const { page, saved } = await open(t);
     await page.goto(SITE + subj + '.html#day-2');

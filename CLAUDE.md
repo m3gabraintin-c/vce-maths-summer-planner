@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A static self-study site for VCE Mathematical Methods Units 3&4 and Specialist Mathematics Units 1&2.
+A static self-study site for VCE Mathematical Methods Units 3&4 and Specialist Mathematics Units 1&2 and 3&4.
 One student (Tian, Melbourne) uses it daily on GitHub Pages (`m3gabraintin-c.github.io`), and their
 saved ticks live only in their browser. Losing or scrambling those ticks is the worst bug this repo can have.
 
@@ -21,14 +21,14 @@ npm install --no-save katex@0.16.11     # optional: adds the KaTeX formula check
 Playwright's Chromium is preinstalled in the Claude cloud container; elsewhere the page tests skip themselves.
 `npm test` runs only the tests (about 2 seconds) against the committed `.html` files, so rebuild first.
 
-Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`,
-`src/specialist/data.js`, `src/methods/testprep.js`, `src/methods/drills.js`, `src/methods/rules.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
+Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`, `specialist34.html`,
+`src/specialist/data.js`, `src/specialist34/data.js`, `src/methods/testprep.js`, `src/methods/drills.js`, `src/methods/rules.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
 never edit them by hand.
 
 ## Layout
 
 ```
-index.html, methods.html, specialist.html   built pages (generated, committed, served by Pages)
+index.html, methods.html, specialist.html, specialist34.html   built pages (generated, committed, served by Pages)
 src/build.py        wraps each subject's data in shell.html/home.html with style.css + common.js
 src/shell.html      subject page: lesson list, lesson view, practice sets, redo pile, print (all the page JS)
 src/home.html       home page: progress for both subjects
@@ -44,6 +44,11 @@ src/specialist/     Python generator -> data.js
   answer_check.py     the chk evaluator shared by build.py and verify_answers.py
   verify_answers.py   recomputes every answer it can read; writes answer_report.md
   mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
+src/specialist34/    Specialist 3&4 (Python generator -> data.js), built chapter by chapter
+  plan.py             chapters, sections, the 58-lesson plan (order is permanent)
+  ch*.py              lesson content W[n]; build.py writes lessons 1..K with no gaps, so unwritten ones don't show
+  selfcheck.py        three self-check questions per learn lesson (required)
+  build.py            every question needs chk (proof questions may skip it; nochk=True for pure-logic mc)
 src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolframscript to rebuild)
   sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
   testprep.py         lessons 64-68 (Part 11), SymPy-checked -> testprep.js, appended after data.js
@@ -52,13 +57,13 @@ src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolfram
 tests/              node --test suites, check.sh, question-id registry
 ```
 
-Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, then
+Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, then `python3 src/specialist34/build.py`, then
 `python3 src/methods/testprep.py`, then `python3 src/methods/drills.py`, then `python3 src/methods/rules.py`, then `python3 src/build.py`, then `cd src/specialist && python3 verify_answers.py`.
 
 ## Saved progress: rules that protect Tian's ticks
 
-- localStorage keys are `sm12-planner-v1` (Specialist) and `mm34-planner-v1` (Methods), shared with the old
-  separate sites. Never rename them.
+- localStorage keys are `sm12-planner-v1` (Specialist 1&2) and `mm34-planner-v1` (Methods), shared with the old
+  separate sites, and `sm34-planner-v1` (Specialist 3&4, added 18 Dec 2026). Never rename them.
 - A save is `{done:{id:1}, wrong:{id:1}, redo:{id:1}}`; Methods saves also carry `v:2`. Since 14 Dec 2026 a save may
   also carry `rate:{lesson number: 1|2|3}` (lesson ratings); `clean()` adds the key only when a rating exists. Since 18 Dec 2026 also
   `notes:{lesson number: {t: text, at: ms}}`, kept only when non-empty. Import merges both; current values win.
@@ -69,7 +74,7 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   after its id in that file. Never reuse a retired id: old ticks would attach to the new question.
 - Methods saves from before 13 Dec 2026 used the old day order; `remapMethods` in common.js moves them once
   and marks `v:2`. Don't change that mapping. Specialist has no version flag and needs none.
-- Append new lessons at the END (`X` in extra.py; new Methods lessons go at the end of `L` in drills.py, the last file)
+- Append new lessons at the END (`X` in extra.py; Specialist 3&4 follows `P` in its plan.py, extras go after lesson 58; new Methods lessons go at the end of `L` in drills.py, the last file)
   so lesson numbers never shift. `testprep.js` throws unless 63 Methods lessons come before it, `drills.js` unless 68 do.
 - Import merges into saved progress and never drops a tick; only the "Replace with the file instead" button
   overwrites. Keep it that way.
