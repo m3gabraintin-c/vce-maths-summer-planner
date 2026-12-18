@@ -198,6 +198,24 @@ let canStore=true;
 function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
 function saveSubj(subj,S){if(!canStore)return false;try{localStorage.setItem(SUBJECTS[subj].key,JSON.stringify(S));return true}catch(e){canStore=false;return false}}
+
+// Restore point: Tian's completed progress, copied from the live site, shipped with every build. The first time a
+// browser opens a version carrying a new restore point, these ticks are merged into what that browser has saved
+// (a new phone, a cleared browser, a private window all start with them). Merging only adds: nothing saved is
+// removed or changed, and a tick unticked after the restore stays unticked. To ship a newer restore point, paste
+// an Export file's two subjects in and change `at`.
+const RESTORE={at:'2026-12-18',
+ specialist:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1},wrong:{},redo:{}},
+ methods:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d1q10:1,d1q11:1,d1q12:1,d1q13:1},wrong:{},redo:{},v:2}};
+const RESTORED_KEY='vce-maths-restored'; // the `at` of the last restore point merged into this browser
+function applyRestore(){
+ try{if(localStorage.getItem(RESTORED_KEY)===RESTORE.at)return}catch(e){return}
+ for(const k in SUBJECTS){const b=clean(k,JSON.parse(JSON.stringify(RESTORE[k]||{}))),a=loadSubj(k);let n=0;
+  for(const f of['done','wrong','redo'])for(const id in b[f])if(!(id in a[f])){a[f][id]=b[f][id];n++}
+  for(const f of['rate','notes'])for(const d in b[f]||{})if(!(a[f]&&d in a[f])){(a[f]||(a[f]={}))[d]=b[f][d];n++}
+  if(n&&!saveSubj(k,a))return}
+ try{localStorage.setItem(RESTORED_KEY,RESTORE.at)}catch(e){}}
+applyRestore();
 const STORE_MSG='Browser storage is unavailable here, so progress lives in memory only. Use Export progress before closing this page.';
 
 // Export/Import: one file for both subjects. Old single-subject files from the separate sites still load.
@@ -273,6 +291,7 @@ function render(){
 }
 wireBackup($,()=>({}),render);
 addEventListener('pageshow',render);
+addEventListener('storage',render); // progress saved in another tab
 render();
 }
 </script>

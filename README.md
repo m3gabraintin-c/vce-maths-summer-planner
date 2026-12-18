@@ -65,6 +65,11 @@ subjects; **Import progress** merges it into what's saved (ticks, flags and rati
 accepts files exported from the old sites. If your saved progress has something the file doesn't, a **Replace with the file
 instead** button appears; only pressing it overwrites.
 
+A new version of the site never touches saved progress: the keys don't change, and every build ships a restore point
+(`RESTORE` in `src/common.js`) holding the lessons already completed. A browser that hasn't got them yet (a new phone, a
+cleared browser) gets them merged in once; nothing it already has is removed. If the site is open in two tabs, or an old
+version is still open in one, each tab picks up ticks saved in the other before it saves, so neither writes over the other.
+
 Extra Specialist practice lives in `src/specialist/extra.py`. Each question there can carry `chk` answer checks, which
 the Specialist build runs through SymPy; a wrong answer stops the build.
 

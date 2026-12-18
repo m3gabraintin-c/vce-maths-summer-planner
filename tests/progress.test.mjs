@@ -3,7 +3,7 @@
 // unless the change was meant to alter how progress is stored (and then old saves must still load).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadCommon, pageData } from './helpers.mjs';
+import { loadCommon, pageData, RESTORE_AT, RESTORED_KEY, SUBJECTS } from './helpers.mjs';
 
 const MM = 'mm34-planner-v1', SM = 'sm12-planner-v1';
 // The Methods reorder of 13 Dec 2026: old day -> new day (probability moved to the front).
@@ -167,5 +167,53 @@ test('Import: rubbish is refused and nothing is saved', () => {
   for (const bad of ['not json', 'null', '42', '{}', '{"vce":1}']) {
     assert.match(c.importText(bad).msg, /not a valid progress file/, bad);
   }
-  assert.deepEqual(c.localStorage.store, {});
+  assert.deepEqual(c.localStorage.store, { [RESTORED_KEY]: RESTORE_AT });
+});
+
+// The restore point (RESTORE in common.js): Tian's completed progress, shipped with every build so it comes back
+// in any browser that doesn't have it. It may only ever add ticks.
+const ticks = o => Object.keys(o.done).length;
+
+test('restore point: an empty browser gets the shipped progress for both subjects, once', () => {
+  const c = loadCommon({ restore: true });
+  const { RESTORE } = c;
+  assert.deepEqual(c.saved(SM).done, RESTORE.specialist.done);
+  assert.deepEqual(c.saved(MM).done, RESTORE.methods.done);
+  assert.equal(c.saved(MM).v, 2, 'Methods restore is in the current lesson order');
+  assert.equal(c.localStorage.getItem(RESTORED_KEY), RESTORE.at);
+  assert.ok(ticks(RESTORE.specialist) > 0 && ticks(RESTORE.methods) > 0, 'the restore point holds progress');
+});
+
+test('restore point: merges into saved progress without removing or changing anything', () => {
+  const mine = { done: { d5q1: 1 }, wrong: { d5q2: 1 }, redo: {}, rate: { 5: 1 }, notes: { 5: { t: 'mine', at: 9 } } };
+  const c = loadCommon({ restore: true, storage: { [SM]: mine, [MM]: { done: { d1q1: 1 } } } }); // an old-order Methods save
+  const s = c.saved(SM);
+  for (const f of ['done', 'wrong', 'rate', 'notes']) for (const k in mine[f]) assert.deepEqual(s[f][k], mine[f][k], `${f} ${k} kept`);
+  for (const id in c.RESTORE.specialist.done) assert.equal(s.done[id], 1, id);
+  const m = c.saved(MM);
+  assert.equal(m.done.d33q1, 1, 'the old Methods tick is remapped, not lost');
+  for (const id in c.RESTORE.methods.done) assert.equal(m.done[id], 1, id);
+});
+
+test('restore point: a tick removed after the restore stays removed on later visits', () => {
+  const c = loadCommon({ restore: true });
+  const s = c.loadSubj('specialist'), id = Object.keys(s.done)[0];
+  delete s.done[id]; c.saveSubj('specialist', s);
+  const again = loadCommon({ restore: true, storage: { ...c.localStorage.store } }); // the next page load
+  assert.equal(again.saved(SM).done[id], undefined);
+});
+
+test('restore point: a browser that took an older restore point takes the new one too', () => {
+  const c = loadCommon({ restore: true, storage: { [RESTORED_KEY]: '2000-01-01', [SM]: { done: { d9q9: 1 }, wrong: {}, redo: {} } } });
+  assert.equal(c.saved(SM).done.d9q9, 1);
+  assert.ok(ticks(c.saved(SM)) > 1);
+  assert.equal(c.localStorage.getItem(RESTORED_KEY), RESTORE_AT);
+});
+
+test('restore point: every tick in it is a question on the site today', () => {
+  const { RESTORE } = loadCommon();
+  for (const subj of SUBJECTS) {
+    const ids = new Set(pageData(subj).days.flatMap(d => d.qs.map(q => q.id)));
+    for (const f of ['done', 'wrong', 'redo']) for (const id in RESTORE[subj][f] || {}) assert.ok(ids.has(id), `${subj} ${id}`);
+  }
 });
