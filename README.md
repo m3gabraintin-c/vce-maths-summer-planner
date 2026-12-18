@@ -26,6 +26,9 @@ the unit square and an F shape transformed, with the determinant explained as th
 **Rate each lesson** 1 to 3 (shaky, okay, solid) under its questions. Shaky lessons show in a **Revisit** list at
 the top of the lesson list, with lessons on an upcoming test first (tests are set per subject in `src/build.py`).
 
+**Works offline.** After one visit with a connection, the site opens with none (a service worker, `sw.js`, keeps
+the pages, KaTeX and fonts). When a newer version has downloaded, a note offers to reload.
+
 ## Your progress stays on your device
 
 Ticks are saved in your browser's `localStorage`, under the same keys the two old separate sites used

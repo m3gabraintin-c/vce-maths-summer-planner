@@ -26,7 +26,7 @@ if [ -d node_modules/katex ]; then
   done
 else echo "skipped: run npm install --no-save katex@0.16.11 to include it"; fi
 step "Committed outputs are up to date"
-if ! git diff --exit-code --stat -- index.html methods.html specialist.html src/specialist/data.js src/methods/testprep.js src/specialist/answer_report.md; then
+if ! git diff --exit-code --stat -- index.html methods.html specialist.html src/specialist/data.js src/methods/testprep.js src/specialist/answer_report.md sw.js; then
   echo "Rebuilt files differ from what's committed: commit the rebuilt files with your source change." >&2; exit 1
 fi
 echo "All checks passed."

@@ -66,3 +66,8 @@ for k, v in SUBJ.items():
 home = rd('home.html').replace('{{NAV}}', nav('home')).replace('/*CSS*/', css).replace('/*COMMON*/', common).replace('/*INFO*/', json.dumps(info))
 open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(home)
 print(f'wrote index.html: {len(home)//1024} KB')
+# service worker: its version is a hash of the built pages, so any change to them makes browsers fetch the update
+import hashlib
+ver = hashlib.sha256(''.join(open(os.path.join(root, f), encoding='utf-8').read() for f in ('index.html', 'methods.html', 'specialist.html')).encode()).hexdigest()[:12]
+open(os.path.join(root, 'sw.js'), 'w', encoding='utf-8').write(rd('sw.js').replace('/*VERSION*/', ver))
+print('wrote sw.js: version', ver)

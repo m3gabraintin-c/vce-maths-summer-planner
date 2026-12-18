@@ -53,3 +53,16 @@ function wireBackup($,live,onLoad){ // live(): {subject: current in-memory state
   $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
   $('#load').addEventListener('click',()=>load($('#iotext').value));
 }
+
+// Offline support: register the service worker (sw.js) on http(s). When a newer version of the site has been
+// downloaded in the background, offer a reload instead of switching under the student mid-question.
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const offer=w=>{if(!w||document.getElementById('swnote'))return;const n=document.createElement('div');n.id='swnote';n.setAttribute('role','status');
+      n.innerHTML='<span>A new version of this site is ready.</span> <button type="button">Reload</button>';
+      n.querySelector('button').onclick=()=>{w.postMessage('skipWaiting')};document.body.appendChild(n)};
+    if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+    let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!done&&document.getElementById('swnote')){done=true;location.reload()}});
+  }).catch(()=>{});
+});
