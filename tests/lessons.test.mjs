@@ -111,3 +111,12 @@ test('specialist34: every chapter with a learn lesson gets its review before the
     assert.ok(reviewed || stillOpen || c === 1, `chapter ${c} is taught but has no review`); // chapter 1 is preliminary revision
   }
 });
+
+test('specialist34: every formula-page rule links to a learn lesson that teaches its section', () => {
+  assert.ok(S34.rules?.length >= 8, 'formula page groups');
+  for (const g of S34.rules) for (const r of g.r) {
+    const d = S34.days[r.d - 1];
+    assert.ok(d && d.type === 'learn' && d.secs.includes(r.sec), `${r.n}: lesson ${r.d} doesn't teach ${r.sec}`);
+    assert.match(r.f, /^\\\(.*\\\)$/s, `${r.n}: formula must be one inline-maths expression`);
+  }
+});
