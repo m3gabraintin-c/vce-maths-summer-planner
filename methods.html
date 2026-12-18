@@ -72,6 +72,8 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}
 .tool summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tool input{width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
 .argand{display:block;width:100%;max-width:340px;margin:12px 0;background:var(--paper);border:1.5px solid var(--line);border-radius:10px}.argand .gr{stroke:var(--line);stroke-width:1}.argand .ax{stroke:var(--ink);stroke-width:1.5}.argand text{font-size:13px;fill:var(--ink)}
+.mgrid{display:grid;grid-template-columns:auto 5em 5em auto;grid-template-rows:auto auto;gap:6px;align-items:center;margin:10px 0}.mgrid .br{grid-row:1/3;grid-column:1;}.mgrid .br:last-child{grid-column:4}.mgrid #ma{grid-area:1/2}.mgrid #mb{grid-area:1/3}.mgrid #mc{grid-area:2/2}.mgrid #md{grid-area:2/3}.mgrid .br{font-size:64px;line-height:1;font-weight:300}.mgrid input{width:5em;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);text-align:center}
+.argand .sq0{fill:none;stroke:#1f4fa3;stroke-opacity:.35;stroke-dasharray:4 3}.argand .f0{fill:none;stroke:#c2410c;stroke-opacity:.35;stroke-dasharray:4 3}.argand .sq1{fill:#1f4fa3;fill-opacity:.18;stroke:#1f4fa3;stroke-width:2}.argand .f1{fill:#c2410c;fill-opacity:.25;stroke:#c2410c;stroke-width:2}
 .tt{border-collapse:collapse;width:100%;font-size:15px}.tt th,.tt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tt td:nth-child(2),.tt th{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
@@ -365,7 +367,29 @@ const TOOLS={specialist:{18:{title:'Argand diagram',
       '<line x1="0" y1="'+c+'" x2="'+S+'" y2="'+c+'" class="ax"/><line x1="'+c+'" y1="0" x2="'+c+'" y2="'+S+'" class="ax"/><text x="'+(S-4)+'" y="'+(c-6)+'" text-anchor="end">Re</text><text x="'+(c+6)+'" y="14">Im</text>'+
       pts.map(([n,p,col])=>'<line x1="'+c+'" y1="'+c+'" x2="'+X(p[0])+'" y2="'+Y(p[1])+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+col+'"/><text x="'+(p[0]>R*0.4?X(p[0])-7:X(p[0])+7)+'" y="'+(Y(p[1])-7)+'" fill="'+col+'" text-anchor="'+(p[0]>R*0.4?'end':'start')+'">'+n+'</text>').join('')+'</svg>';
     o.innerHTML=svg+'<table class="tt"><thead><tr><th scope="col"></th><th scope="col">a + bi</th><th scope="col">Modulus</th><th scope="col">Argument</th></tr></thead><tbody>'+
-      pts.map(([n,p,col])=>'<tr><th scope="row" title="'+(n==='z̄'?'conjugate of z':n)+'"><span class="dot" style="background:'+col+'"></span>'+n+'</th><td>'+cstr(p)+'</td><td>'+num(cx.mod(p))+'</td><td>'+argstr(p)+'</td></tr>').join('')+'</tbody></table><p class="meta">z̄ is the conjugate of z. Arguments are principal values, in (−π, π].</p>'}}}};
+      pts.map(([n,p,col])=>'<tr><th scope="row" title="'+(n==='z̄'?'conjugate of z':n)+'"><span class="dot" style="background:'+col+'"></span>'+n+'</th><td>'+cstr(p)+'</td><td>'+num(cx.mod(p))+'</td><td>'+argstr(p)+'</td></tr>').join('')+'</tbody></table><p class="meta">z̄ is the conjugate of z. Arguments are principal values, in (−π, π].</p>'}},
+ 20:{title:'Matrix transformation',
+  html:()=>'<p>Enter a 2 × 2 matrix. The blue unit square and the orange F shape are drawn before (faint) and after the transformation.</p>'+
+    '<div class="mgrid" role="group" aria-label="Matrix entries"><span class="br">[</span><input id="ma" value="2" aria-label="row 1, column 1"><input id="mb" value="1" aria-label="row 1, column 2"><input id="mc" value="0" aria-label="row 2, column 1"><input id="md" value="1" aria-label="row 2, column 2"><span class="br">]</span></div>'+
+    '<div class="ctl">'+[['Rotate 90°','0,-1,1,0'],['Reflect in y = x','0,1,1,0'],['Dilate ×2 from y-axis','2,0,0,1'],['Shear x by 1','1,1,0,1'],['Identity','1,0,0,1']].map(([t,v])=>'<button data-mx="'+v+'">'+t+'</button>').join('')+'</div>'+
+    '<div id="mout" aria-live="polite"></div>',
+  update(){const v=['ma','mb','mc','md'].map(i=>$('#'+i).value.trim()),o=$('#mout');
+    const f=v.map(t=>{if(!/^[+-−]?(\d+\.?\d*|\.\d+)(\/\d+)?$/.test(t))return NaN;const [p,q]=t.replace('−','-').split('/');return +p/(q?+q:1)});
+    if(f.some(x=>!Number.isFinite(x))){o.innerHTML='<p class="msg">Each entry must be a number, like 2, -0.5 or 1/2.</p>';return}
+    const [a,b,c,d]=f,T=([x,y])=>[a*x+b*y,c*x+d*y],det=a*d-b*c;
+    const sq=[[0,0],[1,0],[1,1],[0,1]],F=[[0,0],[0,2],[1.2,2],[1.2,1.7],[0.3,1.7],[0.3,1.2],[0.9,1.2],[0.9,0.9],[0.3,0.9],[0.3,0]];
+    const all=[...sq,...F,...sq.map(T),...F.map(T)],R=Math.max(2,...all.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))))*1.12,S=300,h=S/2,k=h/R,X=x=>h+x*k,Y=y=>h-y*k;
+    const poly=(ps,cls)=>'<polygon points="'+ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" class="'+cls+'"/>';
+    const step=R>10?Math.ceil(R/5):1;let g='';for(let t=-Math.floor(R/step)*step;t<=R;t+=step)if(t)g+='<line x1="'+X(t)+'" y1="0" x2="'+X(t)+'" y2="'+S+'" class="gr"/><line x1="0" y1="'+Y(t)+'" x2="'+S+'" y2="'+Y(t)+'" class="gr"/>';
+    const svg='<svg viewBox="0 0 '+S+' '+S+'" class="argand" role="img" aria-label="The unit square and an F shape before and after the transformation; the corner coordinates are in the table">'+g+
+      '<line x1="0" y1="'+h+'" x2="'+S+'" y2="'+h+'" class="ax"/><line x1="'+h+'" y1="0" x2="'+h+'" y2="'+S+'" class="ax"/><text x="'+(S-4)+'" y="'+(h-6)+'" text-anchor="end">x</text><text x="'+(h+6)+'" y="14">y</text>'+
+      poly(sq,'sq0')+poly(F,'f0')+poly(sq.map(T),'sq1')+poly(F.map(T),'f1')+'</svg>';
+    const pt=p=>'('+num(p[0])+', '+num(p[1])+')';
+    const what=det===0?'The determinant is 0: the plane is squashed onto a line (or a point), so the square has no area and the matrix has no inverse.':
+      'The determinant is '+num(det)+', so every area is multiplied by '+num(Math.abs(det))+(det<0?'. It is negative, so orientation is reversed: the F is flipped.':'. It is positive, so the F is not flipped.');
+    o.innerHTML=svg+'<p><b>det = ad − bc = '+num(a)+' × '+num(d)+' − '+num(b)+' × '+num(c)+' = '+num(det)+'</b></p><p>'+what+'</p>'+
+      '<table class="tt"><thead><tr><th scope="col">Unit square corner</th><th scope="col">Image</th></tr></thead><tbody>'+sq.map(p=>'<tr><td>'+pt(p)+'</td><td>'+pt(T(p))+'</td></tr>').join('')+'</tbody></table>'+
+      '<p class="meta">Area of the image of the unit square: |det| = '+num(Math.abs(det))+'.</p>'}}}};
 const toolFor=d=>topical(d)&&TOOLS[SUBJ]?.[d.ch];
 function toolHTML(d){const t=toolFor(d);return t?'<details class="block tool" id="tool"><summary><b>'+t.title+'</b>&nbsp;· interactive</summary><div id="toolbody">'+t.html()+'</div></details>':''}
 function renderDay(qn){ // the lesson screen: preview, then its questions one at a time
@@ -482,6 +506,7 @@ function route(){
 function all(){renderProgress();route()}
 
 $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}
+  const mx=e.target.closest('[data-mx]');if(mx){mx.dataset.mx.split(',').forEach((v,i)=>{$('#'+['ma','mb','mc','md'][i]).value=v.replace('-','−')});toolFor(DAYS[cur-1]).update();return}
   const rb=e.target.closest('[data-rate]');if(rb){const v=+rb.dataset.rate;if(rates()[cur]===v)delete rates()[cur];else rates()[cur]=v;save();$('#ratebox').innerHTML=rateHTML(DAYS[cur-1]);$('#ratebox [data-rate="'+v+'"]')?.focus();return}
   if(e.target.closest('#pgo')){startPractice();return}
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
