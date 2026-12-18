@@ -31,7 +31,7 @@ never edit them by hand.
 index.html, methods.html, specialist.html, specialist34.html   built pages (generated, committed, served by Pages)
 src/build.py        wraps each subject's data in shell.html/home.html with style.css + common.js
 src/shell.html      subject page: lesson list, lesson view, practice sets, redo pile, print (all the page JS)
-src/home.html       home page: progress for both subjects
+src/home.html       home page: progress for every subject
 src/common.js       saved progress (localStorage), Methods day-order remap, Export/Import
 src/style.css       shared styles (light grid-paper theme only)
 src/sw.js           service worker template -> ../sw.js (offline; version = hash of the built pages)
@@ -69,7 +69,7 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   `notes:{lesson number: {t: text, at: ms}}`, kept only when non-empty. Import merges both; current values win.
 - Ticks are keyed by each question's permanent `id` (`d{lesson}q{n}` from when it was written), not by
   position. Moving a question to another lesson keeps its id. A new question gets an id never used before.
-- Every id ever used is listed in `tests/question-ids/{specialist,methods}.txt`. After adding questions,
+- Every id ever used is listed in `tests/question-ids/{specialist,methods,specialist34}.txt`. After adding questions,
   run `python3 src/build.py && node tests/question-ids.mjs`. Deleting a question for good: add ` retired`
   after its id in that file. Never reuse a retired id: old ticks would attach to the new question.
 - Methods saves from before 13 Dec 2026 used the old day order; `remapMethods` in common.js moves them once
