@@ -37,7 +37,19 @@ function wireBackup($,live,onLoad){ // live(): {subject: current in-memory state
      if(!k){msg('This is a progress file from one of the old separate sites. Open that subject\'s page and import it there.');return}
      got[k]=clean(k,o)}
    if(!Object.keys(got).length){msg('That file is not a valid progress file.');return}
-   for(const k in got)saveSubj(k,got[k]);onLoad(got);msg('Progress loaded for '+Object.keys(got).map(k=>SUBJECTS[k].name).join(' and ')+'.')};
+   // Merge into what's saved: ticks and flags from both are kept, and a lesson rated in both keeps its current rating.
+   // Nothing is lost unless you then press "Replace with the file instead".
+   const now={...Object.fromEntries(Object.keys(got).map(k=>[k,loadSubj(k)])),...live()},merged={};let added=0,lost=0;
+   for(const k in got){const a=now[k]||clean(k,{}),b=got[k],r=clean(k,JSON.parse(JSON.stringify(a)));
+    for(const f of['done','wrong','redo']){for(const id in b[f])if(!(id in r[f])){r[f][id]=b[f][id];added++}for(const id in a[f])if(!(id in b[f]))lost++}
+    const rt={...(b.rate||{}),...(a.rate||{})};if(Object.keys(rt).length)r.rate=rt;
+    for(const d in a.rate||{})if(b.rate?.[d]!==a.rate[d])lost++;
+    merged[k]=r}
+   for(const k in merged)saveSubj(k,merged[k]);onLoad(merged);
+   const names=Object.keys(got).map(k=>SUBJECTS[k].name).join(' and ');
+   msg('Progress loaded for '+names+': '+added+' tick'+(added===1?'':'s')+' added, nothing removed.'+(lost?' Your current progress has '+lost+' tick'+(lost===1?'':'s')+' or rating'+(lost===1?'':'s')+' the file doesn\'t, so it was merged rather than replaced.':''));
+   const rep=$('#replace');if(rep){rep.hidden=!lost;rep.onclick=()=>{
+    for(const k in got)saveSubj(k,got[k]);onLoad(got);rep.hidden=true;msg('Replaced: '+names+' progress is now exactly what the file holds.')}}};
   $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
   $('#load').addEventListener('click',()=>load($('#iotext').value));
 }

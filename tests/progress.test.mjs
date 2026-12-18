@@ -121,6 +121,33 @@ test('Import: old single-subject files go to the right subject', () => {
   assert.deepEqual(meth.saved(MM).done, { d33q1: 1 });
 });
 
+test('Import merges into saved progress: nothing already saved is lost', () => {
+  const c = loadCommon({ subj: 'specialist', storage: { [SM]: { done: { d1q1: 1, d1q2: 1 }, wrong: { d1q2: 1 }, redo: {}, rate: { 1: 1, 2: 3 } } } });
+  const { got, msg } = c.importText({ vce: 1, specialist: { done: { d5q1: 1 }, wrong: {}, redo: { d1q2: 1 }, rate: { 1: 3, 5: 2 } } });
+  const want = { done: { d1q1: 1, d1q2: 1, d5q1: 1 }, wrong: { d1q2: 1 }, redo: { d1q2: 1 }, rate: { 1: 1, 2: 3, 5: 2 } };
+  assert.deepEqual(c.saved(SM), want, 'ticks from both kept; a lesson rated in both keeps the current rating');
+  assert.deepEqual(got.specialist, want, 'the page is handed the merged state');
+  assert.match(msg, /2 ticks added, nothing removed/);
+  assert.equal(c.el('replace').hidden, false, 'the file lacks some saved progress, so offer to replace');
+  assert.equal(c.saved(MM), null, 'a subject not in the file is left alone');
+});
+
+test('Import: Replace with the file instead overwrites only after it is pressed', () => {
+  const c = loadCommon({ subj: 'specialist', storage: { [SM]: { done: { d1q1: 1 }, wrong: {}, redo: {} } } });
+  c.importText({ vce: 1, specialist: { done: { d5q1: 1 }, wrong: {}, redo: {} } });
+  assert.deepEqual(c.saved(SM).done, { d1q1: 1, d5q1: 1 });
+  c.el('replace').onclick();
+  assert.deepEqual(c.saved(SM), { done: { d5q1: 1 }, wrong: {}, redo: {} });
+  assert.match(c.el('msg').textContent, /Replaced/);
+  assert.equal(c.el('replace').hidden, true);
+});
+
+test('Import: a file that holds everything already saved offers no replace', () => {
+  const c = loadCommon({ subj: 'specialist', storage: { [SM]: { done: { d1q1: 1 }, wrong: {}, redo: {} } } });
+  c.importText({ vce: 1, specialist: { done: { d1q1: 1, d2q1: 1 }, wrong: {}, redo: {} } });
+  assert.equal(c.el('replace').hidden, true);
+});
+
 test('Import: rubbish is refused and nothing is saved', () => {
   const c = loadCommon({ subj: 'specialist' });
   for (const bad of ['not json', 'null', '42', '{}', '{"vce":1}']) {

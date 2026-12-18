@@ -54,5 +54,6 @@ export function loadCommon({ storage = {}, subj } = {}) {
   };
   api.saved = key => { const v = localStorage.getItem(key); return v === null ? null : JSON.parse(v) };
   api.localStorage = localStorage;
+  api.el = el; // the fake page elements wireBackup uses (#msg, #replace, ...)
   return api;
 }
