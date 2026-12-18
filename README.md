@@ -75,6 +75,7 @@ src/
 ```bash
 cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed (needs: pip install sympy)
 node src/methods/build.js                            # only if Methods content changed (needs wolframscript)
+python3 src/methods/sympy_check.py                   # runs lessons 1-63's answer checks in SymPy (no Wolfram); writes chk_report.md
 python3 src/methods/testprep.py                      # only if Part 11 (Methods lessons 64+) changed (needs sympy)
 python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
 ```

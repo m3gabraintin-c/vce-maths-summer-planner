@@ -20,6 +20,6 @@ jobs:
           pip install sympy antlr4-python3-runtime==4.11
           npm install --no-save katex@0.16.11 playwright
           npx playwright install --with-deps chromium
-      # Rebuilds everything except Methods lessons 1-63 (needs wolframscript), runs the answer checks,
+      # Rebuilds everything except Methods lessons 1-63 (needs wolframscript; their answer checks run in SymPy), runs the answer checks,
       # the tests in tests/, the KaTeX check, and fails if a committed output is stale.
       - run: bash tests/check.sh
