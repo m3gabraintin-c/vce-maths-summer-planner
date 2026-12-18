@@ -48,6 +48,10 @@ DATA.days.forEach(d => [...d.examples.map((e, j) => [e, 'ex' + (j + 1)]), ...d.q
   delete o.chk;
 }));
 
+// --dump-chk FILE: write the checks as JSON and stop (sympy_check.py runs them without Wolfram)
+const dumpAt = process.argv.indexOf('--dump-chk');
+if (dumpAt > 0) { fs.writeFileSync(process.argv[dumpAt + 1], JSON.stringify(chks, null, 0)); console.log('wrote', chks.length, 'checks'); process.exit(errs.length ? 1 : 0) }
+
 const wlstr = s => '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 let outs = {};
 if (!noWL && (blocks.length || chks.length)) {

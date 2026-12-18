@@ -22,7 +22,7 @@ Playwright's Chromium is preinstalled in the Claude cloud container; elsewhere t
 `npm test` runs only the tests (about 2 seconds) against the committed `.html` files, so rebuild first.
 
 Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`,
-`src/specialist/data.js`, `src/methods/testprep.js`, `src/specialist/answer_report.md` and `sw.js` are all generated:
+`src/specialist/data.js`, `src/methods/testprep.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
 never edit them by hand.
 
 ## Layout
@@ -45,6 +45,7 @@ src/specialist/     Python generator -> data.js
   verify_answers.py   recomputes every answer it can read; writes answer_report.md
   mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
 src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolframscript to rebuild)
+  sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
   testprep.py         lessons 64+ (Part 11), SymPy-checked -> testprep.js, appended after data.js
 tests/              node --test suites, check.sh, question-id registry
 ```
@@ -86,6 +87,9 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 - Maths is KaTeX: `\(...\)` inline, `\[...\]` display. Write `\lt`/`\gt` inside maths, never a bare `<` or `>`
   (it would be read as an HTML tag; the Specialist generator converts them, testprep.py doesn't).
 - Australian spelling (factorise, analyse). Plain, direct wording; no filler.
+- Methods lessons 1-63 keep their checks in Mathematica (`chk:[lhs, rhs]`). `src/methods/sympy_check.py` translates and runs them
+  without Wolfram (289 of 297; the rest are listed in chk_report.md). A new `chk` there must pass it, so stick to the functions it
+  handles (D, Integrate, Solve, Limit, Sum, CDF/PDF/InverseCDF of Normal/Binomial, MaxValue, ...).
 - Methods lessons 1-63 can't be rebuilt without wolframscript. To fix their content, edit BOTH the
   `d0*.js` source and `src/methods/data.js`; a test fails if their questions drift apart.
 
