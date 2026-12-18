@@ -38,6 +38,9 @@ points with their nature. No library and no `eval`: a small parser in `src/shell
 see the shaded graph, the probability to 4 decimal places and the matching TI-Nspire and ClassPad commands.
 `tests/page.test.mjs` checks its numbers against SymPy.
 
+**Formulas (Methods).** 54 rules in 10 topics, each linked to the lesson that teaches it, plus a link to the VCAA
+Mathematical Methods exams page for the official formula sheet. Source: `src/methods/rules.py`.
+
 **Up next.** The home page shows the next unfinished lesson in each subject, with its minutes and how many questions
 are done, so one screen says where to pick up.
 
@@ -88,6 +91,7 @@ node src/methods/build.js                            # only if Methods content c
 python3 src/methods/sympy_check.py                   # runs lessons 1-63's answer checks in SymPy (no Wolfram); writes chk_report.md
 python3 src/methods/testprep.py                      # only if Part 11 (Methods lessons 64+) changed (needs sympy)
 python3 src/methods/drills.py                        # only if the tech-free drills (Methods lessons 69-78) changed (needs sympy)
+python3 src/methods/rules.py                         # only if the Methods Formulas page changed
 python3 src/build.py                                 # always: writes index.html, methods.html, specialist.html
 ```
 

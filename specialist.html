@@ -29,7 +29,7 @@ h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:26px}h3{font-size:19px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;cursor:pointer}
 button.pri{background:var(--blue);color:var(--paper)}
-button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within,.katex-display:focus-visible,.sol:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within,.katex-display:focus-visible,.sol:focus-visible,.rules dd:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 input[type=date]{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
 header{display:grid;gap:18px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -69,7 +69,7 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
 .revisit{border-left:4px solid var(--red);padding-left:12px}
-.ctl[hidden],.hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}
+.ctl[hidden],.hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}.rules dd .katex{white-space:nowrap}
 .tool summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tool input{width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
 .argand{display:block;width:100%;max-width:340px;margin:12px 0;background:var(--paper);border:1.5px solid var(--line);border-radius:10px}.argand .gr{stroke:var(--line);stroke-width:1}.argand .ax{stroke:var(--ink);stroke-width:1.5}.argand text{font-size:13px;fill:var(--ink)}
 .mgrid{display:grid;grid-template-columns:auto 5em 5em auto;grid-template-rows:auto auto;gap:6px;align-items:center;margin:10px 0}.mgrid .br{grid-row:1/3;grid-column:1;}.mgrid .br:last-child{grid-column:4}.mgrid #ma{grid-area:1/2}.mgrid #mb{grid-area:1/3}.mgrid #mc{grid-area:2/2}.mgrid #md{grid-area:2/3}.mgrid .br{font-size:64px;line-height:1;font-weight:300}.mgrid input{width:5em;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);text-align:center}
@@ -1382,7 +1382,7 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
 }
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});scrollables(el)};
 // Display maths wider than the screen scrolls sideways: let keyboard and screen-reader users reach it too.
-const scrollables=el=>[el,...el.querySelectorAll('.katex-display,.sol')].forEach(k=>{if(!k.matches('.katex-display,.sol'))return;if(k.scrollWidth>k.clientWidth+1){k.tabIndex=0;k.setAttribute('role','region');k.setAttribute('aria-label','Wide maths, scroll sideways')}});
+const scrollables=el=>[el,...el.querySelectorAll('.katex-display,.sol,.rules dd')].forEach(k=>{if(!k.matches('.katex-display,.sol,.rules dd'))return;if(k.scrollWidth>k.clientWidth+1){k.tabIndex=0;if(k.tagName!=='DD'){k.setAttribute('role','region');k.setAttribute('aria-label','Wide maths, scroll sideways')}}});
 
 function buildPrint(){ // every question of the lesson on paper, with ruled working space; answers start on a new page
   const d=DAYS[cur-1],qs=dayQs(d);
@@ -1478,6 +1478,7 @@ function renderNotes(){ // every lesson note, most recently edited first
 function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
   $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
     DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
+    (DATA.rulesLink?'<p>In the exams you get the official VCAA formula sheet. It is on the <a href="'+DATA.rulesLink+'" target="_blank" rel="noopener">VCAA Mathematical Methods exams page</a>, under Examination specifications.</p>':'')+
     '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
   math($('#page'));
 }

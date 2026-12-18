@@ -14,6 +14,7 @@ step "Methods Part 11 build (SymPy chk)"
 python3 src/methods/testprep.py | tail -1
 step "Methods tech-free drills build (SymPy chk)"
 python3 src/methods/drills.py | tail -1
+python3 src/methods/rules.py
 step "Methods lessons 1-63 answer checks (their Mathematica chk, run in SymPy)"
 python3 src/methods/sympy_check.py
 step "Site build"
@@ -30,7 +31,7 @@ if [ -d node_modules/katex ]; then
   done
 else echo "skipped: run npm install --no-save katex@0.16.11 to include it"; fi
 step "Committed outputs are up to date"
-if ! git diff --exit-code --stat -- index.html methods.html specialist.html src/specialist/data.js src/methods/testprep.js src/methods/drills.js src/specialist/answer_report.md src/methods/chk_report.md sw.js; then
+if ! git diff --exit-code --stat -- index.html methods.html specialist.html src/specialist/data.js src/methods/testprep.js src/methods/drills.js src/methods/rules.js src/specialist/answer_report.md src/methods/chk_report.md sw.js; then
   echo "Rebuilt files differ from what's committed: commit the rebuilt files with your source change." >&2; exit 1
 fi
 echo "All checks passed."

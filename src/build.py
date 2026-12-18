@@ -6,6 +6,7 @@ Each subject's content comes from its own generator as a data file:
   src/methods/data.js     <- node src/methods/build.js               (needs wolframscript)
   src/methods/testprep.js <- python3 src/methods/testprep.py         (Part 11, lessons 64-68; needs sympy)
   src/methods/drills.js   <- python3 src/methods/drills.py           (tech-free drills, lessons 69-78; needs sympy)
+  src/methods/rules.js    <- python3 src/methods/rules.py            (the Formulas page)
 This script only wraps those data files in the shared page (shell.html, style.css, common.js).
 Usage: python3 src/build.py
 """
@@ -53,7 +54,7 @@ info = {}
 for k, v in SUBJ.items():
     data = rd(f'{k}/data.js').strip()
     assert data.startswith('const DATA=') and data.endswith(';'), k
-    for extra in ('testprep.js', 'drills.js'):  # extra lessons appended after the generated ones, in this order
+    for extra in ('testprep.js', 'drills.js', 'rules.js'):  # extra lessons appended after the generated ones, in this order
         if os.path.exists(os.path.join(here, k, extra)):
             data += '\n' + rd(f'{k}/{extra}').strip()
     data = re.sub(r'(notes:|"notes":)\[.*?\](,\s*"?days"?:)', lambda m: m.group(1) + json.dumps(v['notes'] + COMMON_NOTES) + m.group(2), data, count=1, flags=re.S)
