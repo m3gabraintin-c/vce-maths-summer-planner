@@ -66,3 +66,11 @@ Checks: `npm install --no-save katex@0.16.11` in the repo root, then `node src/s
 CI (`.github/workflows/tests.yml`) runs `bash tests/check.sh` on every push and pull request: every SymPy answer check, the
 tests in `tests/`, the KaTeX check, and a check that committed outputs match a fresh build.
 `src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
+
+## History
+
+This repo replaces two older single-subject repos,
+[specialist-maths-planner](https://github.com/m3gabraintin-c/specialist-maths-planner) and
+[methods-maths-planner](https://github.com/m3gabraintin-c/methods-maths-planner). Their sources moved into
+`src/specialist` and `src/methods`, and their full commit history is merged into this repo's history, so
+`git log --follow` and `git log -- <old path>` still reach the first commits of each.
