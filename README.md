@@ -29,6 +29,9 @@ the top of the lesson list, with lessons on an upcoming test first (tests are se
 **Works offline.** After one visit with a connection, the site opens with none (a service worker, `sw.js`, keeps
 the pages, KaTeX and fonts). When a newer version has downloaded, a note offers to reload.
 
+**Phones and keyboards.** Every page fits a 375 px screen without sideways scrolling, even with text enlarged to 200%.
+A formula too wide for the screen scrolls on its own and can be reached with Tab. Checked with axe-core at 375 px; `tests/page.test.mjs` keeps it that way.
+
 **Notes:** every lesson has a notes box under its questions; **My notes** lists them all, most recently edited first.
 Notes are saved with your progress and go into the Export file.
 
