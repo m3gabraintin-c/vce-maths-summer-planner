@@ -57,6 +57,8 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .block{margin:22px 0}
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.revisit{border-left:4px solid var(--red);padding-left:12px}
+.sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
 .qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .qh .n{font-family:"Zilla Slab",serif;font-size:20px;color:var(--blue);margin-right:6px}

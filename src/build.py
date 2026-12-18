@@ -16,11 +16,13 @@ css, common, shell = rd('style.css'), rd('common.js'), rd('shell.html')
 
 SUBJ = {
  'specialist': dict(title='Specialist Maths 1&2', h1='Specialist Maths Units 1&amp;2', unit='Ch', unitword='chapter',
+   tests=[dict(name='Chapter 4 test', date='2027-02-01', ch=[4])],
    blurb='Algebra, number systems, sequences, trigonometry, vectors, complex numbers, matrices, proof, kinematics and more, chapter by chapter.',
    search='Self-study lessons for VCE Specialist Mathematics Units 1 and 2: concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order, with questions you get wrong collected into a redo list.',
    notes=["Lessons follow the textbook's chapters. Revision chapters 5, 10, 13, 19 and 22 have no lessons of their own: the chapter reviews and the revision lessons cover them.",
           "Chapter 1 (Reviewing algebra) is one lesson because it revises Year 10 skills. Kinematics comes last and uses basic differentiation and antidifferentiation from Mathematical Methods."]),
  'methods': dict(title='Methods 3&4', h1='Methods Units 3&amp;4', unit='Part', unitword='part',
+   tests=[dict(name='Orientation Test', date='2027-02-10', ch=[1, 2, 3, 11])],
    blurb='Probability, integration and differentiation, each starting from first principles, then mixed revision, two practice exams and a timed prep part for the differentiation Orientation Test.',
    search='Self-study lessons for VCE Mathematical Methods Units 3 and 4 (differentiation, integration, probability): concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order.',
    notes=["Three topics: probability (Parts 6 to 10, starting from zero), integration (Parts 4 and 5) and differentiation (Parts 1 to 3). Integration uses differentiation, so if you've never differentiated, do Parts 1 to 3 before Parts 4 and 5.",
@@ -53,7 +55,7 @@ for k, v in SUBJ.items():
     info[k] = dict(name=v['title'].replace('&', '&amp;'), blurb=v['blurb'], lessons=meta['n'], ids=meta['ids'])
     page = shell
     for a, b in {'{{TITLE}}': v['title'].replace('&', '&amp;'), '{{H1}}': v['h1'], '{{SUBJ}}': k, '{{UNIT}}': v['unit'],
-                 '{{UNITWORD}}': v['unitword'], '{{SEARCH}}': v['search'], '{{NAV}}': nav(k)}.items():
+                 '{{UNITWORD}}': v['unitword'], '{{TESTS}}': json.dumps(v['tests']), '{{SEARCH}}': v['search'], '{{NAV}}': nav(k)}.items():
         page = page.replace(a, b)
     page = page.replace("const COURSE='Specialist Maths 1&amp;2'", "const COURSE='Specialist Maths 1&2'").replace("const COURSE='Methods 3&amp;4'", "const COURSE='Methods 3&4'")
     assert '{{' not in page, k

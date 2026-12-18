@@ -68,6 +68,8 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .block{margin:22px 0}
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.revisit{border-left:4px solid var(--red);padding-left:12px}
+.sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
 .qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .qh .n{font-family:"Zilla Slab",serif;font-size:20px;color:var(--blue);margin-right:6px}
@@ -191,7 +193,11 @@ const SUBJECTS={
 // Methods ticks saved before 13 Dec 2026 used the old day order; v:2 marks ones already moved to the new order.
 const remapMethods=o=>{if(o.v===2)return o;const m=n=>n<=17?n+32:n<=28?n+4:n<=49?n-28:n;for(const k of['done','wrong','redo'])if(o[k]&&typeof o[k]==='object')o[k]=Object.fromEntries(Object.entries(o[k]).map(([id,x])=>[id.replace(/^d(\d+)/,(_,n)=>'d'+m(+n)),x]));o.v=2;return o};
 const clean=(subj,o)=>{o=o&&typeof o==='object'?o:{};if(subj==='methods')remapMethods(o);
- const r={done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};if(subj==='methods')r.v=2;return r};
+ const r={done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};if(subj==='methods')r.v=2;
+ // rate: {lesson number: 1 shaky, 2 okay, 3 solid}, added 14 Dec 2026; files without it just have no ratings
+ // only kept when it holds a rating, so saves without ratings stay exactly as they were
+ const rate={};if(o.rate&&typeof o.rate==='object')for(const k in o.rate)if(/^\d+$/.test(k)&&[1,2,3].includes(o.rate[k]))rate[k]=o.rate[k];
+ if(Object.keys(rate).length)r.rate=rate;return r};
 let canStore=true;
 function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
@@ -226,6 +232,7 @@ function wireBackup($,live,onLoad){ // live(): {subject: current in-memory state
 {
 const $=s=>document.querySelector(s);
 const SUBJ='methods', UNIT='Part', COURSE='Methods 3&amp;4';
+const TESTS=[{"name": "Orientation Test", "date": "2027-02-10", "ch": [1, 2, 3, 11]}]; // upcoming tests: {name, date, ch:[topics]}; the Revisit list puts their topics first
 let S=loadSubj(SUBJ);
 const save=()=>{if(!saveSubj(SUBJ,S))$('#msg').textContent=STORE_MSG};
 const DAYS=DATA.days, N=DAYS.length;
@@ -254,9 +261,30 @@ function groups(){
   for(const d of DAYS){const k=topical(d)?String(d.ch):'mix';if(!g.has(k))g.set(k,[]);g.get(k).push(d)}
   const mix=g.get('mix');g.delete('mix');const out=[...g.entries()];if(mix)out.push(['mix',mix]);return out;
 }
+const RATE=['','Shaky','Okay','Solid'];
+const rates=()=>S.rate||(S.rate={}); // ratings live in S.rate only once there is one
+function testFor(d){ // the soonest test still to come that covers this lesson's topic
+  const today=new Date().toISOString().slice(0,10);
+  return TESTS.filter(t=>t.date>=today&&topical(d)&&t.ch.includes(d.ch)).sort((a,b)=>a.date<b.date?-1:1)[0];
+}
+const testDate=t=>new Date(t.date+'T12:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+function revisitHTML(){ // lessons rated shaky, those whose test is soonest first
+  const sh=DAYS.filter(d=>rates()[d.d]===1).map(d=>[d,testFor(d)]);
+  if(!sh.length)return '';
+  sh.sort(([a,ta],[b,tb])=>ta&&tb?(ta.date<tb.date?-1:ta.date>tb.date?1:a.d-b.d):ta?-1:tb?1:a.d-b.d);
+  return '<section class="wkblk revisit"><div class="wkh"><h3>Revisit</h3><span>'+sh.length+' lesson'+(sh.length>1?'s':'')+' you rated shaky</span></div><div class="dl">'+
+    sh.map(([d,t])=>'<a class="day" href="#day-'+d.d+'"><b>Lesson '+d.d+'</b><span>'+esc(label(d))+'</span>'+(t?'<span class="t t-review">'+esc(t.name)+' · '+testDate(t)+'</span>':'')+'<small>Rate it again once it feels better</small></a>').join('')+
+    '</div></section>';
+}
+function rateHTML(d){
+  if(!d.qs.length)return '';
+  const r=rates()[d.d]||0;
+  return '<section class="block rate" aria-label="Rate this lesson"><h3>How did this lesson go?</h3><p class="meta">Rate it when you\'ve finished. Shaky lessons go on the Revisit list at the top of All lessons.</p><div class="ctl" role="group" aria-label="Rating">'+
+    [1,2,3].map(v=>'<button data-rate="'+v+'" aria-pressed="'+(r===v)+'"'+(r===v?' class="pri"':'')+'>'+v+' · '+RATE[v]+'</button>').join('')+'</div></section>';
+}
 function renderList(){
   const nl=nextLesson();
-  $('#list').innerHTML=groups().map(([k,ds])=>{
+  $('#list').innerHTML=revisitHTML()+groups().map(([k,ds])=>{
     const qs=ds.flatMap(d=>d.qs.map((q,j)=>qid(d.d,j)));const done=qs.filter(id=>S.done[id]).length;
     const title=k==='mix'?'Redo, revision and practice exams':UNIT+' '+k+' · '+DATA.chapters[k];
     return '<section class="wkblk"><div class="wkh"><h3>'+esc(title)+'</h3><span>'+ds.length+' lessons</span><span>'+done+'/'+qs.length+' done</span></div><div class="bar"><i style="width:'+(qs.length?100*done/qs.length:0)+'%"></i></div><div class="dl">'+
@@ -279,10 +307,15 @@ function qHTML(d,q,i,redoOf){
 function dayQs(d){return (d.type==='consol'?flagged().map(([dd,q,i])=>[dd,q,i,qid(dd.d,i)]):[]).concat(d.qs.map((q,i)=>[d,q,i]))}
 const link=(href,t,c)=>'<a'+(c?' class="'+c+'"':'')+' href="'+href+'">'+t+'</a>';
 const btn=(n,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-qn="'+n+'">'+t+'</button>';
+function scHTML(d){ // quick self-check at the end of a lesson: not ticked or counted, answers behind a button
+  if(!d.sc||!d.sc.length)return '';
+  return '<section class="sc" aria-label="Quick self-check"><h3>Quick self-check</h3><p class="meta">Three short questions on this lesson, about 5 minutes. Not counted in your progress.</p>'+
+    d.sc.map((c,i)=>{const id='sc'+d.d+'-'+(i+1);return '<div class="scq"><p><b>'+(i+1)+'.</b> '+c.q+'</p><button data-sol="'+id+'" aria-expanded="false">Show answer</button><div class="sol" id="s-'+id+'" hidden>'+c.a+'</div></div>'}).join('')+'</section>';
+}
 function qBox(d,qn){ // one question at a time; Previous/Next swap it in place
-  const qs=dayQs(d);if(!qs.length)return '<p class="empty">'+(d.type==='consol'?'Nothing flagged yet. Questions you mark "Got wrong / redo" in any lesson show up here.':'No questions in this lesson.')+'</p>';
+  const qs=dayQs(d);if(!qs.length)return '<p class="empty">'+(d.type==='consol'?'Nothing flagged yet. Questions you mark "Got wrong / redo" in any lesson show up here.':'No questions in this lesson.')+'</p>'+scHTML(d);
   qn=Math.min(qs.length,Math.max(1,qn));const [dd,q,i,redo]=qs[qn-1];
-  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Lesson '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+
+  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Lesson '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+(qn===qs.length?scHTML(d):'')+
     '<nav class="dnav bot" aria-label="Question navigation"><span>'+(qn>1?btn(qn-1,'← Previous'):'')+'</span><span>'+(qn<qs.length?btn(qn+1,'Next →','pri'):link('#continue','Finished: next lesson','back'))+'</span></nav>';
 }
 function lessonHead(d){
@@ -296,6 +329,7 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
   if(d.refs)pv+='<p class="refs">Extra practice in book: '+esc(d.refs)+'</p>';
   if(!(qn>1))h+='<div id="preview">'+pv+'</div>'; // the preview shows once, on arrival; moving between questions removes it
   h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
+  h+='<div id="ratebox">'+rateHTML(d)+'</div>';
   h+='<nav class="dnav bot" aria-label="Lesson navigation">'+link('#days','← All lessons','back')+'<span><button id="pday">Print this lesson</button>'+(d.d>1?link('#day-'+(d.d-1),'← Lesson '+(d.d-1)):'')+(d.d<N?link('#day-'+(d.d+1),'Lesson '+(d.d+1)+' →'):'')+'</span></nav>';
   $('#page').innerHTML=h;math($('#page'));
   if(qn)$('#qbox').scrollIntoView({block:'start'});
@@ -315,7 +349,9 @@ function buildPrint(){ // every question of the lesson on paper, with ruled work
       const opts=q.opts?'<ol class="parts opts">'+q.opts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
       const lines=q.kind==='mc'?2:Math.min(14,3+Math.round(qmin(q)*0.6));
       return '<div class="pq"><div class="qh"><span class="n">'+num(x,n+1)+'</span><span class="tag">'+esc(q.sec)+'</span><span class="tag">'+KIND[q.kind]+'</span><span class="tag">'+(q.tech==='CAS'?'CAS-active':'Technology-free')+'</span><span class="tag">'+qmin(q)+' min</span></div><div>'+q.q+'</div>'+parts+opts+'<div class="work">'+'<i></i>'.repeat(lines)+'</div></div>'}).join('');
-    h+='<section class="pans"><h3>Answers · Lesson '+d.d+'</h3>'+qs.map((x,n)=>'<div class="pa"><b>'+num(x,n+1)+'</b>'+x[1].s+'</div>').join('')+'</section>';
+    const sc=d.sc||[];
+    if(sc.length)h+='<h3>Quick self-check</h3>'+sc.map((c,i)=>'<div class="pq"><div class="qh"><span class="n">Self-check '+(i+1)+'</span></div><div>'+c.q+'</div><div class="work">'+'<i></i>'.repeat(3)+'</div></div>').join('');
+    h+='<section class="pans"><h3>Answers · Lesson '+d.d+'</h3>'+qs.map((x,n)=>'<div class="pa"><b>'+num(x,n+1)+'</b>'+x[1].s+'</div>').join('')+sc.map((c,i)=>'<div class="pa"><b>Self-check '+(i+1)+'</b><p>'+c.a+'</p></div>').join('')+'</section>';
   }
   $('#print').innerHTML=h;math($('#print'));document.body.classList.add('printing');
 }
@@ -391,6 +427,7 @@ function route(){
 function all(){renderProgress();route()}
 
 $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}
+  const rb=e.target.closest('[data-rate]');if(rb){const v=+rb.dataset.rate;if(rates()[cur]===v)delete rates()[cur];else rates()[cur]=v;save();$('#ratebox').innerHTML=rateHTML(DAYS[cur-1]);$('#ratebox [data-rate="'+v+'"]')?.focus();return}
   if(e.target.closest('#pgo')){startPractice();return}
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
   const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}

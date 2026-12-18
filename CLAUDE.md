@@ -38,6 +38,7 @@ src/specialist/     Python generator -> data.js
   plan.py             chapters, sections, the original 63-lesson skeleton
   week1-9.py          lessons 1-63 content
   extra.py            lessons 64+ (extra practice, test prep), each question can carry chk answer checks
+  selfcheck.py        three quick self-check questions per learn lesson (field `sc`, not ticked or counted)
   answer_check.py     the chk evaluator shared by build.py and verify_answers.py
   verify_answers.py   recomputes every answer it can read; writes answer_report.md
   mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
@@ -53,7 +54,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 
 - localStorage keys are `sm12-planner-v1` (Specialist) and `mm34-planner-v1` (Methods), shared with the old
   separate sites. Never rename them.
-- A save is `{done:{id:1}, wrong:{id:1}, redo:{id:1}}`; Methods saves also carry `v:2`.
+- A save is `{done:{id:1}, wrong:{id:1}, redo:{id:1}}`; Methods saves also carry `v:2`. Since 14 Dec 2026 a save may
+  also carry `rate:{lesson number: 1|2|3}` (lesson ratings); `clean()` adds the key only when a rating exists.
 - Ticks are keyed by each question's permanent `id` (`d{lesson}q{n}` from when it was written), not by
   position. Moving a question to another lesson keeps its id. A new question gets an id never used before.
 - Every id ever used is listed in `tests/question-ids/{specialist,methods}.txt`. After adding questions,

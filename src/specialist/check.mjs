@@ -14,3 +14,4 @@ for(const s of strs){
   const left=s.replace(re,'');if(/\\[a-zA-Z(\[$]/.test(left)){bad++;console.log('RAW OUTSIDE MATH:',left.slice(0,160))}
 }
 console.log('expressions',n,'errors',bad,'days with qs',DATA.days.filter(d=>d.qs.length).length);
+process.exitCode=bad?1:0;

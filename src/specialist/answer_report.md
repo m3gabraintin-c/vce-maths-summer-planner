@@ -2,7 +2,7 @@
 
 Written by `python3 verify_answers.py` (in `src/specialist`). It recomputes answers with SymPy and changes no question.
 
-1043 questions: **654 checked** (654 matched, 0 mismatched), 389 skipped.
+1083 questions: **694 checked** (694 matched, 0 mismatched), 389 skipped.
 
 | Skipped because | Questions |
 |---|---|
@@ -15,11 +15,11 @@ Written by `python3 verify_answers.py` (in `src/specialist`). It recomputes answ
 
 | Check | Passed | Failed | Not confirmed |
 |---|---|---|---|
-| chk | 706 | 0 | 0 |
-| rewrite | 44 | 0 | 0 |
-| solve | 2 | 0 | 0 |
-| mc | 99 | 0 | 0 |
-| arith | 717 | 0 | 0 |
+| chk | 794 | 0 | 0 |
+| rewrite | 60 | 0 | 0 |
+| solve | 4 | 0 | 0 |
+| mc | 102 | 0 | 0 |
+| arith | 733 | 0 | 0 |
 | mma | 62 | 0 | 0 |
 
 See the top of `verify_answers.py` for what each check does.

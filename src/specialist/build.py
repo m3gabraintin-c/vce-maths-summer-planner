@@ -47,6 +47,17 @@ def check_refs(r):
         lab, qs = m.group(1), [int(x) for x in m.group(2).split(', ')]
         assert lab in QN and max(qs) <= QN[lab], part
 
+# quick self-check questions (selfcheck.py) on learn lessons: answers checked with SymPy like extra.py
+from selfcheck import SC
+from answer_check import check
+assert set(SC) == {i for i, p in enumerate(P, 1) if p[0] == 'learn'} and all(len(v) == 3 for v in SC.values())
+nsc = 0
+for i, cs in SC.items():
+    for j, c in enumerate(cs):
+        for lhs, rhs in c['chk']:
+            check(lhs, rhs, f'self-check {i}.{j + 1}'); nsc += 1
+print('self-check questions', sum(map(len, SC.values())), 'answer checks passed', nsc)
+
 days = []
 for i, (t, ch, ss, focus) in enumerate(P, 1):
     w = WEEKS.get(i, {})
@@ -59,6 +70,8 @@ for i, (t, ch, ss, focus) in enumerate(P, 1):
         qs.append(q)
     days.append(dict(d=i, type=t, ch=ch or 0, secs=ss, focus=focus, est=EST[t], refs=refs,
                      summary=w.get('summary', ''), examples=w.get('examples', []), qs=qs))
+    if i in SC: days[-1]['sc'] = [dict(q=c['q'], a=c['a']) for c in SC[i]]
+
 
 # extra practice lessons (extra.py) come after the 63 planned days; their answers are checked with SymPy
 from extra import X

@@ -57,6 +57,14 @@ test('clean() keeps done/wrong/redo, drops anything else, and survives junk', ()
   assert.deepEqual(clean('methods', null), { done: {}, wrong: {}, redo: {}, v: 2 });
 });
 
+test('clean() keeps lesson ratings (1-3, keyed by lesson number) and drops bad ones', () => {
+  const { clean } = loadCommon();
+  assert.deepEqual(clean('specialist', { done: {}, wrong: {}, redo: {}, rate: { 3: 1, 101: 3, 7: 5, x: 2, 9: '1' } }),
+    { done: {}, wrong: {}, redo: {}, rate: { 3: 1, 101: 3 } });
+  assert.deepEqual(clean('methods', { done: {}, wrong: {}, redo: {}, v: 2, rate: { 30: 2 } }), { done: {}, wrong: {}, redo: {}, v: 2, rate: { 30: 2 } });
+  assert.deepEqual(clean('specialist', { done: {}, rate: {} }), { done: {}, wrong: {}, redo: {} }, 'no ratings: no rate key');
+});
+
 test('loading an old Methods save remaps it and writes it back with v:2', () => {
   const c = loadCommon({ storage: { [MM]: { done: { d1q1: 1, d50q2: 1 } } } });
   assert.deepEqual(c.loadSubj('methods').done, { d33q1: 1, d50q2: 1 });

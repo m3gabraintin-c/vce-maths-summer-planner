@@ -14,15 +14,21 @@ Topics can be done in any order. **Continue** opens the first lesson you haven't
 only, skipping questions you've done). **Redo pile** steps through every question marked
 *Got wrong / redo* that you haven't redone yet; the "Redo flagged questions" lessons show them too.
 
+**Rate each lesson** 1 to 3 (shaky, okay, solid) under its questions. Shaky lessons show in a **Revisit** list at
+the top of the lesson list, with lessons on an upcoming test first (tests are set per subject in `src/build.py`).
+
 ## Your progress stays on your device
 
 Ticks are saved in your browser's `localStorage`, under the same keys the two old separate sites used
-(`sm12-planner-v1` and `mm34-planner-v1`). On the same web address (`m3gabraintin-c.github.io`) the
+(`sm12-planner-v1` and `mm34-planner-v1`); ratings are saved there too, under `rate`. On the same web address (`m3gabraintin-c.github.io`) the
 old ticks show up here without doing anything. **Export progress** downloads one file holding both
 subjects; **Import progress** loads it, and also accepts files exported from the old sites.
 
 Extra Specialist practice lives in `src/specialist/extra.py`. Each question there can carry `chk` answer checks, which
 the Specialist build runs through SymPy; a wrong answer stops the build.
+
+Each Specialist learn lesson ends with a **Quick self-check**: three short questions from `src/specialist/selfcheck.py`
+with answers behind a button. They aren't ticked or counted; their `chk` answers run through SymPy in the build.
 
 Every question has a permanent `id` (in `src/specialist/week*.py` and `src/methods/d0*.js`), and its
 tick is saved against that id, not the lesson it sits in, so questions can move between lessons
@@ -54,6 +60,9 @@ Answer check: `cd src/specialist && python3 verify_answers.py` (needs `pip insta
 recomputes every Specialist answer it can read with SymPy, prints checked / matched / mismatched / skipped, and writes
 `src/specialist/answer_report.md` listing each mismatch. It never edits a question.
 
-Checks: `npm install katex@0.16.11` somewhere, copy `src/specialist/check.mjs` next to it, then
-`node check.mjs /path/to/specialist.html` (and `methods.html`) renders every formula.
+Checks: `npm install --no-save katex@0.16.11` in the repo root, then `node src/specialist/check.mjs specialist.html`
+(and `methods.html`) renders every formula and exits with an error if any fail.
+
+CI (`.github/workflows/tests.yml`) runs `bash tests/check.sh` on every push and pull request: every SymPy answer check, the
+tests in `tests/`, the KaTeX check, and a check that committed outputs match a fresh build.
 `src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
