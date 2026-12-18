@@ -22,7 +22,7 @@ Playwright's Chromium is preinstalled in the Claude cloud container; elsewhere t
 `npm test` runs only the tests (about 2 seconds) against the committed `.html` files, so rebuild first.
 
 Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`,
-`src/specialist/data.js`, `src/methods/testprep.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
+`src/specialist/data.js`, `src/methods/testprep.js`, `src/methods/drills.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
 never edit them by hand.
 
 ## Layout
@@ -46,12 +46,13 @@ src/specialist/     Python generator -> data.js
   mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
 src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolframscript to rebuild)
   sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
-  testprep.py         lessons 64+ (Part 11), SymPy-checked -> testprep.js, appended after data.js
+  testprep.py         lessons 64-68 (Part 11), SymPy-checked -> testprep.js, appended after data.js
+  drills.py           lessons 69-78: a 10-question tech-free drill per Part 1-10 -> drills.js, appended after testprep.js
 tests/              node --test suites, check.sh, question-id registry
 ```
 
 Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, then
-`python3 src/methods/testprep.py`, then `python3 src/build.py`, then `cd src/specialist && python3 verify_answers.py`.
+`python3 src/methods/testprep.py`, then `python3 src/methods/drills.py`, then `python3 src/build.py`, then `cd src/specialist && python3 verify_answers.py`.
 
 ## Saved progress: rules that protect Tian's ticks
 
@@ -67,8 +68,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   after its id in that file. Never reuse a retired id: old ticks would attach to the new question.
 - Methods saves from before 13 Dec 2026 used the old day order; `remapMethods` in common.js moves them once
   and marks `v:2`. Don't change that mapping. Specialist has no version flag and needs none.
-- Append new lessons at the END (`X` in extra.py, `L` in testprep.py) so lesson numbers never shift.
-  `testprep.js` throws if Methods doesn't have exactly 63 lessons before it.
+- Append new lessons at the END (`X` in extra.py; new Methods lessons go at the end of `L` in drills.py, the last file)
+  so lesson numbers never shift. `testprep.js` throws unless 63 Methods lessons come before it, `drills.js` unless 68 do.
 - Import merges into saved progress and never drops a tick; only the "Replace with the file instead" button
   overwrites. Keep it that way.
 - Anything that changes how progress is stored needs old saves and old Export files to keep loading.
@@ -77,7 +78,7 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 ## Content conventions
 
 - Questions are fresh VCAA-style, never copied from the textbook or past exams. Every answer is checked:
-  `chk=[(expr, expected)]` in extra.py / testprep.py runs through SymPy and a failure stops the build.
+  `chk=[(expr, expected)]` in extra.py / testprep.py / drills.py runs through SymPy and a failure stops the build.
   In Specialist chk, `x y a b c h k n r t u v` are positive symbols and `m` is real (use `m` when solving for
   negative roots); write `Integer(3)/4` or `Rational(3,4)`, not `3/4`.
 - Don't `\boxed` a partial-fraction form that still has unknowns: verify_answers flags it as a mismatch.

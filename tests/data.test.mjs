@@ -76,10 +76,21 @@ test('home page lists the same question ids as each subject page', () => {
 });
 
 test('methods: Part 11 (testprep.js) starts right after the 63 generated lessons', () => {
-  const extra = D.methods.days.filter(d => d.d > 63);
-  assert.ok(extra.length, 'no Methods lessons after 63');
-  assert.ok(extra.every(d => d.ch === 11 || d.ch === '11'), 'lessons 64+ are Part 11');
+  const extra = D.methods.days.filter(d => d.d > 63 && d.d <= 68);
+  assert.equal(extra.length, 5, 'lessons 64-68');
+  assert.ok(extra.every(d => d.ch === 11 || d.ch === '11'), 'lessons 64-68 are Part 11');
   assert.match(read('src/methods/testprep.js'), /DATA\.days\.length!==63/, 'testprep.js guards the lesson count');
+});
+
+test('methods: tech-free drills (drills.js) are lessons 69-78, one per Part 1-10, ten TF questions each', () => {
+  const dr = D.methods.days.filter(d => d.d >= 69 && d.d <= 78);
+  assert.deepEqual(dr.map(d => +d.ch), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  for (const d of dr) {
+    assert.equal(d.type, 'extra');
+    assert.equal(d.qs.length, 10, 'lesson ' + d.d);
+    assert.ok(d.qs.every(q => q.tech === 'TF' && q.sec.startsWith(String(d.ch))), 'lesson ' + d.d);
+  }
+  assert.match(read('src/methods/drills.js'), /DATA\.days\.length!==68/, 'drills.js guards the lesson count');
 });
 
 test('methods: src/methods/d0*.js and src/methods/data.js hold the same questions', () => {
