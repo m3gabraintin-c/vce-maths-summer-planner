@@ -30,6 +30,10 @@ the top of the lesson list, with lessons on an upcoming test first (tests are se
 **Works offline.** After one visit with a connection, the site opens with none (a service worker, `sw.js`, keeps
 the pages, KaTeX and fonts). When a newer version has downloaded, a note offers to reload.
 
+**Graph of f and f′.** Methods lessons on differentiation (Parts 1-3 and 11) have an interactive tool: type f(x) from
+x, numbers, e, π, + − × ÷ ^, sin, cos, tan, exp, ln and sqrt, and it shows f′(x), draws both graphs and lists the stationary
+points with their nature. No library and no `eval`: a small parser in `src/shell.html` (`fx`) differentiates symbolically.
+
 **Up next.** The home page shows the next unfinished lesson in each subject, with its minutes and how many questions
 are done, so one screen says where to pick up.
 

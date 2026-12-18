@@ -162,6 +162,27 @@ for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-
   });
 }
 
+test('methods.html: graph of f and f′ on differentiation lessons', { skip }, async t => {
+  const { page } = await open(t);
+  const meth = pageData('methods');
+  const diff = meth.days.find(d => d.type === 'learn' && +d.ch === 1), prob = meth.days.find(d => d.type === 'learn' && +d.ch === 6);
+  await page.goto(SITE + 'methods.html#day-' + prob.d);
+  assert.equal(await page.locator('#tool').count(), 0, 'no graph tool on probability lessons');
+  await page.goto(SITE + 'methods.html#day-' + diff.d);
+  await page.locator('#tool summary').click();
+  await page.fill('#gf', 'x^4 - 4x^3'); await page.fill('#gx0', '-2'); await page.fill('#gx1', '5');
+  const out = await page.locator('#gout').innerText();
+  assert.match(out, /f′\(x\) = 4x\^3 − 12x\^2/);
+  assert.match(out, /\(0, 0\)\s+stationary point of inflection/);
+  assert.match(out, /\(3, −27\)\s+local minimum/);
+  await page.locator('[data-gf="x e^(-x)"]').click();
+  assert.match(await page.locator('#gout').innerText(), /\(1, 0\.368\)\s+local maximum/);
+  await page.fill('#gf', 'sin x');
+  assert.match(await page.locator('#gout').innerText(), /sin needs brackets/);
+  await page.fill('#gf', 'alert(1)');
+  assert.match(await page.locator('#gout').innerText(), /can’t read/);
+});
+
 test('phone width: no sideways scroll, and a wide answer can be reached by keyboard', { skip }, async t => {
   const { page } = await open(t);
   await page.setViewportSize({ width: 375, height: 800 });

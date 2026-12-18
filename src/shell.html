@@ -162,6 +162,79 @@ const num=x=>{const r=Math.round(x*1000)/1000;return r===0?'0':String(r).replace
 const cstr=a=>{const [r,i]=a.map(v=>Math.round(v*1000)/1000);if(!i)return num(r);const im=(Math.abs(i)===1?'':num(Math.abs(i)))+'i';return r?num(r)+(i<0?' − ':' + ')+im:(i<0?'−':'')+im};
 const argstr=a=>{if(!cx.mod(a))return 'undefined';const t=cx.arg(a),k=t/Math.PI*12,kr=Math.round(k);const frac=Math.abs(k-kr)<1e-9?(()=>{const g=(x,y)=>y?g(y,x%y):x,n=Math.abs(kr),d=g(n,12)||12;const p=n/d,q=12/d;return kr===0?'0':(kr<0?'−':'')+(p===1?'':p)+'π'+(q===1?'':'/'+q)})():null;
   if(frac==='0')return '0';return (frac?frac+' ≈ ':'')+num(t)+' rad ('+num(t*180/Math.PI)+'°)'};
+/* f and f′: a small safe expression language (numbers, x, e, π, + − × ÷ ^, sin cos tan exp ln log sqrt), its derivative and a printer.
+   Nodes: ['n',v] ['x'] ['+',a,b] ['-',a,b] ['*',a,b] ['/',a,b] ['^',a,b] ['neg',a] ['f',name,a]. No eval, no library. */
+const fx={
+  FN:{sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,ln:Math.log,log:Math.log,sqrt:Math.sqrt},
+  parse(src){
+    const s=String(src).toLowerCase().replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/\s+/g,''),T=[];
+    for(let i=0;i<s.length;){const r=s.slice(i);let m;
+      if((m=r.match(/^(\d+\.?\d*|\.\d+)/)))T.push(['n',+m[1]]);
+      else if((m=r.match(/^(sqrt|sin|cos|tan|exp|ln|log|pi|e|x)/)))T.push(m[1]==='pi'?['n',Math.PI,'π']:m[1]==='e'?['n',Math.E,'e']:m[1]==='x'?['x']:['fn',m[1]]);
+      else if('+-*/^()'.includes(r[0]))T.push([r[0]]),m=[r[0]];
+      else throw new Error('I can’t read “'+r[0]+'”. Use x, numbers, e, π, + − × ÷ ^, brackets and sin, cos, tan, exp, ln, sqrt.');
+      i+=m[0].length}
+    let p=0;const peek=()=>T[p]&&T[p][0],eat=k=>{if(peek()!==k)throw new Error(k===')'?'A bracket isn’t closed.':'Something is missing near the end.');p++};
+    const starts=()=>['n','x','fn','('].includes(peek());
+    const atom=()=>{const t=T[p];if(!t)throw new Error('The rule ends too soon.');
+      if(t[0]==='n'||t[0]==='x'){p++;return t[0]==='x'?['x']:['n',t[1],t[2]]}
+      if(t[0]==='fn'){p++;if(peek()!=='(')throw new Error(t[1]+' needs brackets, like '+t[1]+'(x).');p++;const a=expr();eat(')');return ['f',t[1]==='log'?'ln':t[1],a]}
+      if(t[0]==='('){p++;const a=expr();eat(')');return a}
+      throw new Error('Something is missing before “'+t[0]+'”.')};
+    const power=()=>{const b=atom();if(peek()==='^'){p++;return ['^',b,unary()]}return b};
+    const unary=()=>{if(peek()==='-'){p++;return ['neg',unary()]}if(peek()==='+'){p++;return unary()}return power()};
+    const term=()=>{let a=unary();for(;;){if(peek()==='*'||peek()==='/'){const o=T[p++][0];a=[o,a,unary()]}else if(starts())a=['*',a,power()];else return a}};
+    const expr=()=>{let a=term();while(peek()==='+'||peek()==='-'){const o=T[p++][0];a=[o,a,term()]}return a};
+    if(!T.length)throw new Error('Type a rule for f(x).');
+    const a=expr();if(p<T.length)throw new Error('There’s an extra “'+T[p][0]+'”.');return a},
+  ev(a,x){switch(a[0]){case 'n':return a[1];case 'x':return x;case 'neg':return -fx.ev(a[1],x);case 'f':return fx.FN[a[1]](fx.ev(a[2],x));
+    case '+':return fx.ev(a[1],x)+fx.ev(a[2],x);case '-':return fx.ev(a[1],x)-fx.ev(a[2],x);case '*':return fx.ev(a[1],x)*fx.ev(a[2],x);
+    case '/':return fx.ev(a[1],x)/fx.ev(a[2],x);case '^':{const b=fx.ev(a[1],x),c=fx.ev(a[2],x);return b<0&&Math.abs(c-Math.round(c))>1e-12?(()=>{const q=1/c;return Math.abs(q-Math.round(q))<1e-9&&Math.round(q)%2?-Math.pow(-b,c):NaN})():Math.pow(b,c)}}},
+  hasX:a=>a[0]==='x'||(a[0]!=='n'&&a.slice(1).some(k=>Array.isArray(k)&&fx.hasX(k))),
+  // build with light simplification, so derivatives print readably
+  N:v=>['n',v],isN:(a,v)=>a[0]==='n'&&(v===undefined||a[1]===v),
+  add(a,b){if(fx.isN(a,0))return b;if(fx.isN(b,0))return a;if(fx.isN(a)&&fx.isN(b)&&!a[2]&&!b[2])return fx.N(a[1]+b[1]);if(b[0]==='neg')return fx.sub(a,b[1]);return ['+',a,b]},
+  sub(a,b){if(fx.isN(b,0))return a;if(fx.isN(a,0))return fx.neg(b);if(fx.isN(a)&&fx.isN(b)&&!a[2]&&!b[2])return fx.N(a[1]-b[1]);if(b[0]==='neg')return fx.add(a,b[1]);return ['-',a,b]},
+  neg(a){if(a[0]==='neg')return a[1];if(fx.isN(a)&&!a[2])return fx.N(-a[1]);if(a[0]==='*'&&fx.isN(a[1])&&!a[1][2])return fx.mul(fx.N(-a[1][1]),a[2]);return ['neg',a]},
+  mul(a,b){if(fx.isN(a,0)||fx.isN(b,0))return fx.N(0);if(fx.isN(a,1))return b;if(fx.isN(b,1))return a;if(fx.isN(a,-1))return fx.neg(b);if(fx.isN(b,-1))return fx.neg(a);
+    if(a[0]==='neg')return fx.neg(fx.mul(a[1],b));if(b[0]==='neg')return fx.neg(fx.mul(a,b[1]));
+    if(fx.isN(a)&&fx.isN(b)&&!a[2]&&!b[2])return fx.N(a[1]*b[1]);if(fx.isN(b)&&!fx.isN(a))return fx.mul(b,a);
+    if(fx.isN(a)&&!a[2]&&b[0]==='*'&&fx.isN(b[1])&&!b[1][2])return fx.mul(fx.N(a[1]*b[1][1]),b[2]);
+    if(b[0]==='/'&&fx.isN(b[1],1))return fx.div(a,b[2]);if(a[0]==='/'&&fx.isN(a[1],1))return fx.div(b,a[2]);
+    if(fx.same(a,b))return fx.pow(a,fx.N(2));return ['*',a,b]},
+  same:(a,b)=>JSON.stringify(a)===JSON.stringify(b),
+  div(a,b){if(fx.isN(a,0))return fx.N(0);if(fx.isN(b,1))return a;if(fx.same(a,b))return fx.N(1);return ['/',a,b]},
+  pow(a,b){if(fx.isN(b,0))return fx.N(1);if(fx.isN(b,1))return a;return ['^',a,b]},
+  d(a){const D=fx.d,M=fx.mul;switch(a[0]){case 'n':return fx.N(0);case 'x':return fx.N(1);case 'neg':return fx.neg(D(a[1]));
+    case '+':return fx.add(D(a[1]),D(a[2]));case '-':return fx.sub(D(a[1]),D(a[2]));
+    case '*':return fx.add(M(D(a[1]),a[2]),M(a[1],D(a[2])));
+    case '/':return fx.isN(a[2])?fx.div(D(a[1]),a[2]):fx.div(fx.sub(M(D(a[1]),a[2]),M(a[1],D(a[2]))),fx.pow(a[2],fx.N(2)));
+    case '^':{const [,b,c]=a;if(!fx.hasX(c))return fx.isN(c)&&!c[2]?M(M(c,fx.pow(b,fx.N(c[1]-1))),D(b)):M(M(c,fx.pow(b,fx.sub(c,fx.N(1)))),D(b));
+      if(!fx.hasX(b))return M(M(a,fx.isN(b,Math.E)&&b[2]?fx.N(1):['f','ln',b]),D(c));
+      return M(a,fx.add(M(D(c),['f','ln',b]),fx.div(M(c,D(b)),b)))}
+    case 'f':{const u=a[2],du=D(u),g={sin:['f','cos',u],cos:fx.neg(['f','sin',u]),tan:fx.div(fx.N(1),fx.pow(['f','cos',u],fx.N(2))),exp:['f','exp',u],
+      ln:fx.div(fx.N(1),u),sqrt:fx.div(fx.N(1),M(fx.N(2),['f','sqrt',u]))}[a[1]];
+      return M(du,g)}}},
+  // printer: P = precedence of the context (1 sum, 2 product, 3 power base / unary)
+  str(a,P=0){const S=fx.str,w=(s,q)=>q?'('+s+')':s;switch(a[0]){
+    case 'n':return a[2]||(Number.isInteger(a[1])?String(a[1]):String(+a[1].toFixed(4))).replace('-','−');
+    case 'x':return 'x';case 'neg':return w('−'+S(a[1],2),P>=2);
+    case '+':return w(S(a[1],1)+' + '+S(a[2],1),P>1);case '-':return w(S(a[1],1)+' − '+S(a[2],2),P>1);
+    case '*':{const l=S(a[1],2),r=S(a[2],2);return w(l+(/^−?[0-9.]+$/.test(l)&&/^[a-zA-Zπ(]/.test(r)||/^\(/.test(r)&&/\)$/.test(l)?'':' × ')+r,P>2)}
+    case '/':return w(S(a[1],2)+'/'+S(a[2],3),P>2);
+    case '^':return a[1][0]==='n'&&a[1][2]==='e'?'e^'+(a[2][0]==='n'||a[2][0]==='x'?S(a[2],3):'('+S(a[2])+')'):w(S(a[1],3)+'^'+(a[2][0]==='n'&&a[2][1]>=0||a[2][0]==='x'?S(a[2],3):'('+S(a[2])+')'),P>3);
+    case 'f':return a[1]+'('+S(a[2])+')'}},
+  // stationary points of f on [lo,hi]: sign changes of f′, plus touching zeros (stationary points of inflection)
+  stationary(f,df,lo,hi){const n=1200,h=(hi-lo)/n,xs=[],ys=[];for(let i=0;i<=n;i++){xs.push(lo+i*h);ys.push(fx.ev(df,lo+i*h))}
+    const out=[],big=Math.max(1e-9,...ys.filter(Number.isFinite).map(Math.abs)),add=x=>{if(Number.isFinite(fx.ev(f,x))&&!out.some(o=>Math.abs(o-x)<h*1.5))out.push(x)};
+    for(let i=0;i<n;i++){const a=ys[i],b=ys[i+1];if(!Number.isFinite(a)||!Number.isFinite(b))continue;
+      if(a===0)add(xs[i]);else if(a*b<0){let l=xs[i],r=xs[i+1],fl=a;for(let k=0;k<60;k++){const m=(l+r)/2,fm=fx.ev(df,m);if(fm*fl<=0)r=m;else{l=m;fl=fm}}
+        if(Math.abs(fx.ev(df,(l+r)/2))<1e-6*big)add((l+r)/2)}}
+    for(let i=1;i<n;i++){const a=Math.abs(ys[i-1]),b=Math.abs(ys[i]),c=Math.abs(ys[i+1]);if(b<=a&&b<=c&&b<1e-3*big){let l=xs[i-1],r=xs[i+1];
+      for(let k=0;k<80;k++){const m1=l+(r-l)/3,m2=r-(r-l)/3;if(Math.abs(fx.ev(df,m1))<Math.abs(fx.ev(df,m2)))r=m2;else l=m1}const m=(l+r)/2;if(Math.abs(fx.ev(df,m))<1e-7*big)add(m)}}
+    return out.sort((a,b)=>a-b).map(x=>{const e=Math.max(1e-4,h/4),L=fx.ev(df,x-e),R=fx.ev(df,x+e),s=v=>Math.abs(v)<1e-12?0:Math.sign(v);
+      const kind=s(L)<0&&s(R)>0?'local minimum':s(L)>0&&s(R)<0?'local maximum':'stationary point of inflection';return {x,y:fx.ev(f,x),kind}})}
+};
 const TOOLS={specialist:{18:{title:'Argand diagram',
   html:()=>'<p>Type two complex numbers such as <b>3+2i</b>, <b>-1-i</b> or <b>2i</b>. The diagram and the table update as you type.</p>'+
     '<div class="ctl"><label>z = <input id="az" value="3+2i" inputmode="text" autocomplete="off" spellcheck="false" size="10"></label><label>w = <input id="aw" value="1-2i" inputmode="text" autocomplete="off" spellcheck="false" size="10"></label></div>'+
@@ -198,6 +271,34 @@ const TOOLS={specialist:{18:{title:'Argand diagram',
     o.innerHTML=svg+'<p><b>det = ad − bc = '+num(a)+' × '+num(d)+' − '+num(b)+' × '+num(c)+' = '+num(det)+'</b></p><p>'+what+'</p>'+
       '<table class="tt"><thead><tr><th scope="col">Unit square corner</th><th scope="col">Image</th></tr></thead><tbody>'+sq.map(p=>'<tr><td>'+pt(p)+'</td><td>'+pt(T(p))+'</td></tr>').join('')+'</tbody></table>'+
       '<p class="meta">Area of the image of the unit square: |det| = '+num(Math.abs(det))+'.</p>'}}}};
+const GRAPH={title:'Graph of f and f′',
+  html:()=>'<p>Type a rule for f(x), for example <b>x^3 - 3x</b>, <b>x e^(-x)</b>, <b>sin(2x)</b> or <b>ln(x^2+1)</b>. The page finds f′(x), draws both graphs and lists the stationary points.</p>'+
+    '<div class="ctl"><label>f(x) = <input id="gf" value="x^3 - 3x" autocomplete="off" spellcheck="false" autocapitalize="off" style="width:13em"></label></div>'+
+    '<div class="ctl"><label>x from <input id="gx0" value="-3" inputmode="decimal" style="width:5em"></label><label>to <input id="gx1" value="3" inputmode="decimal" style="width:5em"></label></div>'+
+    '<div class="ctl">'+[['x^3 - 3x','-3,3'],['x^4 - 4x^3','-2,5'],['x e^(-x)','-1,6'],['sin(x) + cos(x)','-4,4'],['ln(x^2 + 1)','-4,4'],['(x+1)/(x-2)','-4,6']].map(([f,r])=>'<button data-gf="'+f+'" data-gr="'+r+'">'+f+'</button>').join('')+'</div>'+
+    '<div id="gout" aria-live="polite"></div>',
+  update(){const o=$('#gout');let f,df;
+    try{f=fx.parse($('#gf').value);df=fx.d(f)}catch(e){o.innerHTML='<p class="msg">'+esc(e.message)+'</p>';return}
+    const rd=v=>+String(v).trim().replace('−','-'),lo=rd($('#gx0').value),hi=rd($('#gx1').value);
+    if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){o.innerHTML='<p class="msg">Give an x interval with the first number smaller, like −3 to 3.</p>';return}
+    const n=400,xs=Array.from({length:n+1},(_,i)=>lo+(hi-lo)*i/n),F=xs.map(x=>fx.ev(f,x)),D=xs.map(x=>fx.ev(df,x));
+    const vals=[...F,...D].filter(Number.isFinite).sort((a,b)=>a-b);
+    if(!vals.length){o.innerHTML='<p class="msg">f isn’t defined anywhere on that interval. Try another one.</p>';return}
+    let y0=vals[Math.floor(vals.length*.03)],y1=vals[Math.ceil(vals.length*.97)-1];if(y1-y0<1e-9){y0-=1;y1+=1}const pad=(y1-y0)*.12;y0-=pad;y1+=pad;
+    const W=340,H=260,X=x=>(x-lo)/(hi-lo)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+    const path=V=>{let d='',on=false;V.forEach((v,i)=>{const ok=Number.isFinite(v)&&v>y0-(y1-y0)*3&&v<y1+(y1-y0)*3&&!(on&&Math.abs(v-V[i-1])>(y1-y0)*1.5);
+      if(ok){d+=(on?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1);on=true}else on=false});return d};
+    const sp=fx.stationary(f,df,lo,hi);
+    const ax=(lo<0&&hi>0?'<line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" class="ax"/>':'')+(y0<0&&y1>0?'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" class="ax"/>':'');
+    const svg='<svg viewBox="0 0 '+W+' '+H+'" class="argand graph" role="img" aria-label="Graphs of f in blue and f′ in orange; the stationary points are listed below">'+ax+
+      '<path d="'+path(D)+'" class="gd"/><path d="'+path(F)+'" class="gfn"/>'+
+      sp.filter(p=>p.y>y0&&p.y<y1).map(p=>'<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="5" class="gsp"/><circle cx="'+X(p.x)+'" cy="'+Y(0)+'" r="3.5" class="gz"/>').join('')+
+      '<text x="'+(W-4)+'" y="'+(H-6)+'" text-anchor="end">y from '+num(y0)+' to '+num(y1)+'</text></svg>';
+    o.innerHTML='<p><span class="dot" style="background:#1f4fa3"></span><b>f(x) = '+esc(fx.str(f))+'</b><br><span class="dot" style="background:#c2410c"></span><b>f′(x) = '+esc(fx.str(df))+'</b></p>'+svg+
+      (sp.length?'<table class="tt"><thead><tr><th scope="col">Stationary point</th><th scope="col">Nature</th></tr></thead><tbody>'+sp.map(p=>'<tr><td>('+num(p.x)+', '+num(p.y)+')</td><td>'+p.kind+'</td></tr>').join('')+'</tbody></table>'+
+        '<p class="meta">Each one is where f′(x) = 0 (the orange curve crosses or touches the x-axis). Coordinates are rounded to 3 decimal places: solve f′(x) = 0 by hand for exact values.</p>'
+        :'<p>No stationary points between x = '+num(lo)+' and x = '+num(hi)+': f′(x) is never 0 there.</p>')}};
+TOOLS.methods={1:GRAPH,2:GRAPH,3:GRAPH,11:GRAPH}; // the differentiation parts
 const toolFor=d=>topical(d)&&TOOLS[SUBJ]?.[d.ch];
 function toolHTML(d){const t=toolFor(d);return t?'<details class="block tool" id="tool"><summary><b>'+t.title+'</b>&nbsp;· interactive</summary><div id="toolbody">'+t.html()+'</div></details>':''}
 function renderDay(qn){ // the lesson screen: preview, then its questions one at a time
@@ -333,6 +434,7 @@ function route(){
 function all(){renderProgress();route()}
 
 $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}
+  const gf=e.target.closest('[data-gf]');if(gf){$('#gf').value=gf.dataset.gf;const [a,b]=gf.dataset.gr.split(',');$('#gx0').value=a;$('#gx1').value=b;toolFor(DAYS[cur-1]).update();return}
   const mx=e.target.closest('[data-mx]');if(mx){mx.dataset.mx.split(',').forEach((v,i)=>{$('#'+['ma','mb','mc','md'][i]).value=v.replace('-','−')});toolFor(DAYS[cur-1]).update();return}
   const rb=e.target.closest('[data-rate]');if(rb){const v=+rb.dataset.rate;if(rates()[cur]===v)delete rates()[cur];else rates()[cur]=v;save();$('#ratebox').innerHTML=rateHTML(DAYS[cur-1]);$('#ratebox [data-rate="'+v+'"]')?.focus();return}
   if(e.target.closest('#pgo')){startPractice();return}
