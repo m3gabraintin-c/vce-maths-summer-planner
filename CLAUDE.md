@@ -44,11 +44,12 @@ src/specialist/     Python generator -> data.js
   answer_check.py     the chk evaluator shared by build.py and verify_answers.py
   verify_answers.py   recomputes every answer it can read; writes answer_report.md
   mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
-src/specialist34/    Specialist 3&4 (Python generator -> data.js), built chapter by chapter
+src/specialist34/    Specialist 3&4 (Python generator -> data.js), all 58 lessons
   plan.py             chapters, sections, the 58-lesson plan (order is permanent)
   ch*.py              lesson content W[n]; build.py writes lessons 1..K with no gaps, so unwritten ones don't show
   selfcheck.py        three self-check questions per learn lesson (required)
-  build.py            every question needs chk (proof questions may skip it; nochk=True for pure-logic mc)
+  rules.py            Formulas page (DATA.rules) and Past exams page (DATA.exams, VCAA links only)
+  build.py            every question needs chk (proof questions may skip it; nochk=True for pure-logic or wording-only answers)
 src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolframscript to rebuild)
   sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
   testprep.py         lessons 64-68 (Part 11), SymPy-checked -> testprep.js, appended after data.js

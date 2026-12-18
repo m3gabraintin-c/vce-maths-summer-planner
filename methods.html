@@ -730,7 +730,7 @@ function renderExams(){ // links to VCAA past papers, and what to look for in th
 function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
   $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
     DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
-    (DATA.rulesLink?'<p>In the exams you get the official VCAA formula sheet. It is on the <a href="'+DATA.rulesLink+'" target="_blank" rel="noopener">VCAA Mathematical Methods exams page</a>, under Examination specifications.</p>':'')+
+    (DATA.rulesLink?'<p>In the exams you get the official VCAA formula sheet. It is on the <a href="'+DATA.rulesLink+'" target="_blank" rel="noopener">VCAA exams page for this subject</a>, under Examination specifications.</p>':'')+
     '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
   math($('#page'));
 }
