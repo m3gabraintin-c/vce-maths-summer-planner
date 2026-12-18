@@ -361,7 +361,7 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
 }
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});scrollables(el)};
 // Display maths wider than the screen scrolls sideways: let keyboard and screen-reader users reach it too.
-const scrollables=el=>[el,...el.querySelectorAll('.katex-display,.sol')].forEach(k=>{if(!k.matches('.katex-display,.sol'))return;if(k.scrollWidth>k.clientWidth+1){k.tabIndex=0;k.setAttribute('role','region');k.setAttribute('aria-label','Wide maths, scroll sideways')}});
+const scrollables=el=>[el,...el.querySelectorAll('.katex-display,.sol,.rules dd')].forEach(k=>{if(!k.matches('.katex-display,.sol,.rules dd'))return;if(k.scrollWidth>k.clientWidth+1){k.tabIndex=0;if(k.tagName!=='DD'){k.setAttribute('role','region');k.setAttribute('aria-label','Wide maths, scroll sideways')}}});
 
 function buildPrint(){ // every question of the lesson on paper, with ruled working space; answers start on a new page
   const d=DAYS[cur-1],qs=dayQs(d);
@@ -457,6 +457,7 @@ function renderNotes(){ // every lesson note, most recently edited first
 function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
   $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
     DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
+    (DATA.rulesLink?'<p>In the exams you get the official VCAA formula sheet. It is on the <a href="'+DATA.rulesLink+'" target="_blank" rel="noopener">VCAA Mathematical Methods exams page</a>, under Examination specifications.</p>':'')+
     '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
   math($('#page'));
 }

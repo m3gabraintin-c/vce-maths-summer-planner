@@ -22,7 +22,7 @@ Playwright's Chromium is preinstalled in the Claude cloud container; elsewhere t
 `npm test` runs only the tests (about 2 seconds) against the committed `.html` files, so rebuild first.
 
 Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`,
-`src/specialist/data.js`, `src/methods/testprep.js`, `src/methods/drills.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
+`src/specialist/data.js`, `src/methods/testprep.js`, `src/methods/drills.js`, `src/methods/rules.js`, `src/specialist/answer_report.md`, `src/methods/chk_report.md` and `sw.js` are all generated:
 never edit them by hand.
 
 ## Layout
@@ -48,11 +48,12 @@ src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolfram
   sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
   testprep.py         lessons 64-68 (Part 11), SymPy-checked -> testprep.js, appended after data.js
   drills.py           lessons 69-78: a 10-question tech-free drill per Part 1-10 -> drills.js, appended after testprep.js
+  rules.py            the Methods Formulas page (DATA.rules, linked to lessons, plus the VCAA exams page link) -> rules.js
 tests/              node --test suites, check.sh, question-id registry
 ```
 
 Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, then
-`python3 src/methods/testprep.py`, then `python3 src/methods/drills.py`, then `python3 src/build.py`, then `cd src/specialist && python3 verify_answers.py`.
+`python3 src/methods/testprep.py`, then `python3 src/methods/drills.py`, then `python3 src/methods/rules.py`, then `python3 src/build.py`, then `cd src/specialist && python3 verify_answers.py`.
 
 ## Saved progress: rules that protect Tian's ticks
 
