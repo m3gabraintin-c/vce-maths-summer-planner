@@ -220,6 +220,19 @@ test('methods.html: Past exams page links to VCAA and covers every part', { skip
   assert.ok(parts.every(p => /Lesson \d+/.test(p)), parts.join('\n'));
 });
 
+test('Progress page: questions done and ratings per topic, without changing the save', { skip }, async t => {
+  const meth = pageData('methods');
+  const l1 = meth.days[0], save = { v: 2, done: { [l1.qs[0].id]: 1, [l1.qs[1].id]: 1 }, wrong: { [l1.qs[2].id]: 1 }, redo: {}, rate: { [l1.d]: 1, [meth.days[1].d]: 3 } };
+  const { page, saved } = await open(t, { 'mm34-planner-v1': save });
+  await page.goto(SITE + 'methods.html#stats');
+  const row = await page.locator('#page tbody tr').first().innerText();
+  const n = meth.days.filter(d => d.type !== 'revise' && d.type !== 'exam' && +d.ch === +l1.ch).reduce((a, d) => a + d.qs.length, 0);
+  assert.match(row, new RegExp(`2 / ${n}`));
+  assert.match(row, /1 to redo/);
+  assert.match(row, /Okay \(2\.0 from 2 rated\)/);
+  assert.deepEqual(await saved('mm34-planner-v1'), save, 'viewing progress must not change the save');
+});
+
 test('phone width: no sideways scroll, and a wide answer can be reached by keyboard', { skip }, async t => {
   const { page } = await open(t);
   await page.setViewportSize({ width: 375, height: 800 });

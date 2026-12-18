@@ -22,6 +22,7 @@
   <a class="hbtn" href="#practice">Practice set</a>
   <a class="hbtn" href="#rules" id="rulesbtn" hidden>Formulas</a>
   <a class="hbtn" href="#exams" id="examsbtn" hidden>Past exams</a>
+  <a class="hbtn" href="#stats">Progress</a>
   <a class="hbtn" href="#mynotes" id="notesbtn">My notes</a>
   <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
   <button id="exp">Export progress</button>
@@ -455,6 +456,20 @@ function renderNotes(){ // every lesson note, most recently edited first
     ns.map(([d,n])=>'<section class="block"><h3><a href="#day-'+d.d+'">Lesson '+d.d+'</a> · '+esc(label(d))+'</h3><p class="meta">Last edited '+when(n.at)+'</p><div class="notetext">'+esc(n.t)+'</div></section>').join('')+
     '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
 }
+function renderStats(){ // progress by topic: questions done and lesson ratings, as bars and as a table
+  const R=S.rate||{},rows=groups().map(([k,ds])=>{const ids=ds.flatMap(d=>d.qs.map((q,i)=>qid(d.d,i))),done=ids.filter(id=>S.done[id]).length,
+      wrong=ids.filter(id=>S.wrong[id]&&!S.redo[id]).length,rated=ds.filter(d=>R[d.d]).map(d=>R[d.d]),avg=rated.length?rated.reduce((a,b)=>a+b,0)/rated.length:0;
+    return {name:k==='mix'?'Revision and exams':UNIT+' '+k+' · '+DATA.chapters[k],k,done,n:ids.length,wrong,rated:rated.length,lessons:ds.filter(d=>d.qs.length).length,avg,first:ds[0].d}}).filter(r=>r.n);
+  const pc=r=>r.n?Math.round(100*r.done/r.n):0,conf=r=>r.rated?RATE[Math.round(r.avg)]+' ('+r.avg.toFixed(1)+' from '+r.rated+' rated)':'Not rated yet';
+  const W=320,bh=14,gap=34,svg='<svg viewBox="0 0 '+W+' '+(rows.length*gap+4)+'" class="argand stats" role="img" aria-label="Bar chart of the share of questions done in each '+UNIT.toLowerCase()+'; the same numbers are in the table below">'+
+    rows.map((r,i)=>{const y=i*gap+4;return '<text x="0" y="'+(y+10)+'">'+esc(r.name.length>38?r.name.slice(0,37)+'…':r.name)+'</text><rect x="0" y="'+(y+15)+'" width="'+W+'" height="'+bh+'" rx="4" class="sbg"/><rect x="0" y="'+(y+15)+'" width="'+(W*pc(r)/100).toFixed(1)+'" height="'+bh+'" rx="4" class="sfg"/>'+
+      (r.rated?'<circle cx="'+(W-8)+'" cy="'+(y+22)+'" r="5" class="sr'+Math.round(r.avg)+'"/>':'')}).join('')+'</svg>';
+  const tot=rows.reduce((a,r)=>[a[0]+r.done,a[1]+r.n],[0,0]);
+  $('#page').innerHTML='<h2>Progress by topic</h2><p class="meta">'+tot[0]+' of '+tot[1]+' questions done. Bars show the share done in each '+UNIT.toLowerCase()+'; a dot at the end shows your average lesson rating (red shaky, amber okay, green solid).</p>'+svg+
+    '<table class="tt"><thead><tr><th scope="col">Topic</th><th scope="col">Done</th><th scope="col">Rating</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td><a href="#day-'+r.first+'">'+esc(r.name)+'</a>'+(r.wrong?'<br><span class="meta">'+r.wrong+' to redo</span>':'')+'</td><td>'+r.done+' / '+r.n+' ('+pc(r)+'%)</td><td>'+conf(r)+'</td></tr>').join('')+'</tbody></table>'+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
 function renderExams(){ // links to VCAA past papers, and what to look for in them for each part
   const E=DATA.exams,parts=Object.keys(E.parts).sort((a,b)=>a-b);
   $('#page').innerHTML='<h2>Past exams</h2><p class="meta">Links only: the papers stay on the VCAA site. They open in a new tab.</p>'+
@@ -475,13 +490,14 @@ function route(){
   if(h==='#continue'){location.replace('#day-'+nextLesson());return}
   if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
   const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
-  const other=h==='#practice'||h==='#set'||h==='#mynotes'||(h==='#rules'&&!!DATA.rules)||(h==='#exams'&&!!DATA.exams),open=!!cur||other;
+  const other=h==='#practice'||h==='#set'||h==='#mynotes'||h==='#stats'||(h==='#rules'&&!!DATA.rules)||(h==='#exams'&&!!DATA.exams),open=!!cur||other;
   $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
   if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
   else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
   else if(h==='#rules'&&DATA.rules){scrollTo(0,0);renderRules()}
   else if(h==='#exams'&&DATA.exams){scrollTo(0,0);renderExams()}
   else if(h==='#mynotes'){scrollTo(0,0);renderNotes()}
+  else if(h==='#stats'){scrollTo(0,0);renderStats()}
   else if(h==='#set'){scrollTo(0,0);renderSet()}
   else renderList();
 }
