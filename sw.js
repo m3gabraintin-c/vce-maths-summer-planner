@@ -2,7 +2,7 @@
    which fills in VERSION from the built pages, so every content change makes a new cache.
    Pages: network first (always the newest when online), cache when offline.
    KaTeX (pinned 0.16.11) and Google Fonts: cache first, since those URLs never change. */
-const VERSION='0db70865724d', CACHE='vce-maths-'+VERSION;
+const VERSION='7adaccd31763', CACHE='vce-maths-'+VERSION;
 const PAGES=['./','index.html','methods.html','specialist.html','specialist34.html'];
 const KATEX='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const STATIC=[KATEX+'katex.min.css',KATEX+'katex.min.js',KATEX+'contrib/auto-render.min.js'];

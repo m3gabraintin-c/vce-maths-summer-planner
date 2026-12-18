@@ -214,7 +214,7 @@ test('methods.html: Past exams page links to VCAA and covers every part', { skip
   assert.ok(await page.locator('#examsbtn').isHidden(), 'no Past exams button on Specialist');
   await page.goto(SITE + 'methods.html');
   await page.locator('#examsbtn').click();
-  await page.waitForSelector('#page .links a'); // the page renders on hashchange, after the click returns
+  await page.locator('#page .links a').first().waitFor();
   const hrefs = await page.locator('#page .links a').evaluateAll(as => as.map(a => [a.href, a.target]));
   assert.ok(hrefs.length >= 3 && hrefs.every(([h, tg]) => h.startsWith('https://vcaa.vic.edu.au/') && tg === '_blank'), JSON.stringify(hrefs));
   const parts = await page.locator('#page .exparts dt').allTextContents();
