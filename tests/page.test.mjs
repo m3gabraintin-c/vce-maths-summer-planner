@@ -207,6 +207,19 @@ test('methods.html: binomial and normal tool matches SymPy', { skip }, async t =
   assert.match(await page.locator('#dout').innerText(), /σ must be a positive number/);
 });
 
+test('methods.html: Past exams page links to VCAA and covers every part', { skip }, async t => {
+  const { page } = await open(t);
+  await page.goto(SITE + 'specialist.html');
+  assert.ok(await page.locator('#examsbtn').isHidden(), 'no Past exams button on Specialist');
+  await page.goto(SITE + 'methods.html');
+  await page.locator('#examsbtn').click();
+  const hrefs = await page.locator('#page .links a').evaluateAll(as => as.map(a => [a.href, a.target]));
+  assert.ok(hrefs.length >= 3 && hrefs.every(([h, tg]) => h.startsWith('https://vcaa.vic.edu.au/') && tg === '_blank'), JSON.stringify(hrefs));
+  const parts = await page.locator('#page .exparts dt').allTextContents();
+  assert.equal(parts.length, 11);
+  assert.ok(parts.every(p => /Lesson \d+/.test(p)), parts.join('\n'));
+});
+
 test('phone width: no sideways scroll, and a wide answer can be reached by keyboard', { skip }, async t => {
   const { page } = await open(t);
   await page.setViewportSize({ width: 375, height: 800 });

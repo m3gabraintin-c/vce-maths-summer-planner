@@ -69,7 +69,7 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
 .revisit{border-left:4px solid var(--red);padding-left:12px}
-.ctl[hidden],.hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}.rules dd .katex{white-space:nowrap}
+.ctl[hidden],.hbtn[hidden]{display:none}.rules dl{margin:0}.links{padding-left:20px}.links li{margin:8px 0}.exparts dt{font-weight:600;margin-top:12px}.exparts dt a{font-weight:400;font-size:14px;margin-left:6px}.exparts dd{margin:4px 0 0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}.rules dd .katex{white-space:nowrap}
 .tool summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tool input{width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
 .argand{display:block;width:100%;max-width:340px;margin:12px 0;background:var(--paper);border:1.5px solid var(--line);border-radius:10px}.argand .gr{stroke:var(--line);stroke-width:1}.argand .ax{stroke:var(--ink);stroke-width:1.5}.argand text{font-size:13px;fill:var(--ink)}
 .mgrid{display:grid;grid-template-columns:auto 5em 5em auto;grid-template-rows:auto auto;gap:6px;align-items:center;margin:10px 0}.mgrid .br{grid-row:1/3;grid-column:1;}.mgrid .br:last-child{grid-column:4}.mgrid #ma{grid-area:1/2}.mgrid #mb{grid-area:1/3}.mgrid #mc{grid-area:2/2}.mgrid #md{grid-area:2/3}.mgrid .br{font-size:64px;line-height:1;font-weight:300}.mgrid input{width:5em;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);text-align:center}
@@ -163,6 +163,7 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
   <button class="pri" id="cont">Continue</button>
   <a class="hbtn" href="#practice">Practice set</a>
   <a class="hbtn" href="#rules" id="rulesbtn" hidden>Formulas</a>
+  <a class="hbtn" href="#exams" id="examsbtn" hidden>Past exams</a>
   <a class="hbtn" href="#mynotes" id="notesbtn">My notes</a>
   <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
   <button id="exp">Export progress</button>
@@ -1475,6 +1476,14 @@ function renderNotes(){ // every lesson note, most recently edited first
     ns.map(([d,n])=>'<section class="block"><h3><a href="#day-'+d.d+'">Lesson '+d.d+'</a> · '+esc(label(d))+'</h3><p class="meta">Last edited '+when(n.at)+'</p><div class="notetext">'+esc(n.t)+'</div></section>').join('')+
     '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
 }
+function renderExams(){ // links to VCAA past papers, and what to look for in them for each part
+  const E=DATA.exams,parts=Object.keys(E.parts).sort((a,b)=>a-b);
+  $('#page').innerHTML='<h2>Past exams</h2><p class="meta">Links only: the papers stay on the VCAA site. They open in a new tab.</p>'+
+    '<section class="block"><ul class="links">'+E.links.map(([u,t,d])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(t)+'</a><br><span class="meta">'+esc(d)+'</span></li>').join('')+'</ul><p>'+esc(E.tips)+'</p></section>'+
+    '<section class="block"><h3>What to look for, by part</h3><dl class="exparts">'+parts.map(k=>{const first=DAYS.find(d=>topical(d)&&+d.ch===+k);
+      return '<dt>'+UNIT+' '+k+' · '+esc(DATA.chapters[k])+(first?' <a href="#day-'+first.d+'">Lesson '+first.d+'</a>':'')+'</dt><dd>'+esc(E.parts[k])+'</dd>'}).join('')+'</dl></section>'+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
 function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
   $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
     DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
@@ -1487,11 +1496,12 @@ function route(){
   if(h==='#continue'){location.replace('#day-'+nextLesson());return}
   if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
   const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
-  const other=h==='#practice'||h==='#set'||h==='#mynotes'||(h==='#rules'&&!!DATA.rules),open=!!cur||other;
+  const other=h==='#practice'||h==='#set'||h==='#mynotes'||(h==='#rules'&&!!DATA.rules)||(h==='#exams'&&!!DATA.exams),open=!!cur||other;
   $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
   if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
   else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
   else if(h==='#rules'&&DATA.rules){scrollTo(0,0);renderRules()}
+  else if(h==='#exams'&&DATA.exams){scrollTo(0,0);renderExams()}
   else if(h==='#mynotes'){scrollTo(0,0);renderNotes()}
   else if(h==='#set'){scrollTo(0,0);renderSet()}
   else renderList();
@@ -1516,7 +1526,7 @@ $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
 wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}notesCount();all()});
 addEventListener('hashchange',route);
 
-if(DATA.rules)$('#rulesbtn').hidden=false;
+if(DATA.rules)$('#rulesbtn').hidden=false;if(DATA.exams)$('#examsbtn').hidden=false;
 notesCount();
 $('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
 if(!canStore)$('#msg').textContent=STORE_MSG;
