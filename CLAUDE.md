@@ -79,6 +79,11 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   so lesson numbers never shift. `testprep.js` throws unless 63 Methods lessons come before it, `drills.js` unless 68 do.
 - Import merges into saved progress and never drops a tick; only the "Replace with the file instead" button
   overwrites. Keep it that way.
+- `RESTORE` in common.js is a restore point of Tian's completed progress (since 18 Dec 2026). Each browser merges it
+  once per `at` value (recorded under the `vce-maths-restored` key); it only adds ticks. To refresh it, paste in an
+  Export file's two subjects and change `at`. Tests start with it marked as merged; pass `restore: true` to test it.
+- Pages listen for `storage` events and reload the save, so a tab left open (even an older version) doesn't write
+  over ticks made in another tab.
 - Anything that changes how progress is stored needs old saves and old Export files to keep loading.
   The tests in `tests/progress.test.mjs` cover today's formats; add a case for any new one.
 

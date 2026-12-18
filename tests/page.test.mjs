@@ -6,14 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, pageData } from './helpers.mjs';
+import { ROOT, pageData, RESTORE_AT, RESTORED_KEY } from './helpers.mjs';
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')) } catch { }
 const skip = chromium ? false : 'Playwright not installed';
 const SITE = 'http://site.test/'; // served from disk, one origin for all pages like github.io
 
-async function open(t, storage = {}) {
+async function open(t, storage = {}, { restore = false } = {}) {
+  if (!restore) storage = { [RESTORED_KEY]: RESTORE_AT, ...storage }; // start empty unless the test is about the restore point
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const ctx = await browser.newContext();
@@ -24,13 +25,13 @@ async function open(t, storage = {}) {
     return fs.existsSync(f) ? r.fulfill({ path: f, contentType: 'text/html' }) : r.fulfill({ status: 404 });
   });
   await ctx.addInitScript(s => { if (!sessionStorage.getItem('seeded')) { for (const k in s) localStorage.setItem(k, s[k]); sessionStorage.setItem('seeded', 1) } },
-    Object.fromEntries(Object.entries(storage).map(([k, v]) => [k, JSON.stringify(v)])));
+    Object.fromEntries(Object.entries(storage).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)])));
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   t.after(() => assert.deepEqual(errors, [], 'page threw errors'));
   const saved = async key => JSON.parse(await page.evaluate(k => localStorage.getItem(k), key) || 'null');
-  return { page, saved };
+  return { page, saved, ctx };
 }
 
 for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1'], ['specialist34', 'sm34-planner-v1']]) {
@@ -264,4 +265,25 @@ test('phone width: no sideways scroll, and a wide answer can be reached by keybo
   await page.locator('[data-sol]').first().click();
   const k = await page.evaluate(() => { const e = document.querySelector('.sol .katex-display'); return [e.tabIndex, e.getAttribute('role'), e.getAttribute('aria-label')] });
   assert.deepEqual(k, [0, 'region', 'Wide maths, scroll sideways']);
+});
+
+test('a fresh browser opens with the shipped restore point already ticked', { skip }, async t => {
+  const { page } = await open(t, {}, { restore: true });
+  await page.goto(SITE);
+  const cards = await page.locator('#subjs .card').allTextContents();
+  assert.ok(cards.every(c => !/\b0 \/ /.test(c)), cards.join('\n'));
+});
+
+test('two tabs: a tick made in one is not lost when the other (stale) tab saves', { skip }, async t => {
+  const { page: a, saved, ctx } = await open(t);
+  const data = pageData('specialist'), d = data.days.find(d => d.qs.length >= 2 && d.d > 1);
+  const [q1, q2] = d.qs.map(q => q.id);
+  await a.goto(SITE + `specialist.html#day-${d.d}`);
+  const b = await ctx.newPage();
+  await b.goto(SITE + `specialist.html#day-${d.d}`);
+  await b.check(`input[data-k=done][data-id=${q1}]`);
+  await a.waitForFunction(id => document.querySelector(`input[data-k=done][data-id=${id}]`)?.checked, q1);
+  await a.click('button[data-qn="2"]');
+  await a.check(`input[data-k=done][data-id=${q2}]`);
+  assert.deepEqual((await saved('sm12-planner-v1')).done, { [q1]: 1, [q2]: 1 });
 });
