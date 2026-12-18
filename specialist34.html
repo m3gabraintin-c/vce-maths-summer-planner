@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialist Maths 3&amp;4 · VCE Maths study</title>
+<meta name="claude:search" content="Self-study lessons for VCE Specialist Mathematics Units 3 and 4: concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order, with questions you get wrong collected into a redo list.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/* VOICE: calm, studious, encouraging; a tool used daily until the course is done.
+   IDEA: a maths exercise book: grid-paper ground, ruled red margin on each day's page, ink-blue writing.
+   PICTURE: the open lesson page itself, with the topic groups of lesson cards above it as the book's tabs.
+   COLOUR and TYPE: paper white, ink blue #1f3a8a, margin red #d8402f, highlighter yellow for flags; Zilla Slab headings, Source Sans 3 text.
+   LAYOUT: header with progress, topic groups of lesson cards, then one wide page; stacks on phones. */
+:root{color-scheme:light;
+ --bg:light-dark(#f7f8fb,#0e1428);--paper:light-dark(#ffffff,#151d38);--grid:light-dark(#e6ebf5,#1d2747);
+ --ink:light-dark(#1a2340,#e7ebf7);--soft:light-dark(#5a6482,#a4adc8);--blue:light-dark(#1f3a8a,#8fb0ff);
+ --red:light-dark(#d8402f,#ff7a68);--red-ink:light-dark(#b3301f,#ff7a68);--yel:light-dark(#fff3a6,#5a4c00);--ok:light-dark(#1d7a46,#6fd69c);
+ --line:light-dark(#d7ddeb,#2a355c);--chip:light-dark(#eef2fb,#1c2650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance;color:var(--blue)}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:26px}h3{font-size:19px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;cursor:pointer}
+button.pri{background:var(--blue);color:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within,.katex-display:focus-visible,.sol:focus-visible,.rules dd:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=date]{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+header{display:grid;gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-weight:600}
+.bar{height:12px;border-radius:6px;background:var(--chip);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok);transition:width .4s}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+.overall{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:600}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+.list{margin:22px 0 14px;display:grid;gap:22px}
+.wkh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}
+.wkh span{font-size:14px;color:var(--soft)}
+.wkblk>.bar{height:8px;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.day{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.day:hover{border-color:var(--blue)}
+.day b{font-family:"Zilla Slab",serif;font-size:18px;color:var(--blue)}
+.day .t{font-size:13px;font-weight:700}
+.day small{color:var(--soft);font-size:13px}
+.day[aria-current=date]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.dnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:16px}
+.dnav.bot{margin:24px 0 0}
+.dnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
+.dnav a.back{background:var(--blue);color:var(--paper)}
+.dnav span{display:flex;gap:8px}
+.list[hidden],.page[hidden],#chblock[hidden]{display:none}
+.sol pre,.ex pre{white-space:pre-wrap;overflow-wrap:anywhere}
+body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-top:0}
+.qbox{scroll-margin-top:12px}
+.t-learn{color:var(--blue)}.t-review{color:var(--red-ink)}.t-consol,.t-revise,.t-exam{color:var(--ok)}
+.page{position:relative;overflow-wrap:break-word;margin-top:14px;background:var(--paper);border-radius:14px;border:1px solid var(--line);
+ padding:clamp(18px,3vw,34px) clamp(16px,3vw,34px) clamp(18px,3vw,34px) clamp(30px,5vw,64px);box-shadow:0 10px 30px -18px #1f3a8a55}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,3.2vw,44px);border-left:2px solid var(--red);opacity:.55}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--soft);font-size:15px;margin:8px 0 12px}
+.meta b{color:var(--ink)}
+.focus{font-size:18px;margin:0 0 18px;max-width:70ch}
+.block{margin:22px 0}
+.sum ul{padding-left:20px}.sum li{margin:6px 0}
+.ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.revisit{border-left:4px solid var(--red);padding-left:12px}
+.ctl[hidden],.hbtn[hidden]{display:none}.rules dl{margin:0}.links{padding-left:20px}.links li{margin:8px 0}.exparts dt{font-weight:600;margin-top:12px}.exparts dt a{font-weight:400;font-size:14px;margin-left:6px}.exparts dd{margin:4px 0 0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}.rules dd .katex{white-space:nowrap}
+.tool summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tool input{width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
+.argand{display:block;width:100%;max-width:340px;margin:12px 0;background:var(--paper);border:1.5px solid var(--line);border-radius:10px}.argand .gr{stroke:var(--line);stroke-width:1}.argand .ax{stroke:var(--ink);stroke-width:1.5}.argand text{font-size:13px;fill:var(--ink)}
+.mgrid{display:grid;grid-template-columns:auto 5em 5em auto;grid-template-rows:auto auto;gap:6px;align-items:center;margin:10px 0}.mgrid .br{grid-row:1/3;grid-column:1;}.mgrid .br:last-child{grid-column:4}.mgrid #ma{grid-area:1/2}.mgrid #mb{grid-area:1/3}.mgrid #mc{grid-area:2/2}.mgrid #md{grid-area:2/3}.mgrid .br{font-size:64px;line-height:1;font-weight:300}.mgrid input{width:5em;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);text-align:center}
+.argand .sq0{fill:none;stroke:#1f4fa3;stroke-opacity:.35;stroke-dasharray:4 3}.argand .f0{fill:none;stroke:#c2410c;stroke-opacity:.35;stroke-dasharray:4 3}.argand .sq1{fill:#1f4fa3;fill-opacity:.18;stroke:#1f4fa3;stroke-width:2}.argand .f1{fill:#c2410c;fill-opacity:.25;stroke:#c2410c;stroke-width:2}
+.graph{max-width:420px}.stats{max-width:520px;border:0;background:none}.stats .sbg{fill:var(--chip)}.stats .sfg{fill:var(--ok)}.stats .sr1{fill:#b3301f}.stats .sr2{fill:#d97706}.stats .sr3{fill:#15803d}.graph .din{fill:#1f4fa3;fill-opacity:.55}.graph .dout{fill:#94a3b8;fill-opacity:.45}.graph .gfn{fill:none;stroke:#1f4fa3;stroke-width:2.5}.graph .gd{fill:none;stroke:#c2410c;stroke-width:2;stroke-dasharray:6 4}.graph .gsp{fill:#1f4fa3}.graph .gz{fill:#c2410c}
+.tt{border-collapse:collapse;width:100%;font-size:15px}.tt th,.tt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tt td:nth-child(2),.tt th{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.qh .n{font-family:"Zilla Slab",serif;font-size:20px;color:var(--blue);margin-right:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.tag.cas{background:var(--blue);color:var(--paper)}.tag.tf{border:1px solid var(--blue);background:transparent}
+.parts{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:p}
+.parts li{counter-increment:p;padding-left:30px;position:relative;margin:6px 0}
+.parts li::before{content:counter(p,lower-alpha);position:absolute;left:4px;font-weight:700;color:var(--blue)}
+.opts li::before{content:counter(p,upper-alpha)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.subj{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.subj a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
+.subj a[aria-current=page]{background:var(--blue);color:var(--paper)}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.chk.wr input{accent-color:var(--red)}
+.q.flag{background:linear-gradient(90deg,var(--yel),transparent 70%)}
+.sol{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--chip);overflow-x:auto}
+.sol[hidden]{display:none}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.refs{margin-top:18px;font-size:15px;color:var(--soft)}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--soft)}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 24px;margin-top:12px}
+.chs div{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;font-size:14px;align-items:center}
+.chs .bar{grid-column:1/-1;height:8px}
+.chs span:nth-child(2){text-align:right;color:var(--soft)}
+details.io{margin-top:12px}details.io textarea{width:100%;min-height:110px;margin:8px 0;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
+.msg{font-size:14px;color:var(--red-ink);min-height:1em}
+footer{margin:30px 0 10px}
+#print{display:none}
+@media print{
+ @page{margin:14mm 14mm 16mm}
+ html,body{background:#fff!important;color:#000;font-size:11.5pt}
+ body{background-image:none!important}
+ .wrap{max-width:none;padding:0}
+ body.printing .wrap>:not(#print){display:none!important}
+ body.printing #print{display:block}
+ #print h2{font-size:20pt;margin-bottom:4pt}#print h3{font-size:13pt;margin:14pt 0 6pt}
+ #print .meta{color:#333;font-size:10pt;margin:4pt 0 8pt}
+ #print .focus{font-size:12pt}
+ #print .katex-display,#print pre{break-inside:avoid}
+ .pq{break-inside:avoid;border-top:1px solid #999;padding:8pt 0 4pt}
+ .pq .qh{margin-bottom:4pt}.pq .tag{background:none;border:1px solid #777;color:#000;padding:0 6px}
+ .work{margin-top:6pt;border:1px solid #aaa;border-radius:4px;padding:0 6pt}
+ .work i{display:block;height:7.5mm;border-bottom:1px solid #c8cfdd}.work i:last-child{border-bottom:0}
+ .pans{break-before:page}
+ .pa{border-top:1px solid #ccc;padding:6pt 0}
+ .pa pre{font-size:9pt;white-space:pre-wrap;overflow-wrap:anywhere}
+ .katex-display{overflow:visible}
+}
+@media(max-width:600px){.overall{grid-template-columns:minmax(0,1fr) auto}.overall .bar{grid-column:1/-1;grid-row:2}}
+.sum ol{padding-left:22px}.sum ol li{margin:6px 0}
+.sum .warn{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:14px 0}
+.day.fin{border-color:var(--ok)}.day.fin b::after{content:" ✓";color:var(--ok)}
+.upnext{margin:22px 0 0}.upnext h2{margin:0 0 8px;font-size:1.25rem}
+#upnextl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.nx{display:grid;gap:2px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--blue);background:var(--paper);color:var(--ink);text-decoration:none}
+.nx b{color:var(--blue)}.nx small{color:var(--soft)}.nx:hover{background:var(--chip)}
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:22px 0}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.card p{margin:0;color:var(--soft)}
+.card .ctl a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
+.card .ctl a.pri{background:var(--blue);color:var(--paper)}
+a.hbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:600;text-decoration:none}
+a.hbtn.back{background:var(--blue);color:var(--paper)}
+fieldset.pick{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+fieldset.pick legend{font-weight:700;padding:0 6px}
+.pgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pgs small{color:var(--soft)}
+select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+
+#swnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--paper);max-width:calc(100% - 24px)}#swnote button{background:var(--paper)}
+@media print{#swnote{display:none}}
+.note textarea{width:100%;min-height:6em;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:inherit;font-size:16px}.notetext{white-space:pre-wrap;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body data-subj="specialist34">
+<div class="wrap">
+<nav class="subj" aria-label="Subject"><a href="index.html">Home</a><a href="methods.html">Methods 3&amp;4</a><a href="specialist.html">Specialist 1&amp;2</a><a href="specialist34.html" aria-current="page">Specialist 3&amp;4</a></nav>
+<header>
+ <h1>Specialist Maths Units 3&amp;4</h1>
+ <div class="ctl">
+  <button class="pri" id="cont">Continue</button>
+  <a class="hbtn" href="#practice">Practice set</a>
+  <a class="hbtn" href="#rules" id="rulesbtn" hidden>Formulas</a>
+  <a class="hbtn" href="#exams" id="examsbtn" hidden>Past exams</a>
+  <a class="hbtn" href="#stats">Progress</a>
+  <a class="hbtn" href="#mynotes" id="notesbtn">My notes</a>
+  <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
+  <button id="exp">Export progress</button>
+  <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
+ </div>
+ <div class="overall"><span>Overall</span><div class="bar"><i id="ob"></i></div><span id="ot"></span></div>
+ <p class="note">Do the topics in any order you like, but inside a topic the lessons build on each other. Continue opens the first lesson you haven't finished. Practice set gives you a random mix from the topics you pick, and the Redo pile holds every question you've marked "Got wrong / redo".</p>
+ <p class="msg" id="msg" role="status"></p>
+ <button id="replace" hidden>Replace with the file instead</button>
+ <details class="io" id="io" hidden><summary>Progress file</summary>
+  <textarea id="iotext" aria-label="Progress JSON"></textarea>
+  <div class="ctl"><button id="copy">Copy</button><button id="load">Load pasted progress</button></div>
+ </details>
+</header>
+
+<main class="list" id="list" aria-label="All lessons"></main>
+<main class="page" id="page" hidden></main>
+
+<section class="block" id="chblock">
+ <h3>Progress by chapter</h3>
+ <div class="chs" id="chs"></div>
+</section>
+<footer class="note" id="notes"></footer>
+<div id="print"></div>
+</div>
+
+<script>
+/* ===== DATA: all lesson content (lessons -> questions -> solution). Rendering code is below. ===== */
+const DATA={chapters:{"1": "Preliminary topics", "2": "Logic and proof", "3": "Circular functions", "4": "Vectors", "5": "Vector equations of lines and planes", "6": "Complex numbers", "8": "Differentiation and rational functions", "9": "Techniques of integration", "10": "Applications of integration", "11": "Differential equations", "12": "Kinematics", "13": "Vector functions and vector calculus", "15": "Linear combinations of random variables and the sample mean", "16": "Confidence intervals and hypothesis testing for the mean"},
+sections:{"1A": "Circular functions", "1B": "The sine and cosine rules", "1D": "The modulus function", "1E": "Circles", "1F": "Ellipses and hyperbolas", "1G": "Parametric equations", "1H": "Algorithms and pseudocode", "2A": "Revision of proof techniques", "2B": "Quantifiers and counterexamples", "2C": "Proving inequalities", "2D": "Telescoping series", "2E": "Mathematical induction", "3A": "The reciprocal circular functions", "3B": "Compound and double angle formulas", "3C": "The inverses of circular functions", "3D": "Solution of equations", "3E": "Sums and products of sines and cosines", "4A": "Introduction to vectors", "4B": "Resolution of a vector into rectangular components", "4C": "Scalar product of vectors", "4D": "Vector projections", "4E": "Collinearity", "4F": "Geometric proofs", "5A": "Vector equations of lines", "5B": "Intersection of lines and skew lines", "5C": "Vector product", "5D": "Vector equations of planes", "5E": "Distances, angles and intersections", "5F": "Parametric equations", "6A": "Starting to build the complex numbers", "6B": "Modulus, conjugate and division", "6C": "Polar form of a complex number", "6D": "Basic operations on complex numbers in polar form", "6E": "Solving quadratic equations over the complex numbers", "6F": "Solving polynomial equations over the complex numbers", "6G": "Using De Moivre's theorem to solve equations", "6H": "Sketching subsets of the complex plane", "8A": "Differentiation", "8B": "Derivatives of x = f(y)", "8C": "Derivatives of inverse circular functions", "8D": "Second derivatives", "8E": "Points of inflection", "8F": "Related rates", "8G": "Rational functions", "8H": "A summary of differentiation", "8I": "Implicit differentiation", "9A": "Antidifferentiation", "9B": "Antiderivatives involving inverse circular functions", "9C": "Integration by substitution", "9D": "Definite integrals by substitution", "9E": "Use of trigonometric identities for integration", "9F": "Further substitution", "9G": "Partial fractions", "9H": "Integration by parts", "9I": "Further techniques and miscellaneous exercises", "10A": "The fundamental theorem of calculus", "10B": "Area of a region between two curves", "10C": "Integration using a CAS calculator", "10D": "Volumes of solids of revolution", "10E": "Lengths of curves in the plane", "10F": "Areas of surfaces of revolution", "11A": "An introduction to differential equations", "11B": "Differential equations involving a function of the independent variable", "11C": "Differential equations involving a function of the dependent variable", "11D": "Applications of differential equations", "11E": "The logistic differential equation", "11F": "Separation of variables", "11G": "Differential equations with related rates", "11H": "Using a definite integral to solve a differential equation", "11I": "Using Euler's method to solve a differential equation", "11J": "Slope field for a differential equation", "12A": "Position, velocity and acceleration", "12B": "Constant acceleration", "12C": "Velocity-time graphs", "12D": "Differential equations of the form v = f(x) and a = f(v)", "12E": "Other expressions for acceleration", "13A": "Vector functions", "13B": "Position vectors as a function of time", "13C": "Vector calculus", "13D": "Velocity and acceleration for motion along a curve", "15A": "Linear functions of a random variable", "15B": "Linear combinations of random variables", "15C": "Linear combinations of normal random variables", "15D": "The sample mean of a normal random variable", "15E": "Investigating the distribution of the sample mean using simulation", "15F": "The distribution of the sample mean", "16A": "Confidence intervals for the population mean", "16B": "Hypothesis testing for the mean", "16C": "One-tail and two-tail tests", "16D": "Two-tail tests revisited", "16E": "Errors in hypothesis testing"},
+notes:["Lessons follow the chapters of the Cambridge Specialist Mathematics VCE Units 3&4 textbook. Revision chapters 7, 14, 17 and 18 have no learn lessons: the chapter reviews and the revision lessons cover them. Lessons are being added chapter by chapter, so later chapters appear as they're written.", "Every answer is checked by computer algebra (SymPy) when the site is built. CAS questions show TI-Nspire and ClassPad steps.", "Minutes: about 4 per routine part and 10 per worded or multi-step problem, plus time for the summary and examples.", "The \"Redo flagged questions\" lessons collect every question you've marked Got wrong / redo, from any lesson.", "Your ticks are saved in this browser only. Use Export progress now and then to keep a backup file."],
+days:[
+{d:1,type:"learn",ch:1,secs:["1A","1B","1D","1E","1F","1G","1H"],focus:"Refresh the Units 1&2 tools this course leans on: exact circular values, the sine and cosine rules, modulus, circles, ellipses and hyperbolas, parametric curves and pseudocode.",est:105,refs:"",summary:String.raw`<ul>
+<li><b>Circular functions</b> (1A): know the exact values at multiples of \(\frac\pi6\) and \(\frac\pi4\). For \(y=a\sin(n(x-b))+c\) the amplitude is \(|a|\), the period \(\frac{2\pi}{n}\) and the range \([c-|a|,c+|a|]\); \(\tan(nx)\) has period \(\frac{\pi}{n}\).</li>
+<li><b>Sine and cosine rules</b> (1B): \(\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\); \(a^2=b^2+c^2-2bc\cos A\); area \(=\frac12bc\sin A\). Given two sides and a non-included angle, check for the ambiguous case: \(\sin B=k\) has an acute and an obtuse solution.</li>
+<li><b>Modulus</b> (1D): \(|x|=x\) for \(x\ge0\), \(-x\) for \(x\lt 0\). \(|x-a|\lt b\iff a-b\lt x\lt a+b\). The graph of \(y=|f(x)|\) reflects the parts below the \(x\)-axis.</li>
+<li><b>Circles</b> (1E): \((x-h)^2+(y-k)^2=r^2\). Complete the square on both variables to find the centre and radius.</li>
+<li><b>Ellipses and hyperbolas</b> (1F): \(\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1\) has centre \((h,k)\) and axis lengths \(2a\), \(2b\). \(\dfrac{(x-h)^2}{a^2}-\dfrac{(y-k)^2}{b^2}=1\) has asymptotes \(y-k=\pm\frac ba(x-h)\).</li>
+<li><b>Parametric equations</b> (1G): to get the Cartesian equation, eliminate \(t\): make \(t\) the subject, or use \(\cos^2t+\sin^2t=1\). The parameter range sets which part of the curve is traced.</li>
+<li><b>Pseudocode</b> (1H): trace a loop with a table, one row per pass, until the condition fails.</li>
+</ul>`,examples:[{q:String.raw`Find the centre and radius of the circle \(x^2+y^2+8x-2y-8=0\).`,s:String.raw`\[\begin{aligned}(x^2+8x+16)+(y^2-2y+1)&=8+16+1&&\text{complete both squares}\\(x+4)^2+(y-1)^2&=25\\&\boxed{\text{centre }(-4,1),\ \text{radius }5}\end{aligned}\]`},{q:String.raw`Find the Cartesian equation of the curve \(x=1+2\cos t,\ y=3\sin t-2\), \(t\in[0,2\pi]\), and describe it.`,s:String.raw`\[\begin{aligned}\cos t&=\frac{x-1}{2},\quad \sin t=\frac{y+2}{3}\\\frac{(x-1)^2}{4}+\frac{(y+2)^2}{9}&=1&&\cos^2t+\sin^2t=1\\&\boxed{\text{ellipse, centre }(1,-2),\ \text{semi-axes }2\text{ and }3}\end{aligned}\]`}],qs:[{id:"d1q1",sec:"1A",kind:"drill",tech:"TF",q:"Find the exact value of each.",parts:[String.raw`\(\sin\dfrac{7\pi}{6}\)`,String.raw`\(\cos\left(-\dfrac{3\pi}{4}\right)\)`,String.raw`\(\tan\dfrac{5\pi}{3}\)`],s:String.raw`<p>a</p>\[\begin{aligned}\sin\frac{7\pi}{6}&=-\sin\frac{\pi}{6}&&\text{third quadrant, sine negative}\\&=\boxed{-\tfrac12}\end{aligned}\]<p>b</p>\[\begin{aligned}\cos\left(-\frac{3\pi}{4}\right)&=\cos\frac{3\pi}{4}&&\text{cosine is even}\\&=\boxed{-\tfrac{\sqrt2}{2}}\end{aligned}\]<p>c</p>\[\begin{aligned}\tan\frac{5\pi}{3}&=-\tan\frac{\pi}{3}&&\text{fourth quadrant}\\&=\boxed{-\sqrt3}\end{aligned}\]`},{id:"d1q2",sec:"1A",kind:"worded",tech:"TF",q:"Circular functions.",parts:[String.raw`Solve \(2\sin x=\sqrt3\) for \(x\in[0,2\pi]\).`,String.raw`State the amplitude, period and range of \(y=3\cos\left(2x-\dfrac{\pi}{3}\right)+1\).`],s:String.raw`<p>a</p>\[\begin{aligned}\sin x&=\frac{\sqrt3}{2}\\x&=\frac\pi3\ \text{or}\ \pi-\frac\pi3&&\text{first and second quadrants}\\&\boxed{x=\tfrac{\pi}{3},\ \tfrac{2\pi}{3}}\end{aligned}\]<p>b</p>\[\begin{aligned}\text{amplitude}&=\boxed{3}\\\text{period}&=\frac{2\pi}{2}=\boxed{\pi}\\\text{range}&=[1-3,1+3]=\boxed{[-2,4]}\end{aligned}\]`},{id:"d1q3",sec:"1B",kind:"worded",tech:"TF",q:String.raw`Triangle \(ABC\) has \(a=7\), \(b=5\) and \(c=8\).`,parts:[String.raw`Find the angle \(A\).`,"Find the exact area of the triangle."],s:String.raw`<p>a</p>\[\begin{aligned}\cos A&=\frac{b^2+c^2-a^2}{2bc}=\frac{25+64-49}{80}=\frac12\\A&=\boxed{60^\circ}\end{aligned}\]<p>b</p>\[\begin{aligned}\text{Area}&=\tfrac12bc\sin A=\tfrac12\times5\times8\times\frac{\sqrt3}{2}\\&=\boxed{10\sqrt3}\end{aligned}\]`},{id:"d1q4",sec:"1B",kind:"worded",tech:"CAS",q:String.raw`In triangle \(ABC\), \(a=6\) cm, \(b=8\) cm and \(A=40^\circ\). Find the two possible values of \(B\) and the corresponding values of \(c\), each correct to two decimal places.`,s:String.raw`<p>Since \(b\gt a\) and \(A\) is acute, there can be two triangles.</p>\[\begin{aligned}\sin B&=\frac{8\sin40^\circ}{6}\approx0.8570&&\text{sine rule}\\B&\approx58.99^\circ\ \text{or}\ 180^\circ-58.99^\circ=121.01^\circ\\C&=180^\circ-40^\circ-B\approx81.01^\circ\ \text{or}\ 18.99^\circ\\c&=\frac{6\sin C}{\sin40^\circ}\approx9.22\ \text{or}\ 3.04\\&\boxed{B\approx58.99^\circ,\ c\approx9.22\text{ cm};\ \ B\approx121.01^\circ,\ c\approx3.04\text{ cm}}\end{aligned}\]<p><b>CAS</b> (TI-Nspire): <code>solve(6/sin(40°)=8/sin(b),b) | 0<b<180</code><br>ClassPad: <code>solve(6/sin(40)=8/sin(b),b) | 0<b<180 (Degree mode)</code></p>`},{id:"d1q5",sec:"1D",kind:"drill",tech:"TF",q:"Modulus.",parts:[String.raw`Solve \(|2x-3|=5\).`,String.raw`Solve \(|x-1|\lt 3\).`,String.raw`Give the coordinates of the vertex and the \(x\)-intercepts of \(y=|x+2|-1\).`],s:String.raw`<p>a</p>\[\begin{aligned}2x-3&=5\ \text{or}\ 2x-3=-5\\&\boxed{x=4\ \text{or}\ x=-1}\end{aligned}\]<p>b</p>\[\begin{aligned}-3\lt x-1&\lt 3\\&\boxed{-2\lt x\lt 4}\end{aligned}\]<p>c</p>\[\begin{aligned}\text{vertex}&=\boxed{(-2,-1)}&&\text{where }x+2=0\\|x+2|&=1\Rightarrow x+2=\pm1\\&\boxed{x=-3,\ x=-1}\end{aligned}\]`},{id:"d1q6",sec:"1E",kind:"worded",tech:"TF",q:String.raw`The circle \(x^2+y^2-6x+4y-12=0\) meets the \(y\)-axis at \(A\) and \(B\). Find the centre and radius, and the length \(AB\).`,s:String.raw`\[\begin{aligned}(x-3)^2+(y+2)^2&=12+9+4=25\\\text{centre }(3,-2),&\ \text{radius }5\\x=0:\ 9+(y+2)^2&=25\Rightarrow y+2=\pm4\\y&=2\ \text{or}\ -6\\AB&=2-(-6)\\&\boxed{\text{centre }(3,-2),\ r=5,\ AB=8}\end{aligned}\]`},{id:"d1q7",sec:"1F",kind:"worded",tech:"TF",q:"Conics.",parts:[String.raw`Write \(4x^2+9y^2-16x+18y-11=0\) in standard form and state the centre and the lengths of the axes.`,String.raw`Find the equations of the asymptotes of \(\dfrac{(x-1)^2}{16}-\dfrac{(y+3)^2}{9}=1\).`],s:String.raw`<p>a</p>\[\begin{aligned}4(x^2-4x+4)+9(y^2+2y+1)&=11+16+9\\4(x-2)^2+9(y+1)^2&=36\\\frac{(x-2)^2}{9}+\frac{(y+1)^2}{4}&=1\\&\boxed{\text{centre }(2,-1);\ \text{axes }6\text{ (horizontal) and }4\text{ (vertical)}}\end{aligned}\]<p>b</p>\[\begin{aligned}y+3&=\pm\frac34(x-1)\\&\boxed{y=\tfrac34x-\tfrac{15}{4}\ \text{and}\ y=-\tfrac34x-\tfrac94}\end{aligned}\]`},{id:"d1q8",sec:"1G",kind:"worded",tech:"TF",q:"Find the Cartesian equation of each curve and describe it.",parts:[String.raw`\(x=2\sec t,\ y=3\tan t\), \(t\in\left(-\frac\pi2,\frac\pi2\right)\)`,String.raw`\(x=t+1,\ y=t^2-4\), \(t\in\mathbb R\)`],s:String.raw`<p>a</p>\[\begin{aligned}\sec^2t-\tan^2t&=1\\\frac{x^2}{4}-\frac{y^2}{9}&=1\\&\boxed{\text{right branch of a hyperbola }(x\ge2),\ \text{asymptotes }y=\pm\tfrac32x}\end{aligned}\]<p>b</p>\[\begin{aligned}t&=x-1\\y&=(x-1)^2-4\\&\boxed{y=x^2-2x-3,\ \text{a parabola with vertex }(1,-4)}\end{aligned}\]`},{id:"d1q9",sec:"1H",kind:"worded",tech:"TF",q:String.raw`Trace this algorithm and state what it prints.<pre>s ← 0
+k ← 1
+while s &lt; 50
+    s ← s + k²
+    k ← k + 1
+end while
+print k − 1, s</pre>`,s:String.raw`<p>One row per pass of the loop:</p>\[\begin{aligned}k=1:&\ s=1\\k=2:&\ s=5\\k=3:&\ s=14\\k=4:&\ s=30\\k=5:&\ s=55\ \text{(now }s\ge50\text{, loop stops, }k=6)\end{aligned}\]<p>\(\boxed{\text{It prints }5,\ 55}\): the smallest \(n\) with \(1^2+2^2+\dots+n^2\ge50\), and that sum.</p>`}],sc:[{q:String.raw`Find the exact value of \(\cos\dfrac{2\pi}{3}\).`,a:String.raw`\(-\tfrac12\)`},{q:String.raw`Find the radius of the circle \(x^2+y^2-4x=5\).`,a:String.raw`\((x-2)^2+y^2=9\), radius \(3\)`},{q:String.raw`Eliminate \(t\): \(x=\cos t,\ y=2\sin t\).`,a:String.raw`\(x^2+\dfrac{y^2}{4}=1\)`}]},
+{d:2,type:"learn",ch:2,secs:["2A","2B","2C"],focus:"Write direct, contrapositive and contradiction proofs, negate statements with quantifiers, find counterexamples and prove inequalities such as AM-GM.",est:105,refs:"",summary:String.raw`<ul>
+<li><b>Direct proof</b> (2A): start from what you know, use definitions (\(n\) even means \(n=2k\), \(k\in\mathbb Z\)) and finish exactly at the statement.</li>
+<li><b>Contrapositive</b> (2A): \(P\Rightarrow Q\) is equivalent to \(\neg Q\Rightarrow\neg P\). Use it when \(\neg Q\) gives you something concrete to work with.</li>
+<li><b>Contradiction</b> (2A): assume the statement is false, reason to something impossible, conclude the statement is true. Classic uses: irrationality, infinitely many primes.</li>
+<li><b>Quantifiers</b> (2B): \(\forall\) "for all", \(\exists\) "there exists". The negation of \(\forall x,\ P(x)\) is \(\exists x,\ \neg P(x)\), and of \(\exists x,\ P(x)\) is \(\forall x,\ \neg P(x)\). One counterexample disproves a "for all" statement.</li>
+<li><b>Inequalities</b> (2C): reduce to something known to be non-negative, usually a square: \((a-b)^2\ge0\). AM-GM: \(\dfrac{a+b}{2}\ge\sqrt{ab}\) for \(a,b\ge0\), equality when \(a=b\). Write the proof forwards, from the true fact to the inequality.</li>
+</ul>`,examples:[{q:String.raw`Prove by contradiction that \(\log_2 3\) is irrational.`,s:String.raw`<p>Suppose \(\log_23=\dfrac pq\) with \(p,q\in\mathbb N\) (it is positive since \(3\gt1\)).</p>\[\begin{aligned}2^{\frac pq}&=3\\2^p&=3^q&&\text{raise both sides to the power }q\end{aligned}\]<p>The left side is even and the right side is odd, which is impossible. So \(\log_23\) is irrational. \(\blacksquare\)</p>`},{q:String.raw`Prove that for all real \(x\) and \(y\), \(x^2+y^2\ge2xy\). When does equality hold?`,s:String.raw`\[\begin{aligned}(x-y)^2&\ge0&&\text{a square is never negative}\\x^2-2xy+y^2&\ge0\\x^2+y^2&\ge2xy\end{aligned}\]<p>Equality holds exactly when \(x=y\). \(\blacksquare\)</p>`}],qs:[{id:"d2q1",sec:"2A",kind:"proof",tech:"TF",q:String.raw`Prove that for every integer \(n\), if \(n^2\) is divisible by \(3\) then \(n\) is divisible by \(3\).`,s:String.raw`<p>Prove the contrapositive: if \(n\) is not divisible by \(3\), then \(n^2\) is not divisible by \(3\). Such an \(n\) is \(3k+1\) or \(3k+2\) for some integer \(k\).</p>\[\begin{aligned}(3k+1)^2&=9k^2+6k+1=3(3k^2+2k)+1\\(3k+2)^2&=9k^2+12k+4=3(3k^2+4k+1)+1\end{aligned}\]<p>Either way \(n^2\) leaves remainder \(1\) on division by \(3\), so it isn't divisible by \(3\). The contrapositive is true, so the statement is true. \(\blacksquare\)</p>`},{id:"d2q2",sec:"2A",kind:"proof",tech:"TF",q:String.raw`Prove that \(\log_2 5\) is irrational.`,s:String.raw`<p>Suppose \(\log_25=\dfrac pq\) for natural numbers \(p\), \(q\) (it's positive).</p>\[\begin{aligned}2^{\frac pq}&=5\\2^p&=5^q\end{aligned}\]<p>\(2^p\) is even for \(p\ge1\), but \(5^q\) is odd. Contradiction, so \(\log_25\) is irrational. \(\blacksquare\)</p>`},{id:"d2q3",sec:"2A",kind:"proof",tech:"TF",q:"Prove that the product of four consecutive integers, plus one, is always a perfect square.",s:String.raw`<p>Let the integers be \(n,n+1,n+2,n+3\). Pair the outer and inner factors:</p>\[\begin{aligned}n(n+3)\cdot(n+1)(n+2)+1&=(n^2+3n)(n^2+3n+2)+1\\&=u(u+2)+1&&u=n^2+3n\\&=u^2+2u+1=(u+1)^2\\&=(n^2+3n+1)^2\end{aligned}\]<p>\(n^2+3n+1\) is an integer, so the result is a perfect square. \(\blacksquare\)</p>`},{id:"d2q4",sec:"2B",kind:"drill",tech:"TF",q:"Write the negation of each statement and decide which of the statement and its negation is true.",parts:[String.raw`\(\forall x\in\mathbb R,\ x^2\ge x\)`,String.raw`\(\exists n\in\mathbb N,\ n^2+n \text{ is odd}\)`],s:String.raw`<p>a</p>\[\begin{aligned}\neg:\ \exists x\in\mathbb R,\ x^2\lt x\end{aligned}\]<p>The negation is true: \(x=\frac12\) gives \(\frac14\lt\frac12\). \(\boxed{\text{negation true}}\)</p><p>b</p>\[\begin{aligned}\neg:\ \forall n\in\mathbb N,\ n^2+n\text{ is even}\end{aligned}\]<p>\(n^2+n=n(n+1)\) is a product of consecutive integers, one of which is even, so it is always even. \(\boxed{\text{negation true}}\)</p>`},{id:"d2q5",sec:"2B",kind:"worded",tech:"TF",q:"Give a counterexample to disprove each statement.",parts:[String.raw`For all real \(a\) and \(b\), if \(a^2=b^2\) then \(a=b\).`,String.raw`For every prime \(p\), \(2^p-1\) is prime.`],s:String.raw`<p>a</p><p>\(a=1\), \(b=-1\): \(a^2=b^2=1\) but \(a\ne b\). \(\boxed{a=1,\ b=-1}\)</p><p>b</p>\[\begin{aligned}p=2,3,5,7&:\ 3,\ 7,\ 31,\ 127\ \text{(all prime)}\\p=11&:\ 2^{11}-1=2047=23\times89\end{aligned}\]<p>\(\boxed{p=11}\) is a counterexample.</p>`},{id:"d2q6",sec:"2C",kind:"proof",tech:"TF",q:String.raw`Prove that \(\dfrac{a+b}{2}\ge\sqrt{ab}\) for all \(a,b\ge0\), and state when equality holds.`,s:String.raw`\[\begin{aligned}\left(\sqrt a-\sqrt b\right)^2&\ge0&&\text{defined since }a,b\ge0\\a-2\sqrt{ab}+b&\ge0\\\frac{a+b}{2}&\ge\sqrt{ab}\end{aligned}\]<p>Equality holds when \(\sqrt a=\sqrt b\), that is \(a=b\). \(\blacksquare\)</p>`},{id:"d2q7",sec:"2C",kind:"proof",tech:"TF",q:"Inequalities with reciprocals.",parts:[String.raw`Prove that \(x+\dfrac1x\ge2\) for all \(x\gt0\).`,String.raw`Hence prove that \((a+b)\left(\dfrac1a+\dfrac1b\right)\ge4\) for all \(a,b\gt0\).`],s:String.raw`<p>a</p>\[\begin{aligned}x+\frac1x-2&=\frac{x^2-2x+1}{x}=\frac{(x-1)^2}{x}\\&\ge0&&\text{numerator}\ge0,\ x\gt0\end{aligned}\]<p>So \(x+\frac1x\ge2\). \(\blacksquare\)</p><p>b</p>\[\begin{aligned}(a+b)\left(\frac1a+\frac1b\right)&=1+\frac ab+\frac ba+1\\&=2+\left(x+\frac1x\right)&&x=\frac ab\gt0\\&\ge2+2=4&&\text{by part a}\end{aligned}\]<p>\(\blacksquare\)</p>`},{id:"d2q8",sec:"2C",kind:"proof",tech:"TF",q:String.raw`Prove that \(a^2+b^2+c^2\ge ab+bc+ca\) for all real \(a\), \(b\), \(c\).`,s:String.raw`\[\begin{aligned}(a-b)^2+(b-c)^2+(c-a)^2&\ge0&&\text{sum of squares}\\2a^2+2b^2+2c^2-2ab-2bc-2ca&\ge0&&\text{expand}\\a^2+b^2+c^2&\ge ab+bc+ca&&\text{divide by }2\end{aligned}\]<p>Equality holds when \(a=b=c\). \(\blacksquare\)</p>`}],sc:[{q:String.raw`Negate: \(\forall n\in\mathbb N,\ n^2\ge n\).`,a:String.raw`\(\exists n\in\mathbb N,\ n^2\lt n\) (false: the original is true)`},{q:String.raw`What is the first line of a proof by contradiction that \(\sqrt5\) is irrational?`,a:String.raw`Suppose \(\sqrt5=\dfrac pq\) with \(p,q\) integers with no common factor.`},{q:String.raw`Find the minimum of \(4x+\dfrac1x\) for \(x\gt0\).`,a:String.raw`\(4\), at \(x=\tfrac12\) (AM-GM)`}]},
+{d:3,type:"learn",ch:2,secs:["2D","2E"],focus:"Sum telescoping series and prove results by induction: sums, divisibility, inequalities and recurrences.",est:105,refs:"",summary:String.raw`<ul>
+<li><b>Telescoping series</b> (2D): write each term as a difference \(f(k)-f(k+1)\). In the sum almost everything cancels: \(\displaystyle\sum_{k=1}^{n}\big(f(k)-f(k+1)\big)=f(1)-f(n+1)\). Partial fractions or rationalising usually produce the difference.</li>
+<li><b>Induction</b> (2E): to prove \(P(n)\) for all \(n\ge n_0\):
+ <ol><li>Base case: show \(P(n_0)\).</li><li>Inductive step: assume \(P(k)\) for some \(k\ge n_0\) and use it to prove \(P(k+1)\).</li><li>Conclude: \(P(n)\) is true for all \(n\ge n_0\).</li></ol></li>
+<li>Sums: add the \((k+1)\)th term to the assumed formula. Divisibility: write the \((k+1)\) expression in terms of the \(k\) one, e.g. \(7^{k+1}-1=7(7^k-1)+6\). Inequalities: chain the assumption with a second inequality you check separately.</li>
+<li>Say where you used the assumption. Markers look for it.</li>
+</ul>`,examples:[{q:String.raw`Find \(\displaystyle\sum_{k=1}^{n}\frac{1}{(k+1)(k+2)}\).`,s:String.raw`\[\begin{aligned}\frac{1}{(k+1)(k+2)}&=\frac{1}{k+1}-\frac{1}{k+2}&&\text{partial fractions}\\\sum_{k=1}^{n}&=\left(\tfrac12-\tfrac13\right)+\left(\tfrac13-\tfrac14\right)+\dots+\left(\tfrac{1}{n+1}-\tfrac{1}{n+2}\right)\\&=\frac12-\frac{1}{n+2}=\boxed{\frac{n}{2(n+2)}}\end{aligned}\]`},{q:String.raw`Prove by induction that \(1+3+5+\dots+(2n-1)=n^2\) for all \(n\in\mathbb N\).`,s:String.raw`<p>Base case \(n=1\): \(1=1^2\). True.</p><p>Assume \(1+3+\dots+(2k-1)=k^2\) for some \(k\in\mathbb N\). Then</p>\[\begin{aligned}1+3+\dots+(2k-1)+(2k+1)&=k^2+2k+1&&\text{by the assumption}\\&=(k+1)^2\end{aligned}\]<p>so the result holds for \(k+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>`}],qs:[{id:"d3q1",sec:"2D",kind:"drill",tech:"TF",q:"A telescoping sum.",parts:[String.raw`Show that \(\dfrac{1}{k(k+1)}=\dfrac1k-\dfrac{1}{k+1}\).`,String.raw`Hence find \(\displaystyle\sum_{k=1}^{n}\frac{1}{k(k+1)}\).`,String.raw`Find the limit of the sum as \(n\to\infty\).`],s:String.raw`<p>a</p>\[\begin{aligned}\frac1k-\frac1{k+1}&=\frac{(k+1)-k}{k(k+1)}=\frac{1}{k(k+1)}\end{aligned}\]<p>b</p>\[\begin{aligned}\sum&=\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\dots+\left(\tfrac1n-\tfrac1{n+1}\right)\\&=1-\frac1{n+1}=\boxed{\frac{n}{n+1}}\end{aligned}\]<p>c</p>\[\begin{aligned}\lim_{n\to\infty}\frac{n}{n+1}&=\boxed{1}\end{aligned}\]`},{id:"d3q2",sec:"2D",kind:"worded",tech:"TF",q:String.raw`Find \(\displaystyle\sum_{k=1}^{n}\frac{2}{(2k-1)(2k+1)}\) and hence \(\displaystyle\sum_{k=1}^{50}\frac{2}{(2k-1)(2k+1)}\).`,s:String.raw`\[\begin{aligned}\frac{2}{(2k-1)(2k+1)}&=\frac{1}{2k-1}-\frac{1}{2k+1}\\\sum_{k=1}^{n}&=\left(1-\tfrac13\right)+\left(\tfrac13-\tfrac15\right)+\dots+\left(\tfrac1{2n-1}-\tfrac1{2n+1}\right)\\&=1-\frac{1}{2n+1}=\frac{2n}{2n+1}\\n=50:&\ \boxed{\frac{2n}{2n+1};\ \ \frac{100}{101}}\end{aligned}\]`},{id:"d3q3",sec:"2D",kind:"worded",tech:"TF",q:String.raw`Show that \(\dfrac{1}{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k\), and hence evaluate \(\displaystyle\sum_{k=1}^{99}\frac{1}{\sqrt k+\sqrt{k+1}}\).`,s:String.raw`\[\begin{aligned}\frac{1}{\sqrt k+\sqrt{k+1}}\times\frac{\sqrt{k+1}-\sqrt k}{\sqrt{k+1}-\sqrt k}&=\frac{\sqrt{k+1}-\sqrt k}{(k+1)-k}=\sqrt{k+1}-\sqrt k\\\sum_{k=1}^{99}&=(\sqrt2-\sqrt1)+(\sqrt3-\sqrt2)+\dots+(\sqrt{100}-\sqrt{99})\\&=\sqrt{100}-\sqrt1=\boxed{9}\end{aligned}\]`},{id:"d3q4",sec:"2E",kind:"proof",tech:"TF",q:String.raw`Prove by induction that \(1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}{6}\) for all \(n\in\mathbb N\).`,s:String.raw`<p>Base case \(n=1\): \(1=\frac{1\cdot2\cdot3}{6}\). True.</p><p>Assume the formula holds for \(n=k\). Then</p>\[\begin{aligned}1^2+\dots+k^2+(k+1)^2&=\frac{k(k+1)(2k+1)}{6}+(k+1)^2&&\text{assumption}\\&=\frac{(k+1)\left[k(2k+1)+6(k+1)\right]}{6}\\&=\frac{(k+1)(2k^2+7k+6)}{6}\\&=\frac{(k+1)(k+2)(2k+3)}{6}\end{aligned}\]<p>which is the formula with \(n=k+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>`},{id:"d3q5",sec:"2E",kind:"proof",tech:"TF",q:String.raw`Prove by induction that \(7^n-1\) is divisible by \(6\) for all \(n\in\mathbb N\).`,s:String.raw`<p>Base case: \(7^1-1=6\). True.</p><p>Assume \(7^k-1=6m\) for some integer \(m\). Then</p>\[\begin{aligned}7^{k+1}-1&=7\cdot7^k-7+6=7(7^k-1)+6\\&=7(6m)+6=6(7m+1)&&\text{assumption}\end{aligned}\]<p>which is divisible by \(6\). By induction the result holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>`},{id:"d3q6",sec:"2E",kind:"proof",tech:"TF",q:String.raw`Prove by induction that \(2^n\gt n^2\) for all integers \(n\ge5\).`,s:String.raw`<p>Base case \(n=5\): \(32\gt25\). True.</p><p>Assume \(2^k\gt k^2\) for some \(k\ge5\). Then</p>\[\begin{aligned}2^{k+1}&=2\cdot2^k\gt2k^2&&\text{assumption}\\2k^2-(k+1)^2&=k^2-2k-1=(k-1)^2-2\gt0&&\text{since }k\ge5\\\text{so }2^{k+1}&\gt(k+1)^2\end{aligned}\]<p>By induction \(2^n\gt n^2\) for all \(n\ge5\). \(\blacksquare\)</p>`},{id:"d3q7",sec:"2E",kind:"proof",tech:"TF",q:String.raw`A sequence has \(a_1=1\) and \(a_{n+1}=2a_n+1\). Prove that \(a_n=2^n-1\) for all \(n\in\mathbb N\).`,s:String.raw`<p>Base case: \(a_1=1=2^1-1\). True.</p><p>Assume \(a_k=2^k-1\). Then</p>\[\begin{aligned}a_{k+1}&=2a_k+1=2(2^k-1)+1&&\text{assumption}\\&=2^{k+1}-1\end{aligned}\]<p>By induction \(a_n=2^n-1\) for all \(n\in\mathbb N\). \(\blacksquare\)</p>`},{id:"d3q8",sec:"2E",kind:"proof",tech:"TF",q:String.raw`Prove Bernoulli's inequality: for \(x\gt-1\), \((1+x)^n\ge1+nx\) for all \(n\in\mathbb N\).`,s:String.raw`<p>Base case \(n=1\): \(1+x\ge1+x\). True.</p><p>Assume \((1+x)^k\ge1+kx\). Since \(1+x\gt0\), multiplying keeps the inequality:</p>\[\begin{aligned}(1+x)^{k+1}&\ge(1+kx)(1+x)&&\text{assumption}\\&=1+(k+1)x+kx^2\\&\ge1+(k+1)x&&kx^2\ge0\end{aligned}\]<p>By induction the inequality holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>`}],sc:[{q:String.raw`Find \(\displaystyle\sum_{k=1}^{9}\left(\frac1k-\frac1{k+1}\right)\).`,a:String.raw`\(1-\tfrac1{10}=\tfrac{9}{10}\)`},{q:String.raw`In proving \(3^n-1\) is even by induction, write \(3^{k+1}-1\) using \(3^k-1\).`,a:String.raw`\(3(3^k-1)+2\)`},{q:"What are the three parts of an induction proof?",a:String.raw`Base case; inductive step (assume for \(k\), prove for \(k+1\)); conclusion.`}]},
+{d:4,type:"review",ch:2,secs:[],focus:"Exam-style proof review: quantifiers, contradiction, inequalities, telescoping sums and induction.",est:100,refs:"",summary:String.raw`<p>Checklist: write a contrapositive and a negation with quantifiers; set up a contradiction proof; prove an inequality from a square; split a term to telescope; write an induction proof with a clear base case, assumption and conclusion. Do it all without a calculator, timing yourself.</p>`,examples:[],qs:[{id:"d4q1",sec:"2B",kind:"mc",tech:"TF",q:String.raw`The negation of \(\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y\gt x\) is`,opts:[String.raw`\(\forall x\in\mathbb R,\ \exists y\in\mathbb R,\ y\le x\)`,String.raw`\(\exists x\in\mathbb R,\ \forall y\in\mathbb R,\ y\le x\)`,String.raw`\(\exists x\in\mathbb R,\ \exists y\in\mathbb R,\ y\le x\)`,String.raw`\(\forall x\in\mathbb R,\ \forall y\in\mathbb R,\ y\lt x\)`,String.raw`\(\exists x\in\mathbb R,\ \forall y\in\mathbb R,\ y\lt x\)`],s:String.raw`<p>Swap each quantifier and negate the inside: \(\forall\to\exists\), \(\exists\to\forall\), \(y\gt x\to y\le x\). \(\boxed{\text{B}}\)</p>`},{id:"d4q2",sec:"2D",kind:"mc",tech:"TF",q:String.raw`\(\displaystyle\sum_{k=1}^{20}\frac{1}{k(k+2)}\) is equal to`,opts:[String.raw`\(\dfrac{20}{21}\)`,String.raw`\(\dfrac{325}{462}\)`,String.raw`\(\dfrac{10}{21}\)`,String.raw`\(\dfrac34\)`,String.raw`\(\dfrac{43}{462}\)`],s:String.raw`\[\begin{aligned}\frac{1}{k(k+2)}&=\frac12\left(\frac1k-\frac1{k+2}\right)\\\sum&=\frac12\left(1+\frac12-\frac1{21}-\frac1{22}\right)&&\text{two terms survive at each end}\\&=\frac12\cdot\frac{693-22-21}{462}=\frac{325}{462}\end{aligned}\]<p>\(\boxed{\text{B}}\)</p>`},{id:"d4q3",sec:"2B",kind:"mc",tech:"TF",q:String.raw`Which value of \(n\) is a counterexample to the claim that \(n^2+n+11\) is prime for every natural number \(n\)?`,opts:[String.raw`\(1\)`,String.raw`\(2\)`,String.raw`\(4\)`,String.raw`\(5\)`,String.raw`\(10\)`],s:String.raw`\[\begin{aligned}n=1,2,4,5&:\ 13,\ 17,\ 31,\ 41\ \text{(prime)}\\n=10&:\ 100+10+11=121=11^2\end{aligned}\]<p>\(\boxed{\text{E}}\)</p>`},{id:"d4q4",sec:"2A",kind:"mc",tech:"TF",q:String.raw`The contrapositive of \"if \(x^2\gt4\) then \(x\gt2\)\" is`,opts:[String.raw`if \(x\gt2\) then \(x^2\gt4\)`,String.raw`if \(x^2\le4\) then \(x\le2\)`,String.raw`if \(x\le2\) then \(x^2\le4\)`,String.raw`if \(x\lt2\) then \(x^2\lt4\)`,String.raw`if \(x^2\gt4\) then \(x\le2\)`],s:String.raw`<p>The contrapositive of \(P\Rightarrow Q\) is \(\neg Q\Rightarrow\neg P\): if \(x\le2\) then \(x^2\le4\). (Both are false: try \(x=-3\).) \(\boxed{\text{C}}\)</p>`},{id:"d4q5",sec:"2E",kind:"mc",tech:"TF",q:String.raw`In an induction proof that \(5^n-1\) is divisible by \(4\), the most useful way to write \(5^{k+1}-1\) is`,opts:[String.raw`\(5(5^k-1)+4\)`,String.raw`\(5^k\cdot5-1\)`,String.raw`\(4\cdot5^k-1\)`,String.raw`\((5^k-1)+5\)`,String.raw`\(5^{k}(5-1)\)`],s:String.raw`<p>\(5(5^k-1)+4\) contains the assumed multiple of \(4\), plus \(4\). The other forms either aren't equal to \(5^{k+1}-1\) or don't show the \(5^k-1\) the assumption is about. \(\boxed{\text{A}}\)</p>`},{id:"d4q6",sec:"2C",kind:"mc",tech:"TF",q:String.raw`For \(x\gt0\), the minimum value of \(x+\dfrac9x\) is`,opts:[String.raw`\(3\)`,String.raw`\(6\)`,String.raw`\(9\)`,String.raw`\(10\)`,String.raw`\(2\)`],s:String.raw`\[\begin{aligned}x+\frac9x&\ge2\sqrt{x\cdot\frac9x}=6&&\text{AM-GM, equality at }x=3\end{aligned}\]<p>\(\boxed{\text{B}}\)</p>`},{id:"d4q7",sec:"2A",kind:"proof",tech:"TF",q:String.raw`Prove that \(n^3-n\) is divisible by \(6\) for every integer \(n\).`,s:String.raw`\[\begin{aligned}n^3-n&=n(n^2-1)=(n-1)n(n+1)\end{aligned}\]<p>These are three consecutive integers. At least one is even and exactly one is a multiple of \(3\), so the product is divisible by \(2\times3=6\). \(\blacksquare\)</p>`},{id:"d4q8",sec:"2E",kind:"ext",tech:"TF",min:12,q:"Factorials.",parts:[String.raw`Show that \(k\cdot k!=(k+1)!-k!\).`,String.raw`Hence find \(\displaystyle\sum_{k=1}^{n}k\cdot k!\) in simplest form.`,"Prove your answer to part b by mathematical induction."],s:String.raw`<p>a</p>\[\begin{aligned}(k+1)!-k!&=(k+1)k!-k!=k\cdot k!\end{aligned}\]<p>b</p>\[\begin{aligned}\sum_{k=1}^{n}k\cdot k!&=(2!-1!)+(3!-2!)+\dots+((n+1)!-n!)\\&=\boxed{(n+1)!-1}\end{aligned}\]<p>c</p><p>Base case \(n=1\): \(1\cdot1!=1=2!-1\). Assume \(\sum_{k=1}^{m}k\cdot k!=(m+1)!-1\). Then</p>\[\begin{aligned}\sum_{k=1}^{m+1}k\cdot k!&=(m+1)!-1+(m+1)(m+1)!\\&=(m+1)!(1+m+1)-1=(m+2)!-1\end{aligned}\]<p>so the formula holds for \(m+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>`},{id:"d4q9",sec:"2C",kind:"ext",tech:"TF",min:12,q:String.raw`Let \(a\), \(b\) and \(c\) be positive real numbers.`,parts:[String.raw`Prove that \(a+b\ge2\sqrt{ab}\).`,String.raw`Hence prove that \((a+b)(b+c)(c+a)\ge8abc\).`,"When does equality hold in part b?"],s:String.raw`<p>a</p>\[\begin{aligned}(\sqrt a-\sqrt b)^2&\ge0\Rightarrow a+b\ge2\sqrt{ab}\end{aligned}\]<p>b</p>\[\begin{aligned}a+b\ge2\sqrt{ab},\ \ b+c&\ge2\sqrt{bc},\ \ c+a\ge2\sqrt{ca}\\(a+b)(b+c)(c+a)&\ge8\sqrt{a^2b^2c^2}&&\text{multiply: all sides positive}\\&=8abc\end{aligned}\]<p>\(\blacksquare\)</p><p>c</p><p>Each step needs equality: \(a=b\), \(b=c\) and \(c=a\). \(\boxed{a=b=c}\)</p>`},{id:"d4q10",sec:"2A",kind:"ext",tech:"TF",min:12,q:"Irrational sums.",parts:[String.raw`Prove that \(\sqrt6\) is irrational.`,String.raw`Hence prove that \(\sqrt2+\sqrt3\) is irrational.`],s:String.raw`<p>a</p><p>Suppose \(\sqrt6=\frac pq\) in lowest terms. Then \(p^2=6q^2\), so \(p^2\) is even and \(p\) is even: \(p=2s\). Then \(4s^2=6q^2\), so \(2s^2=3q^2\). Now \(3q^2\) is even, so \(q^2\) is even and \(q\) is even. Both even contradicts lowest terms. \(\blacksquare\)</p><p>b</p><p>Suppose \(\sqrt2+\sqrt3=r\), rational. Squaring:</p>\[\begin{aligned}5+2\sqrt6&=r^2\\\sqrt6&=\frac{r^2-5}{2}\end{aligned}\]<p>The right side is rational, contradicting part a. So \(\sqrt2+\sqrt3\) is irrational. \(\blacksquare\)</p>`}]},
+{d:5,type:"learn",ch:3,secs:["3A","3B","3C"],focus:"Use sec, cosec and cot, the compound and double angle formulas, and graph the inverse circular functions with their domains and ranges.",est:105,refs:"",summary:String.raw`<ul>
+<li><b>Reciprocal functions</b> (3A): \(\sec x=\dfrac1{\cos x}\), \(\operatorname{cosec}x=\dfrac1{\sin x}\), \(\cot x=\dfrac{\cos x}{\sin x}\). From \(\sin^2x+\cos^2x=1\): \(1+\tan^2x=\sec^2x\) and \(1+\cot^2x=\operatorname{cosec}^2x\). Asymptotes sit where the denominator is zero.</li>
+<li><b>Compound angles</b> (3B): \(\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y\); \(\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\); \(\tan(x\pm y)=\dfrac{\tan x\pm\tan y}{1\mp\tan x\tan y}\).</li>
+<li><b>Double angles</b> (3B): \(\sin2x=2\sin x\cos x\); \(\cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x\); \(\tan2x=\dfrac{2\tan x}{1-\tan^2x}\).</li>
+<li><b>Inverse functions</b> (3C): \(\sin^{-1}:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right]\), \(\cos^{-1}:[-1,1]\to[0,\pi]\), \(\tan^{-1}:\mathbb R\to\left(-\frac\pi2,\frac\pi2\right)\). For \(y=a\sin^{-1}(bx+c)+d\), solve \(-1\le bx+c\le1\) for the domain. To simplify \(\cos(\sin^{-1}x)\), draw a right triangle.</li>
+</ul>`,examples:[{q:String.raw`Find the exact value of \(\sin\dfrac{\pi}{12}\).`,s:String.raw`\[\begin{aligned}\sin\frac{\pi}{12}&=\sin\left(\frac\pi3-\frac\pi4\right)\\&=\frac{\sqrt3}{2}\cdot\frac{\sqrt2}{2}-\frac12\cdot\frac{\sqrt2}{2}\\&=\boxed{\frac{\sqrt6-\sqrt2}{4}}\end{aligned}\]`},{q:String.raw`State the implied domain and the range of \(f(x)=2\cos^{-1}(3x-1)\).`,s:String.raw`\[\begin{aligned}-1\le3x-1&\le1\Rightarrow0\le x\le\frac23\\0\le\cos^{-1}(\cdot)&\le\pi\Rightarrow0\le f(x)\le2\pi\\&\boxed{\text{domain }\left[0,\tfrac23\right],\ \text{range }[0,2\pi]}\end{aligned}\]`}],qs:[{id:"d5q1",sec:"3A",kind:"drill",tech:"TF",q:"Find the exact value of each.",parts:[String.raw`\(\sec\dfrac{\pi}{3}\)`,String.raw`\(\operatorname{cosec}\dfrac{5\pi}{4}\)`,String.raw`\(\cot\left(-\dfrac{\pi}{6}\right)\)`],s:String.raw`<p>a</p>\[\begin{aligned}\sec\frac\pi3&=\frac{1}{\cos\frac\pi3}=\frac{1}{\frac12}=\boxed{2}\end{aligned}\]<p>b</p>\[\begin{aligned}\sin\frac{5\pi}{4}&=-\frac{\sqrt2}{2}\\\operatorname{cosec}\frac{5\pi}{4}&=-\frac{2}{\sqrt2}=\boxed{-\sqrt2}\end{aligned}\]<p>c</p>\[\begin{aligned}\cot\left(-\frac\pi6\right)&=\frac{\cos(-\frac\pi6)}{\sin(-\frac\pi6)}=\frac{\frac{\sqrt3}{2}}{-\frac12}=\boxed{-\sqrt3}\end{aligned}\]`},{id:"d5q2",sec:"3A",kind:"worded",tech:"TF",q:String.raw`Given \(\sec x=-\dfrac53\) and \(\dfrac\pi2\lt x\lt\pi\), find the exact values of \(\tan x\) and \(\operatorname{cosec}x\).`,s:String.raw`\[\begin{aligned}\tan^2x&=\sec^2x-1=\frac{25}{9}-1=\frac{16}{9}\\\tan x&=-\frac43&&\text{second quadrant: }\tan x\lt0\\\cos x&=-\frac35,\quad\sin x=\sqrt{1-\tfrac{9}{25}}=\frac45&&\sin x\gt0\\&\boxed{\tan x=-\tfrac43,\ \operatorname{cosec}x=\tfrac54}\end{aligned}\]`},{id:"d5q3",sec:"3A",kind:"proof",tech:"TF",q:String.raw`Prove that \(\dfrac{\sec x-\cos x}{\tan x}=\sin x\) wherever both sides are defined.`,s:String.raw`\[\begin{aligned}\frac{\sec x-\cos x}{\tan x}&=\frac{\frac{1-\cos^2x}{\cos x}}{\frac{\sin x}{\cos x}}\\&=\frac{\sin^2x}{\cos x}\cdot\frac{\cos x}{\sin x}\\&=\sin x\end{aligned}\]<p>\(\blacksquare\)</p>`},{id:"d5q4",sec:"3B",kind:"drill",tech:"TF",q:"Use compound or double angle formulas to find the exact value of each.",parts:[String.raw`\(\cos75^\circ\)`,String.raw`\(\tan\dfrac{\pi}{12}\)`,String.raw`\(2\sin\dfrac{\pi}{8}\cos\dfrac{\pi}{8}\)`],s:String.raw`<p>a</p>\[\begin{aligned}\cos(45^\circ+30^\circ)&=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\cdot\frac12=\boxed{\frac{\sqrt6-\sqrt2}{4}}\end{aligned}\]<p>b</p>\[\begin{aligned}\tan\left(\frac\pi3-\frac\pi4\right)&=\frac{\sqrt3-1}{1+\sqrt3}\\&=\frac{(\sqrt3-1)^2}{3-1}=\frac{4-2\sqrt3}{2}=\boxed{2-\sqrt3}\end{aligned}\]<p>c</p>\[\begin{aligned}2\sin\frac\pi8\cos\frac\pi8&=\sin\frac\pi4=\boxed{\frac{\sqrt2}{2}}\end{aligned}\]`},{id:"d5q5",sec:"3B",kind:"worded",tech:"TF",q:String.raw`\(\sin A=\dfrac35\) with \(A\) acute, and \(\cos B=-\dfrac{5}{13}\) with \(B\) obtuse. Find the exact values of \(\sin(A+B)\) and \(\cos(A-B)\).`,s:String.raw`\[\begin{aligned}\cos A&=\frac45,\quad\sin B=\frac{12}{13}&&\text{Pythagoras, signs from the quadrants}\\\sin(A+B)&=\frac35\cdot\left(-\frac5{13}\right)+\frac45\cdot\frac{12}{13}=\frac{-15+48}{65}\\\cos(A-B)&=\frac45\cdot\left(-\frac5{13}\right)+\frac35\cdot\frac{12}{13}=\frac{-20+36}{65}\\&\boxed{\sin(A+B)=\tfrac{33}{65},\ \cos(A-B)=\tfrac{16}{65}}\end{aligned}\]`},{id:"d5q6",sec:"3B",kind:"worded",tech:"TF",q:String.raw`\(\tan\theta=\dfrac12\) with \(\theta\) acute. Find the exact values of \(\tan2\theta\), \(\sin2\theta\) and \(\cos2\theta\).`,s:String.raw`\[\begin{aligned}\tan2\theta&=\frac{2\cdot\frac12}{1-\frac14}=\frac43\\\sin\theta&=\frac{1}{\sqrt5},\ \cos\theta=\frac{2}{\sqrt5}&&\text{right triangle with sides }1,2,\sqrt5\\\sin2\theta&=2\cdot\frac{1}{\sqrt5}\cdot\frac{2}{\sqrt5}=\frac45\\\cos2\theta&=\frac45-\frac15=\frac35\\&\boxed{\tfrac43,\ \tfrac45,\ \tfrac35}\end{aligned}\]`},{id:"d5q7",sec:"3C",kind:"drill",tech:"TF",q:"Find the exact value of each.",parts:[String.raw`\(\sin^{-1}\left(-\dfrac12\right)\)`,String.raw`\(\cos^{-1}\left(-\dfrac{\sqrt3}{2}\right)\)`,String.raw`\(\cos\left(\sin^{-1}\dfrac35\right)\)`],s:String.raw`<p>a</p>\[\begin{aligned}\sin^{-1}\left(-\tfrac12\right)&=\boxed{-\tfrac\pi6}&&\text{range }\left[-\tfrac\pi2,\tfrac\pi2\right]\end{aligned}\]<p>b</p>\[\begin{aligned}\cos^{-1}\left(-\tfrac{\sqrt3}2\right)&=\pi-\frac\pi6=\boxed{\tfrac{5\pi}6}&&\text{range }[0,\pi]\end{aligned}\]<p>c</p>\[\begin{aligned}\theta=\sin^{-1}\tfrac35&\in\left[0,\tfrac\pi2\right],\ \sin\theta=\tfrac35\\\cos\theta&=\sqrt{1-\tfrac9{25}}=\boxed{\tfrac45}\end{aligned}\]`},{id:"d5q8",sec:"3C",kind:"worded",tech:"TF",q:"Domains and ranges of inverse circular functions.",parts:[String.raw`State the implied domain and range of \(f(x)=3\cos^{-1}(2x-1)\).`,String.raw`State the range of \(g(x)=2\tan^{-1}x+\pi\).`,String.raw`Find the rule of \(f^{-1}\).`],s:String.raw`<p>a</p>\[\begin{aligned}-1\le2x-1&\le1\Rightarrow0\le x\le1\\0\le\cos^{-1}(\cdot)&\le\pi\Rightarrow0\le f(x)\le3\pi\\&\boxed{\text{domain }[0,1],\ \text{range }[0,3\pi]}\end{aligned}\]<p>b</p>\[\begin{aligned}-\frac\pi2\lt\tan^{-1}x&\lt\frac\pi2\Rightarrow0\lt g(x)\lt2\pi\\&\boxed{(0,2\pi)}\end{aligned}\]<p>c</p>\[\begin{aligned}x&=3\cos^{-1}(2y-1)&&\text{swap }x,y\\2y-1&=\cos\frac x3\\f^{-1}(x)&=\boxed{\tfrac12\left(\cos\tfrac x3+1\right)},\ x\in[0,3\pi]\end{aligned}\]`},{id:"d5q9",sec:"3C",kind:"worded",tech:"TF",q:String.raw`Show that \(\sin(\cos^{-1}x)=\sqrt{1-x^2}\) for \(x\in[-1,1]\), and hence find \(\sin\left(\cos^{-1}\dfrac13\right)\).`,s:String.raw`\[\begin{aligned}\theta&=\cos^{-1}x\in[0,\pi],\ \cos\theta=x\\\sin\theta&=\sqrt{1-x^2}&&\sin\theta\ge0\text{ on }[0,\pi]\\\sin\left(\cos^{-1}\tfrac13\right)&=\sqrt{1-\tfrac19}=\boxed{\frac{2\sqrt2}{3}}\end{aligned}\]`}],sc:[{q:String.raw`Find the exact value of \(\operatorname{cosec}\dfrac\pi6\).`,a:String.raw`\(2\)`},{q:String.raw`Simplify \(\cos^2x-\sin^2x\).`,a:String.raw`\(\cos2x\)`},{q:String.raw`Find \(\tan^{-1}(-1)\).`,a:String.raw`\(-\tfrac\pi4\)`}]},
+{d:6,type:"learn",ch:3,secs:["3D","3E"],focus:"Solve circular equations over a given domain, including with identities, and use sum-to-product and product-to-sum formulas.",est:105,refs:"",summary:String.raw`<ul>
+<li><b>Equations</b> (3D): get to \(\sin(\cdot)=k\), \(\cos(\cdot)=k\) or \(\tan(\cdot)=k\), find the basic angle, then list every solution in the domain. For \(\sin(nx)\) widen the domain first: \(x\in[0,2\pi]\) means \(nx\in[0,2n\pi]\).</li>
+<li>Quadratics in \(\sin x\) or \(\cos x\): use an identity (\(\cos2x=1-2\sin^2x\), \(\sin^2x=1-\cos^2x\)) so only one function remains, then factorise. Never divide by \(\cos x\): factor it out, or you lose solutions.</li>
+<li><b>General solutions</b>: \(\sin x=k\Rightarrow x=\sin^{-1}k+2n\pi\) or \(\pi-\sin^{-1}k+2n\pi\); \(\cos x=k\Rightarrow x=\pm\cos^{-1}k+2n\pi\); \(\tan x=k\Rightarrow x=\tan^{-1}k+n\pi\), \(n\in\mathbb Z\).</li>
+<li><b>\(a\cos x+b\sin x\)</b>: write it as \(R\cos(x-\alpha)\) with \(R=\sqrt{a^2+b^2}\), \(\cos\alpha=\frac aR\), \(\sin\alpha=\frac bR\).</li>
+<li><b>Sums and products</b> (3E): \(\sin A+\sin B=2\sin\frac{A+B}2\cos\frac{A-B}2\); \(\sin A-\sin B=2\cos\frac{A+B}2\sin\frac{A-B}2\); \(\cos A+\cos B=2\cos\frac{A+B}2\cos\frac{A-B}2\); \(\cos A-\cos B=-2\sin\frac{A+B}2\sin\frac{A-B}2\). Read backwards they turn products into sums.</li>
+</ul>`,examples:[{q:String.raw`Solve \(\sin2x=\cos x\) for \(x\in[0,2\pi]\).`,s:String.raw`\[\begin{aligned}2\sin x\cos x-\cos x&=0\\\cos x(2\sin x-1)&=0&&\text{factor, don't divide}\\\cos x=0:&\ x=\tfrac\pi2,\tfrac{3\pi}2\\\sin x=\tfrac12:&\ x=\tfrac\pi6,\tfrac{5\pi}6\\&\boxed{x=\tfrac\pi6,\tfrac\pi2,\tfrac{5\pi}6,\tfrac{3\pi}2}\end{aligned}\]`},{q:String.raw`Write \(\cos5x+\cos x\) as a product.`,s:String.raw`\[\begin{aligned}\cos5x+\cos x&=2\cos\frac{5x+x}{2}\cos\frac{5x-x}{2}\\&=\boxed{2\cos3x\cos2x}\end{aligned}\]`}],qs:[{id:"d6q1",sec:"3D",kind:"drill",tech:"TF",q:String.raw`Solve for \(x\in[0,2\pi]\).`,parts:[String.raw`\(2\cos2x=1\)`,String.raw`\(\tan\left(x-\dfrac\pi4\right)=\sqrt3\)`],s:String.raw`<p>a</p>\[\begin{aligned}\cos2x&=\tfrac12,\quad2x\in[0,4\pi]\\2x&=\tfrac\pi3,\tfrac{5\pi}3,\tfrac{7\pi}3,\tfrac{11\pi}3\\x&=\boxed{\tfrac\pi6,\tfrac{5\pi}6,\tfrac{7\pi}6,\tfrac{11\pi}6}\end{aligned}\]<p>b</p>\[\begin{aligned}x-\tfrac\pi4&\in\left[-\tfrac\pi4,\tfrac{7\pi}4\right]\\x-\tfrac\pi4&=\tfrac\pi3,\ \tfrac{4\pi}3\\x&=\boxed{\tfrac{7\pi}{12},\ \tfrac{19\pi}{12}}\end{aligned}\]`},{id:"d6q2",sec:"3D",kind:"worded",tech:"TF",q:String.raw`Solve \(2\sin^2x-\sin x-1=0\) for \(x\in[0,2\pi]\).`,s:String.raw`\[\begin{aligned}(2\sin x+1)(\sin x-1)&=0\\\sin x=1:&\ x=\tfrac\pi2\\\sin x=-\tfrac12:&\ x=\pi+\tfrac\pi6,\ 2\pi-\tfrac\pi6\\&\boxed{x=\tfrac\pi2,\ \tfrac{7\pi}6,\ \tfrac{11\pi}6}\end{aligned}\]`},{id:"d6q3",sec:"3D",kind:"worded",tech:"TF",q:String.raw`Solve \(\cos2x=\cos x\) for \(x\in[0,2\pi]\).`,s:String.raw`\[\begin{aligned}2\cos^2x-1-\cos x&=0\\(2\cos x+1)(\cos x-1)&=0\\\cos x=1:&\ x=0,\ 2\pi\\\cos x=-\tfrac12:&\ x=\tfrac{2\pi}3,\ \tfrac{4\pi}3\\&\boxed{x=0,\ \tfrac{2\pi}3,\ \tfrac{4\pi}3,\ 2\pi}\end{aligned}\]`},{id:"d6q4",sec:"3D",kind:"worded",tech:"TF",q:String.raw`Write \(\sqrt3\sin x+\cos x\) in the form \(R\sin(x+\alpha)\), then solve \(\sqrt3\sin x+\cos x=1\) for \(x\in[0,2\pi]\).`,s:String.raw`\[\begin{aligned}R\sin(x+\alpha)&=R\cos\alpha\sin x+R\sin\alpha\cos x\\R\cos\alpha=\sqrt3,\ R\sin\alpha&=1\Rightarrow R=2,\ \alpha=\tfrac\pi6\\2\sin\left(x+\tfrac\pi6\right)&=1,\quad x+\tfrac\pi6\in\left[\tfrac\pi6,\tfrac{13\pi}6\right]\\x+\tfrac\pi6&=\tfrac\pi6,\ \tfrac{5\pi}6,\ \tfrac{13\pi}6\\&\boxed{2\sin\left(x+\tfrac\pi6\right);\ \ x=0,\ \tfrac{2\pi}3,\ 2\pi}\end{aligned}\]`},{id:"d6q5",sec:"3D",kind:"worded",tech:"TF",q:String.raw`Find the general solution of \(\sin3x=\dfrac{\sqrt3}{2}\), and hence the solutions in \([0,\pi]\).`,s:String.raw`\[\begin{aligned}3x&=\tfrac\pi3+2n\pi\ \text{or}\ \tfrac{2\pi}3+2n\pi,\quad n\in\mathbb Z\\x&=\tfrac\pi9+\tfrac{2n\pi}3\ \text{or}\ \tfrac{2\pi}9+\tfrac{2n\pi}3\\n=0,1:&\ x=\tfrac\pi9,\tfrac{2\pi}9,\tfrac{7\pi}9,\tfrac{8\pi}9\\&\boxed{x=\tfrac\pi9+\tfrac{2n\pi}3\text{ or }\tfrac{2\pi}9+\tfrac{2n\pi}3;\ \ \tfrac\pi9,\tfrac{2\pi}9,\tfrac{7\pi}9,\tfrac{8\pi}9}\end{aligned}\]`},{id:"d6q6",sec:"3E",kind:"drill",tech:"TF",q:"Express as a product or as a sum, as appropriate.",parts:[String.raw`\(\sin5x+\sin3x\)`,String.raw`\(\cos3x-\cos x\)`,String.raw`\(2\cos3x\cos x\)`],s:String.raw`<p>a</p>\[\begin{aligned}&=2\sin\tfrac{5x+3x}2\cos\tfrac{5x-3x}2=\boxed{2\sin4x\cos x}\end{aligned}\]<p>b</p>\[\begin{aligned}&=-2\sin\tfrac{3x+x}2\sin\tfrac{3x-x}2=\boxed{-2\sin2x\sin x}\end{aligned}\]<p>c</p>\[\begin{aligned}2\cos A\cos B&=\cos(A+B)+\cos(A-B)\\&=\boxed{\cos4x+\cos2x}\end{aligned}\]`},{id:"d6q7",sec:"3E",kind:"worded",tech:"TF",q:String.raw`Solve \(\sin3x+\sin x=0\) for \(x\in[0,\pi]\).`,s:String.raw`\[\begin{aligned}2\sin2x\cos x&=0\\\sin2x=0:&\ 2x\in\{0,\pi,2\pi\}\Rightarrow x=0,\tfrac\pi2,\pi\\\cos x=0:&\ x=\tfrac\pi2\\&\boxed{x=0,\ \tfrac\pi2,\ \pi}\end{aligned}\]`},{id:"d6q8",sec:"3E",kind:"proof",tech:"TF",q:String.raw`Prove that \(\dfrac{\sin3x+\sin x}{\cos3x+\cos x}=\tan2x\) wherever both sides are defined.`,s:String.raw`\[\begin{aligned}\frac{\sin3x+\sin x}{\cos3x+\cos x}&=\frac{2\sin2x\cos x}{2\cos2x\cos x}\\&=\frac{\sin2x}{\cos2x}=\tan2x\end{aligned}\]<p>\(\blacksquare\)</p>`},{id:"d6q9",sec:"3D",kind:"worded",tech:"CAS",q:String.raw`Find all solutions of \(\sin2x=0.3x\) for \(x\in[0,\pi]\), correct to three decimal places.`,s:String.raw`<p>Graph \(y=\sin2x\) and \(y=0.3x\) on \([0,\pi]\): they meet at the origin and once more before \(x=\frac\pi2\) (after that \(\sin2x\lt0\lt0.3x\) until \(x=\pi\)).</p>\[\begin{aligned}&\boxed{x=0\ \text{and}\ x\approx1.361}\end{aligned}\]<p><b>CAS</b> (TI-Nspire): <code>solve(sin(2x)=0.3x,x) | 0≤x≤π</code><br>ClassPad: <code>solve(sin(2x)=0.3x,x,0,π) (Radian mode)</code></p>`}],sc:[{q:String.raw`Solve \(\cos x=-\tfrac12\) for \(x\in[0,2\pi]\).`,a:String.raw`\(x=\tfrac{2\pi}3,\ \tfrac{4\pi}3\)`},{q:String.raw`Write \(\sin3x-\sin x\) as a product.`,a:String.raw`\(2\cos2x\sin x\)`},{q:String.raw`State the general solution of \(\tan x=1\).`,a:String.raw`\(x=\tfrac\pi4+n\pi,\ n\in\mathbb Z\)`}]},
+{d:7,type:"review",ch:3,secs:[],focus:"Exam-style circular functions review: identities, inverse functions and equations.",est:100,refs:"",summary:String.raw`<p>Checklist: exact values of all six functions; the Pythagorean, compound and double angle identities; domains and ranges of \(\sin^{-1}\), \(\cos^{-1}\), \(\tan^{-1}\) after transformations; solving equations over a domain without losing solutions; \(a\cos x+b\sin x\) in \(R\)-form; sums and products. Technology-free except where marked.</p>`,examples:[],qs:[{id:"d7q1",sec:"3C",kind:"mc",tech:"TF",q:String.raw`The range of \(y=2\sin^{-1}x+\dfrac\pi2\) is`,opts:[String.raw`\(\left[-\frac\pi2,\frac{3\pi}2\right]\)`,String.raw`\([0,\pi]\)`,String.raw`\(\left[-\pi,\pi\right]\)`,String.raw`\(\left[0,\frac{3\pi}{2}\right]\)`,String.raw`\([-1,1]\)`],s:String.raw`\[\begin{aligned}-\pi\le2\sin^{-1}x&\le\pi\\-\frac\pi2\le y&\le\frac{3\pi}2\end{aligned}\]<p>\(\boxed{\text{A}}\)</p>`},{id:"d7q2",sec:"3C",kind:"mc",tech:"TF",q:String.raw`\(\sin\left(\cos^{-1}\left(-\dfrac35\right)\right)\) is equal to`,opts:[String.raw`\(-\frac45\)`,String.raw`\(\frac45\)`,String.raw`\(-\frac35\)`,String.raw`\(\frac35\)`,String.raw`\(\frac34\)`],s:String.raw`<p>\(\cos^{-1}\left(-\frac35\right)\) is in the second quadrant, where sine is positive: \(\sqrt{1-\frac9{25}}=\frac45\). \(\boxed{\text{B}}\)</p>`},{id:"d7q3",sec:"3D",kind:"mc",tech:"TF",q:String.raw`The number of solutions of \(\sin2x=\cos x\) for \(x\in[0,2\pi]\) is`,opts:[String.raw`\(2\)`,String.raw`\(3\)`,String.raw`\(4\)`,String.raw`\(5\)`,String.raw`\(6\)`],s:String.raw`<p>\(\cos x(2\sin x-1)=0\): \(x=\frac\pi2,\frac{3\pi}2\) and \(x=\frac\pi6,\frac{5\pi}6\). \(\boxed{\text{C}}\)</p>`},{id:"d7q4",sec:"3D",kind:"mc",tech:"TF",q:String.raw`The maximum value of \(3\sin x+4\cos x\) is`,opts:[String.raw`\(3\)`,String.raw`\(4\)`,String.raw`\(5\)`,String.raw`\(7\)`,String.raw`\(12\)`],s:String.raw`<p>\(3\sin x+4\cos x=R\sin(x+\alpha)\) with \(R=\sqrt{9+16}=5\). \(\boxed{\text{C}}\)</p>`},{id:"d7q5",sec:"3C",kind:"mc",tech:"TF",q:String.raw`The implied domain of \(f(x)=\cos^{-1}\left(\dfrac{2x}{3}\right)\) is`,opts:[String.raw`\([-1,1]\)`,String.raw`\(\left[-\frac23,\frac23\right]\)`,String.raw`\(\left[-\frac32,\frac32\right]\)`,String.raw`\([0,\pi]\)`,String.raw`\(\left[0,\frac32\right]\)`],s:String.raw`\[\begin{aligned}-1\le\frac{2x}{3}\le1&\Rightarrow-\frac32\le x\le\frac32\end{aligned}\]<p>\(\boxed{\text{C}}\)</p>`},{id:"d7q6",sec:"3B",kind:"mc",tech:"TF",q:String.raw`\(\tan\dfrac{\pi}{8}\) is equal to`,opts:[String.raw`\(\sqrt2+1\)`,String.raw`\(\sqrt2-1\)`,String.raw`\(\frac{\sqrt2}{2}\)`,String.raw`\(2-\sqrt3\)`,String.raw`\(1-\frac{\sqrt2}{2}\)`],s:String.raw`\[\begin{aligned}\tan\frac\pi4&=\frac{2t}{1-t^2}=1,\quad t=\tan\tfrac\pi8\gt0\\t^2+2t-1&=0\Rightarrow t=-1+\sqrt2\end{aligned}\]<p>\(\boxed{\text{B}}\)</p>`},{id:"d7q7",sec:"3B",kind:"worded",tech:"TF",q:String.raw`Given \(\cos x=\dfrac13\) with \(\dfrac{3\pi}{2}\lt x\lt2\pi\), find the exact values of \(\sin x\), \(\sin2x\) and \(\cos\dfrac x2\).`,s:String.raw`\[\begin{aligned}\sin x&=-\sqrt{1-\tfrac19}=-\frac{2\sqrt2}{3}&&\text{fourth quadrant}\\\sin2x&=2\sin x\cos x=-\frac{4\sqrt2}{9}\\\cos^2\tfrac x2&=\frac{1+\cos x}{2}=\frac23,\quad\tfrac x2\in\left(\tfrac{3\pi}4,\pi\right)\Rightarrow\cos\tfrac x2\lt0\\&\boxed{\sin x=-\tfrac{2\sqrt2}3,\ \sin2x=-\tfrac{4\sqrt2}9,\ \cos\tfrac x2=-\tfrac{\sqrt6}{3}}\end{aligned}\]`},{id:"d7q8",sec:"3D",kind:"worded",tech:"TF",q:String.raw`Solve \(2\cos^2x+3\sin x=3\) for \(x\in[0,2\pi]\).`,s:String.raw`\[\begin{aligned}2(1-\sin^2x)+3\sin x-3&=0\\2\sin^2x-3\sin x+1&=0\\(2\sin x-1)(\sin x-1)&=0\\&\boxed{x=\tfrac\pi6,\ \tfrac\pi2,\ \tfrac{5\pi}6}\end{aligned}\]`},{id:"d7q9",sec:"3C",kind:"ext",tech:"TF",min:15,q:String.raw`Let \(f:\mathbb R\to\mathbb R,\ f(x)=3\tan^{-1}(2x)\).`,parts:[String.raw`State the range of \(f\).`,String.raw`Solve \(f(x)=\pi\).`,String.raw`Find the rule and domain of \(f^{-1}\).`,String.raw`Find \(f\left(\frac12\right)+f\left(-\frac12\right)\) and explain the result using a property of \(f\).`],s:String.raw`<p>a</p>\[\begin{aligned}-\tfrac\pi2\lt\tan^{-1}(2x)\lt\tfrac\pi2&\Rightarrow\boxed{\left(-\tfrac{3\pi}2,\tfrac{3\pi}2\right)}\end{aligned}\]<p>b</p>\[\begin{aligned}\tan^{-1}(2x)&=\frac\pi3\\2x&=\sqrt3\Rightarrow x=\boxed{\tfrac{\sqrt3}2}\end{aligned}\]<p>c</p>\[\begin{aligned}x&=3\tan^{-1}(2y)\Rightarrow y=\tfrac12\tan\tfrac x3\\&\boxed{f^{-1}(x)=\tfrac12\tan\tfrac x3,\ \ x\in\left(-\tfrac{3\pi}2,\tfrac{3\pi}2\right)}\end{aligned}\]<p>d</p>\[\begin{aligned}f\left(\tfrac12\right)+f\left(-\tfrac12\right)&=3\cdot\tfrac\pi4+3\cdot\left(-\tfrac\pi4\right)=\boxed{0}\end{aligned}\]<p>\(f\) is odd: \(f(-x)=-f(x)\).</p>`},{id:"d7q10",sec:"3D",kind:"ext",tech:"TF",min:15,q:String.raw`Let \(g(x)=\sqrt3\cos x-\sin x\).`,parts:[String.raw`Write \(g(x)\) in the form \(R\cos(x+\alpha)\) with \(R\gt0\) and \(0\lt\alpha\lt\frac\pi2\).`,String.raw`State the maximum value of \(g\) and the smallest positive \(x\) where it occurs.`,String.raw`Solve \(g(x)=\sqrt2\) for \(x\in[0,2\pi]\).`],s:String.raw`<p>a</p>\[\begin{aligned}R\cos(x+\alpha)&=R\cos\alpha\cos x-R\sin\alpha\sin x\\R\cos\alpha=\sqrt3,\ R\sin\alpha&=1\Rightarrow R=2,\ \alpha=\tfrac\pi6\\&\boxed{g(x)=2\cos\left(x+\tfrac\pi6\right)}\end{aligned}\]<p>b</p>\[\begin{aligned}\max&=2\ \text{when }x+\tfrac\pi6=2\pi\\&\boxed{\max 2\ \text{at}\ x=\tfrac{11\pi}6}\end{aligned}\]<p>c</p>\[\begin{aligned}\cos\left(x+\tfrac\pi6\right)&=\frac{\sqrt2}2,\quad x+\tfrac\pi6\in\left[\tfrac\pi6,\tfrac{13\pi}6\right]\\x+\tfrac\pi6&=\tfrac\pi4,\ \tfrac{7\pi}4\\&\boxed{x=\tfrac{\pi}{12},\ \tfrac{19\pi}{12}}\end{aligned}\]`}]},
+{d:8,type:"consol",ch:0,secs:[],focus:"Redo your flagged questions, then a short mixed set across Chapters 1 to 3.",est:65,refs:"",summary:String.raw`<p>Start with the flagged questions listed above: re-attempt each before you look at the solution. Then do the new mixed set below.</p>`,examples:[],qs:[{id:"d8q1",sec:"1F",kind:"worded",tech:"TF",q:String.raw`Find the centre and the equations of the asymptotes of the hyperbola \(9x^2-4y^2-18x-16y-43=0\).`,s:String.raw`\[\begin{aligned}9(x^2-2x+1)-4(y^2+4y+4)&=43+9-16\\9(x-1)^2-4(y+2)^2&=36\\\frac{(x-1)^2}{4}-\frac{(y+2)^2}{9}&=1\\y+2&=\pm\tfrac32(x-1)\\&\boxed{\text{centre }(1,-2);\ y=\tfrac32x-\tfrac72,\ y=-\tfrac32x-\tfrac12}\end{aligned}\]`},{id:"d8q2",sec:"1B",kind:"worded",tech:"CAS",q:String.raw`A ship sails \(12\) km on a bearing of \(050^\circ\)T, then \(9\) km on a bearing of \(140^\circ\)T. Find its distance from the start and its bearing from the start, to two decimal places.`,s:String.raw`<p>The turn from \(050^\circ\) to \(140^\circ\) is \(90^\circ\), so the two legs form a right angle at the turning point.</p>\[\begin{aligned}d&=\sqrt{12^2+9^2}=15\text{ km}\\\theta&=\tan^{-1}\tfrac9{12}\approx36.87^\circ&&\text{angle at the start}\\\text{bearing}&=50^\circ+36.87^\circ\\&\boxed{15\text{ km on a bearing of }086.87^\circ\text{T}}\end{aligned}\]<p><b>CAS</b> (TI-Nspire): <code>tan⁻¹(9/12) (Degree mode)</code></p>`},{id:"d8q3",sec:"2E",kind:"proof",tech:"TF",q:String.raw`Prove by induction that \(\displaystyle\sum_{k=1}^{n}k\cdot2^k=(n-1)2^{n+1}+2\) for all \(n\in\mathbb N\).`,s:String.raw`<p>Base case \(n=1\): \(1\cdot2=2\) and \(0\cdot4+2=2\). True.</p><p>Assume the formula for \(n=k\). Then</p>\[\begin{aligned}\sum_{j=1}^{k+1}j\cdot2^j&=(k-1)2^{k+1}+2+(k+1)2^{k+1}&&\text{assumption}\\&=2k\cdot2^{k+1}+2=k\cdot2^{k+2}+2\end{aligned}\]<p>which is the formula with \(n=k+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>`},{id:"d8q4",sec:"3B",kind:"proof",tech:"TF",q:String.raw`Prove that \(\cos^4x-\sin^4x=\cos2x\).`,s:String.raw`\[\begin{aligned}\cos^4x-\sin^4x&=(\cos^2x-\sin^2x)(\cos^2x+\sin^2x)\\&=(\cos^2x-\sin^2x)\cdot1=\cos2x\end{aligned}\]<p>\(\blacksquare\)</p>`},{id:"d8q5",sec:"3C",kind:"worded",tech:"TF",q:String.raw`Solve \(\tan^{-1}x+\tan^{-1}\dfrac13=\dfrac\pi4\).`,s:String.raw`<p>Take \(\tan\) of both sides with the compound angle formula.</p>\[\begin{aligned}\frac{x+\frac13}{1-\frac x3}&=\tan\frac\pi4=1\\x+\tfrac13&=1-\tfrac x3\\\tfrac43x&=\tfrac23\Rightarrow x=\boxed{\tfrac12}\end{aligned}\]<p>Check: \(\tan^{-1}\frac12+\tan^{-1}\frac13\) is between \(0\) and \(\frac\pi2\), so the angle really is \(\frac\pi4\).</p>`}]}
+]};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* Shared by every page: saved progress for each subject, and one Export/Import file that holds them all.
+   Progress stays in this browser's localStorage under the same keys the two old sites used, so on the
+   same web address (m3gabraintin-c.github.io) earlier ticks carry straight over. */
+const SUBJECTS={
+ specialist:{key:'sm12-planner-v1',name:'Specialist Maths 1&2',file:'specialist.html'},
+ methods:{key:'mm34-planner-v1',name:'Methods 3&4',file:'methods.html'},
+ specialist34:{key:'sm34-planner-v1',name:'Specialist Maths 3&4',file:'specialist34.html'} // added 18 Dec 2026, its own key
+};
+// Methods ticks saved before 13 Dec 2026 used the old day order; v:2 marks ones already moved to the new order.
+const remapMethods=o=>{if(o.v===2)return o;const m=n=>n<=17?n+32:n<=28?n+4:n<=49?n-28:n;for(const k of['done','wrong','redo'])if(o[k]&&typeof o[k]==='object')o[k]=Object.fromEntries(Object.entries(o[k]).map(([id,x])=>[id.replace(/^d(\d+)/,(_,n)=>'d'+m(+n)),x]));o.v=2;return o};
+const clean=(subj,o)=>{o=o&&typeof o==='object'?o:{};if(subj==='methods')remapMethods(o);
+ const r={done:o.done||{},wrong:o.wrong||{},redo:o.redo||{}};if(subj==='methods')r.v=2;
+ // rate: {lesson number: 1 shaky, 2 okay, 3 solid}, added 14 Dec 2026; files without it just have no ratings
+ // only kept when it holds a rating, so saves without ratings stay exactly as they were
+ const rate={};if(o.rate&&typeof o.rate==='object')for(const k in o.rate)if(/^\d+$/.test(k)&&[1,2,3].includes(o.rate[k]))rate[k]=o.rate[k];
+ if(Object.keys(rate).length)r.rate=rate;
+ // notes: {lesson number: {t: text, at: ms}}, added 18 Dec 2026; only non-empty notes are kept
+ const notes={};if(o.notes&&typeof o.notes==='object')for(const k in o.notes){const n=o.notes[k];if(/^\d+$/.test(k)&&n&&typeof n.t==='string'&&n.t.trim())notes[k]={t:n.t.slice(0,20000),at:Number.isFinite(n.at)?n.at:0}}
+ if(Object.keys(notes).length)r.notes=notes;
+ return r};
+let canStore=true;
+function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
+  const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
+function saveSubj(subj,S){if(!canStore)return false;try{localStorage.setItem(SUBJECTS[subj].key,JSON.stringify(S));return true}catch(e){canStore=false;return false}}
+
+// Restore point: Tian's completed progress (the old claude.ai planner and the live site, merged on 18 Dec 2026), shipped with every build. The first time a
+// browser opens a version carrying a new restore point, these ticks are merged into what that browser has saved
+// (a new phone, a cleared browser, a private window all start with them). Merging only adds: nothing saved is
+// removed or changed, and a tick unticked after the restore stays unticked. To ship a newer restore point, paste
+// an Export file's two subjects in and change `at`.
+const RESTORE={at:'2026-12-18b',
+ specialist:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d2q1:1,d2q2:1,d2q3:1,d2q4:1,d2q5:1,d2q6:1,d2q7:1,d2q8:1,d2q9:1,d2q10:1,d2q11:1,d3q1:1,d3q2:1,d3q3:1,d3q4:1,d3q5:1,d3q6:1,d3q7:1,d3q8:1,d4q1:1,d4q2:1,d4q3:1,d4q4:1,d4q5:1,d4q6:1,d4q7:1,d4q8:1,d4q9:1,d4q10:1,d4q11:1,d5q1:1,d5q2:1,d5q3:1,d5q4:1,d5q5:1,d5q6:1,d5q7:1,d5q8:1,d5q9:1,d6q1:1,d6q2:1,d6q3:1,d6q4:1,d6q5:1,d6q6:1,d6q7:1,d6q8:1,d6q9:1,d8q1:1,d8q2:1,d8q3:1,d8q4:1,d8q5:1,d8q6:1,d8q7:1,d8q8:1,d8q9:1,d8q10:1,d8q11:1},wrong:{d3q6:1},redo:{}},
+ methods:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d1q10:1,d1q11:1,d1q12:1,d1q13:1,d2q1:1,d2q2:1,d2q3:1,d2q4:1,d2q5:1,d2q6:1,d2q7:1,d2q8:1,d2q9:1,d2q10:1,d2q11:1,d2q12:1,d2q13:1,d3q1:1,d3q2:1,d3q3:1,d3q4:1,d3q5:1,d3q6:1,d3q7:1,d3q8:1,d3q9:1,d3q10:1,d3q11:1,d3q12:1,d4q1:1,d4q2:1,d4q3:1,d4q4:1,d4q5:1,d4q6:1,d4q7:1,d4q8:1,d4q9:1,d4q10:1,d4q11:1,d4q12:1,d5q1:1,d5q2:1,d5q3:1,d5q4:1,d5q5:1,d5q6:1,d5q7:1,d5q8:1,d5q9:1,d5q10:1,d5q11:1},wrong:{},redo:{},v:2}};
+const RESTORED_KEY='vce-maths-restored'; // the `at` of the last restore point merged into this browser
+function applyRestore(){
+ try{if(localStorage.getItem(RESTORED_KEY)===RESTORE.at)return}catch(e){return}
+ for(const k in SUBJECTS){const b=clean(k,JSON.parse(JSON.stringify(RESTORE[k]||{}))),a=loadSubj(k);let n=0;
+  for(const f of['done','wrong','redo'])for(const id in b[f])if(!(id in a[f])){a[f][id]=b[f][id];n++}
+  for(const f of['rate','notes'])for(const d in b[f]||{})if(!(a[f]&&d in a[f])){(a[f]||(a[f]={}))[d]=b[f][d];n++}
+  if(n&&!saveSubj(k,a))return}
+ try{localStorage.setItem(RESTORED_KEY,RESTORE.at)}catch(e){}}
+applyRestore();
+const STORE_MSG='Browser storage is unavailable here, so progress lives in memory only. Use Export progress before closing this page.';
+
+// Export/Import: one file for every subject. Old single-subject files from the separate sites still load.
+function wireBackup($,live,onLoad){ // live(): {subject: current in-memory state} for the page's own subject
+  const all=()=>{const o={vce:1},l=live();for(const k in SUBJECTS)o[k]=l[k]||loadSubj(k);return o};
+  let dl=null;try{window.claude?.use?.('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+  const msg=t=>{$('#msg').textContent=t};
+  $('#exp').addEventListener('click',async()=>{const j=JSON.stringify(all(),null,1);$('#io').hidden=false;$('#io').open=true;$('#iotext').value=j;
+   msg('Progress text for every subject is below: copy it somewhere safe, or paste it back later with Load.');
+   if(dl){try{await dl.save({filename:'vce-maths-progress.json',data:j});msg('Progress file saved.')}catch(e){}}
+   else{const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='vce-maths-progress.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}});
+  $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#iotext').value);msg('Copied.')}catch(e){$('#iotext').select();msg('Select the text and copy it manually.')}});
+  const load=txt=>{let o;try{o=JSON.parse(txt);if(typeof o!=='object'||!o)throw 0}catch(e){msg('That file is not a valid progress file.');return}
+   const got={};
+   if(o.vce){for(const k in SUBJECTS)if(o[k])got[k]=clean(k,o[k])}
+   else if(o.done){ // an old file from one of the separate sites: only Methods files carry v:2
+     // the old sites were Specialist 1&2 and Methods only, so on the Specialist 3&4 page an old file is a Specialist 1&2 one
+     const pg=document.body.dataset.subj,k=o.v===2?'methods':pg==='specialist34'?'specialist':pg;
+     if(!k){msg('This is a progress file from one of the old separate sites. Open that subject\'s page and import it there.');return}
+     got[k]=clean(k,o)}
+   if(!Object.keys(got).length){msg('That file is not a valid progress file.');return}
+   // Merge into what's saved: ticks and flags from both are kept, and a lesson rated in both keeps its current rating.
+   // Nothing is lost unless you then press "Replace with the file instead".
+   const now={...Object.fromEntries(Object.keys(got).map(k=>[k,loadSubj(k)])),...live()},merged={};let added=0,lost=0;
+   for(const k in got){const a=now[k]||clean(k,{}),b=got[k],r=clean(k,JSON.parse(JSON.stringify(a)));
+    for(const f of['done','wrong','redo']){for(const id in b[f])if(!(id in r[f])){r[f][id]=b[f][id];added++}for(const id in a[f])if(!(id in b[f]))lost++}
+    const rt={...(b.rate||{}),...(a.rate||{})};if(Object.keys(rt).length)r.rate=rt;
+    for(const d in a.rate||{})if(b.rate?.[d]!==a.rate[d])lost++;
+    // notes: a lesson with a note in both keeps the current one
+    const nt={...(b.notes||{}),...(a.notes||{})};if(Object.keys(nt).length)r.notes=nt;
+    for(const d in a.notes||{})if(b.notes?.[d]?.t!==a.notes[d].t)lost++;
+    merged[k]=r}
+   for(const k in merged)saveSubj(k,merged[k]);onLoad(merged);
+   const names=Object.keys(got).map(k=>SUBJECTS[k].name).join(' and ');
+   msg('Progress loaded for '+names+': '+added+' tick'+(added===1?'':'s')+' added, nothing removed.'+(lost?' Your current progress has '+lost+' tick, rating or note'+(lost===1?'':'s')+' the file doesn\'t, so it was merged rather than replaced.':''));
+   const rep=$('#replace');if(rep){rep.hidden=!lost;rep.onclick=()=>{
+    for(const k in got)saveSubj(k,got[k]);onLoad(got);rep.hidden=true;msg('Replaced: '+names+' progress is now exactly what the file holds.')}}};
+  $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
+  $('#load').addEventListener('click',()=>load($('#iotext').value));
+}
+
+// Offline support: register the service worker (sw.js) on http(s). When a newer version of the site has been
+// downloaded in the background, offer a reload instead of switching under the student mid-question.
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const offer=w=>{if(!w||document.getElementById('swnote'))return;const n=document.createElement('div');n.id='swnote';n.setAttribute('role','status');
+      n.innerHTML='<span>A new version of this site is ready.</span> <button type="button">Reload</button>';
+      n.querySelector('button').onclick=()=>{w.postMessage('skipWaiting')};document.body.appendChild(n)};
+    if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+    let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!done&&document.getElementById('swnote')){done=true;location.reload()}});
+  }).catch(()=>{});
+});
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const SUBJ='specialist34', UNIT='Ch', COURSE='Specialist Maths 3&amp;4';
+const TESTS=[]; // upcoming tests: {name, date, ch:[topics]}; the Revisit list puts their topics first
+let S=loadSubj(SUBJ);
+const save=()=>{if(!saveSubj(SUBJ,S))$('#msg').textContent=STORE_MSG};
+const DAYS=DATA.days, N=DAYS.length;
+const TYPE={learn:'New content',review:UNIT==='Ch'?'Chapter review':'Part review',consol:'Redo flagged questions',revise:'Revision',exam:'Practice exam',extra:'Extra practice'};
+const KIND={drill:'Routine',worded:'Worded',mc:'Multiple choice',proof:'Proof',ext:'Extended response'};
+const qid=(d,i)=>DAYS[d-1].qs[i].id; // permanent per-question id: ticks survive moving a question to another lesson
+const qmin=q=>q.min||(q.kind==='drill'?4*Math.max(1,(q.parts||[]).length):q.kind==='mc'?4:10);
+const base={learn:20,review:10,consol:15,revise:10,exam:0,extra:10};
+const dayMin=d=>d.qs.length?base[d.type]+d.qs.reduce((a,q)=>a+qmin(q),0):d.est;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const topical=d=>d.type==='learn'||d.type==='review'||d.type==='extra';
+const label=d=>topical(d)?UNIT+' '+d.ch+' · '+DATA.chapters[d.ch]:d.type==='revise'?(UNIT==='Ch'?'Chapters ':'Parts ')+d.secs.join(', '):TYPE[d.type];
+let cur=0;
+
+function flagged(){ // every question marked "got wrong", from any lesson
+  const out=[];for(const d of DAYS)d.qs.forEach((q,i)=>{if(S.wrong[qid(d.d,i)])out.push([d,q,i])});return out;
+}
+function allQ(){const a=[];DAYS.forEach(d=>d.qs.forEach((q,i)=>a.push([d,qid(d.d,i)])));return a}
+const doneIn=d=>d.qs.filter((q,j)=>S.done[qid(d.d,j)]).length;
+const finished=d=>d.qs.length?doneIn(d)===d.qs.length:false;
+const nextLesson=()=>(DAYS.find(d=>d.qs.length&&!finished(d))||DAYS[0]).d;
+
+// lessons grouped by topic, in the order the topics first appear; redo, revision and exam lessons go last
+function groups(){
+  const g=new Map();
+  for(const d of DAYS){const k=topical(d)?String(d.ch):'mix';if(!g.has(k))g.set(k,[]);g.get(k).push(d)}
+  const mix=g.get('mix');g.delete('mix');const out=[...g.entries()];if(mix)out.push(['mix',mix]);return out;
+}
+const RATE=['','Shaky','Okay','Solid'];
+const rates=()=>S.rate||(S.rate={}); // ratings live in S.rate only once there is one
+function testFor(d){ // the soonest test still to come that covers this lesson's topic
+  const today=new Date().toISOString().slice(0,10);
+  return TESTS.filter(t=>t.date>=today&&topical(d)&&t.ch.includes(d.ch)).sort((a,b)=>a.date<b.date?-1:1)[0];
+}
+const testDate=t=>new Date(t.date+'T12:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+function revisitHTML(){ // lessons rated shaky, those whose test is soonest first
+  const sh=DAYS.filter(d=>rates()[d.d]===1).map(d=>[d,testFor(d)]);
+  if(!sh.length)return '';
+  sh.sort(([a,ta],[b,tb])=>ta&&tb?(ta.date<tb.date?-1:ta.date>tb.date?1:a.d-b.d):ta?-1:tb?1:a.d-b.d);
+  return '<section class="wkblk revisit"><div class="wkh"><h3>Revisit</h3><span>'+sh.length+' lesson'+(sh.length>1?'s':'')+' you rated shaky</span></div><div class="dl">'+
+    sh.map(([d,t])=>'<a class="day" href="#day-'+d.d+'"><b>Lesson '+d.d+'</b><span>'+esc(label(d))+'</span>'+(t?'<span class="t t-review">'+esc(t.name)+' · '+testDate(t)+'</span>':'')+'<small>Rate it again once it feels better</small></a>').join('')+
+    '</div></section>';
+}
+function rateHTML(d){
+  if(!d.qs.length)return '';
+  const r=rates()[d.d]||0;
+  return '<section class="block rate" aria-label="Rate this lesson"><h3>How did this lesson go?</h3><p class="meta">Rate it when you\'ve finished. Shaky lessons go on the Revisit list at the top of All lessons.</p><div class="ctl" role="group" aria-label="Rating">'+
+    [1,2,3].map(v=>'<button data-rate="'+v+'" aria-pressed="'+(r===v)+'"'+(r===v?' class="pri"':'')+'>'+v+' · '+RATE[v]+'</button>').join('')+'</div></section>';
+}
+function renderList(){
+  const nl=nextLesson();
+  $('#list').innerHTML=revisitHTML()+groups().map(([k,ds])=>{
+    const qs=ds.flatMap(d=>d.qs.map((q,j)=>qid(d.d,j)));const done=qs.filter(id=>S.done[id]).length;
+    const title=k==='mix'?'Redo, revision and practice exams':UNIT+' '+k+' · '+DATA.chapters[k];
+    return '<section class="wkblk"><div class="wkh"><h3>'+esc(title)+'</h3><span>'+ds.length+' lessons</span><span>'+done+'/'+qs.length+' done</span></div><div class="bar"><i style="width:'+(qs.length?100*done/qs.length:0)+'%"></i></div><div class="dl">'+
+      ds.map(d=>{const k=doneIn(d),fin=finished(d);
+        return '<a class="day'+(fin?' fin':'')+'" href="#day-'+d.d+'"'+(d.d===nl?' aria-current="date"':'')+'><b>Lesson '+d.d+(d.d===nl?' · up next':'')+'</b><span class="t t-'+d.type+'">'+TYPE[d.type]+'</span><span>'+esc(label(d))+'</span><small>'+dayMin(d)+' min · '+(d.type==='consol'?flagged().length+' flagged · ':'')+k+'/'+d.qs.length+' done</small></a>'}).join('')+
+      '</div></section>'}).join('');
+}
+
+function qHTML(d,q,i,redoOf){
+  const id=redoOf||qid(d.d,i);
+  const parts=q.parts?'<ol class="parts">'+q.parts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+  const opts=q.opts?'<ol class="parts opts">'+q.opts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+  const ctl=redoOf?'<label class="chk"><input type="checkbox" data-k="redo" data-id="'+id+'"'+(S.redo[id]?' checked':'')+'> Redone</label>'
+   :'<label class="chk"><input type="checkbox" data-k="done" data-id="'+id+'"'+(S.done[id]?' checked':'')+'> Done</label><label class="chk wr"><input type="checkbox" data-k="wrong" data-id="'+id+'"'+(S.wrong[id]?' checked':'')+'> Got wrong / redo</label>';
+  const num=redoOf?'Lesson '+d.d+' Q'+(i+1):'Q'+(i+1);
+  return '<article class="q'+(!redoOf&&S.wrong[id]?' flag':'')+'"><div class="qh"><span class="n">'+num+'</span><span class="tag">'+esc(q.sec)+'</span><span class="tag">'+KIND[q.kind]+'</span><span class="tag '+(q.tech==='CAS'?'cas':'tf')+'">'+(q.tech==='CAS'?'CAS-active':'Technology-free')+'</span><span class="tag">'+qmin(q)+' min</span></div>'+
+   '<div>'+q.q+'</div>'+parts+opts+'<div class="acts">'+ctl+'<button data-sol="'+id+(redoOf?'r':'')+'" aria-expanded="false">Show answer</button></div><div class="sol" id="s-'+id+(redoOf?'r':'')+'" hidden>'+q.s+'</div></article>';
+}
+
+function dayQs(d){return (d.type==='consol'?flagged().map(([dd,q,i])=>[dd,q,i,qid(dd.d,i)]):[]).concat(d.qs.map((q,i)=>[d,q,i]))}
+const link=(href,t,c)=>'<a'+(c?' class="'+c+'"':'')+' href="'+href+'">'+t+'</a>';
+const btn=(n,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-qn="'+n+'">'+t+'</button>';
+function scHTML(d){ // quick self-check at the end of a lesson: not ticked or counted, answers behind a button
+  if(!d.sc||!d.sc.length)return '';
+  return '<section class="sc" aria-label="Quick self-check"><h3>Quick self-check</h3><p class="meta">Three short questions on this lesson, about 5 minutes. Not counted in your progress.</p>'+
+    d.sc.map((c,i)=>{const id='sc'+d.d+'-'+(i+1);return '<div class="scq"><p><b>'+(i+1)+'.</b> '+c.q+'</p><button data-sol="'+id+'" aria-expanded="false">Show answer</button><div class="sol" id="s-'+id+'" hidden>'+c.a+'</div></div>'}).join('')+'</section>';
+}
+function qBox(d,qn){ // one question at a time; Previous/Next swap it in place
+  const qs=dayQs(d);if(!qs.length)return '<p class="empty">'+(d.type==='consol'?'Nothing flagged yet. Questions you mark "Got wrong / redo" in any lesson show up here.':'No questions in this lesson.')+'</p>'+scHTML(d);
+  qn=Math.min(qs.length,Math.max(1,qn));const [dd,q,i,redo]=qs[qn-1];
+  return '<h3>Question '+qn+' of '+qs.length+'</h3>'+(redo?'<p class="meta">Flagged redo from Lesson '+dd.d+'</p>':'')+qHTML(dd,q,i,redo)+(qn===qs.length?scHTML(d):'')+
+    '<nav class="dnav bot" aria-label="Question navigation"><span>'+(qn>1?btn(qn-1,'← Previous'):'')+'</span><span>'+(qn<qs.length?btn(qn+1,'Next →','pri'):link('#continue','Finished: next lesson','back'))+'</span></nav>';
+}
+function lessonHead(d){
+  return '<div class="meta"><span class="t-'+d.type+'"><b>'+TYPE[d.type]+'</b></span><span>'+esc(label(d))+'</span>'+(d.type==='learn'?'<span>Sections '+d.secs.map(s=>esc(s+' '+DATA.sections[s])).join('; ')+'</span>':'')+'<span><b>'+dayMin(d)+' min</b> estimated</span></div>';
+}
+/* ===== Interactive tools on some lessons (plain SVG, no library). TOOLS[subject][chapter] = {title, html(), update(box)} ===== */
+const cx={ // complex numbers as [re, im]
+  parse(t){t=String(t).replace(/\s+/g,'').replace(/[jJ]/g,'i').replace(/−/g,'-');if(!t)return null;
+    const m=t.match(/^([+-]?(?:\d+\.?\d*|\.\d+))?(?:([+-])((?:\d+\.?\d*|\.\d+)?)i)?$/)||t.match(/^()([+-]?)((?:\d+\.?\d*|\.\d+)?)i$/);
+    if(!m||(!m[1]&&m[2]===undefined))return null;const re=m[1]?+m[1]:0;const im=m[2]===undefined?0:(m[2]==='-'?-1:1)*(m[3]===''||m[3]===undefined?1:+m[3]);
+    return Number.isFinite(re)&&Number.isFinite(im)?[re,im]:null},
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],conj:a=>[a[0],-a[1]],
+  mod:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1]+0,a[0]+0), // +0 turns −0 into 0, so Arg(−1) is π, not −π
+};
+const num=x=>{const r=Math.round(x*1000)/1000;return r===0?'0':String(r).replace('-','−')};
+const cstr=a=>{const [r,i]=a.map(v=>Math.round(v*1000)/1000);if(!i)return num(r);const im=(Math.abs(i)===1?'':num(Math.abs(i)))+'i';return r?num(r)+(i<0?' − ':' + ')+im:(i<0?'−':'')+im};
+const argstr=a=>{if(!cx.mod(a))return 'undefined';const t=cx.arg(a),k=t/Math.PI*12,kr=Math.round(k);const frac=Math.abs(k-kr)<1e-9?(()=>{const g=(x,y)=>y?g(y,x%y):x,n=Math.abs(kr),d=g(n,12)||12;const p=n/d,q=12/d;return kr===0?'0':(kr<0?'−':'')+(p===1?'':p)+'π'+(q===1?'':'/'+q)})():null;
+  if(frac==='0')return '0';return (frac?frac+' ≈ ':'')+num(t)+' rad ('+num(t*180/Math.PI)+'°)'};
+/* f and f′: a small safe expression language (numbers, x, e, π, + − × ÷ ^, sin cos tan exp ln log sqrt), its derivative and a printer.
+   Nodes: ['n',v] ['x'] ['+',a,b] ['-',a,b] ['*',a,b] ['/',a,b] ['^',a,b] ['neg',a] ['f',name,a]. No eval, no library. */
+const fx={
+  FN:{sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,ln:Math.log,log:Math.log,sqrt:Math.sqrt},
+  parse(src){
+    const s=String(src).toLowerCase().replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/\s+/g,''),T=[];
+    for(let i=0;i<s.length;){const r=s.slice(i);let m;
+      if((m=r.match(/^(\d+\.?\d*|\.\d+)/)))T.push(['n',+m[1]]);
+      else if((m=r.match(/^(sqrt|sin|cos|tan|exp|ln|log|pi|e|x)/)))T.push(m[1]==='pi'?['n',Math.PI,'π']:m[1]==='e'?['n',Math.E,'e']:m[1]==='x'?['x']:['fn',m[1]]);
+      else if('+-*/^()'.includes(r[0]))T.push([r[0]]),m=[r[0]];
+      else throw new Error('I can’t read “'+r[0]+'”. Use x, numbers, e, π, + − × ÷ ^, brackets and sin, cos, tan, exp, ln, sqrt.');
+      i+=m[0].length}
+    let p=0;const peek=()=>T[p]&&T[p][0],eat=k=>{if(peek()!==k)throw new Error(k===')'?'A bracket isn’t closed.':'Something is missing near the end.');p++};
+    const starts=()=>['n','x','fn','('].includes(peek());
+    const atom=()=>{const t=T[p];if(!t)throw new Error('The rule ends too soon.');
+      if(t[0]==='n'||t[0]==='x'){p++;return t[0]==='x'?['x']:['n',t[1],t[2]]}
+      if(t[0]==='fn'){p++;if(peek()!=='(')throw new Error(t[1]+' needs brackets, like '+t[1]+'(x).');p++;const a=expr();eat(')');return ['f',t[1]==='log'?'ln':t[1],a]}
+      if(t[0]==='('){p++;const a=expr();eat(')');return a}
+      throw new Error('Something is missing before “'+t[0]+'”.')};
+    const power=()=>{const b=atom();if(peek()==='^'){p++;return ['^',b,unary()]}return b};
+    const unary=()=>{if(peek()==='-'){p++;return ['neg',unary()]}if(peek()==='+'){p++;return unary()}return power()};
+    const term=()=>{let a=unary();for(;;){if(peek()==='*'||peek()==='/'){const o=T[p++][0];a=[o,a,unary()]}else if(starts())a=['*',a,power()];else return a}};
+    const expr=()=>{let a=term();while(peek()==='+'||peek()==='-'){const o=T[p++][0];a=[o,a,term()]}return a};
+    if(!T.length)throw new Error('Type a rule for f(x).');
+    const a=expr();if(p<T.length)throw new Error('There’s an extra “'+T[p][0]+'”.');return a},
+  ev(a,x){switch(a[0]){case 'n':return a[1];case 'x':return x;case 'neg':return -fx.ev(a[1],x);case 'f':return fx.FN[a[1]](fx.ev(a[2],x));
+    case '+':return fx.ev(a[1],x)+fx.ev(a[2],x);case '-':return fx.ev(a[1],x)-fx.ev(a[2],x);case '*':return fx.ev(a[1],x)*fx.ev(a[2],x);
+    case '/':return fx.ev(a[1],x)/fx.ev(a[2],x);case '^':{const b=fx.ev(a[1],x),c=fx.ev(a[2],x);return b<0&&Math.abs(c-Math.round(c))>1e-12?(()=>{const q=1/c;return Math.abs(q-Math.round(q))<1e-9&&Math.round(q)%2?-Math.pow(-b,c):NaN})():Math.pow(b,c)}}},
+  hasX:a=>a[0]==='x'||(a[0]!=='n'&&a.slice(1).some(k=>Array.isArray(k)&&fx.hasX(k))),
+  // build with light simplification, so derivatives print readably
+  N:v=>['n',v],isN:(a,v)=>a[0]==='n'&&(v===undefined||a[1]===v),
+  add(a,b){if(fx.isN(a,0))return b;if(fx.isN(b,0))return a;if(fx.isN(a)&&fx.isN(b)&&!a[2]&&!b[2])return fx.N(a[1]+b[1]);if(b[0]==='neg')return fx.sub(a,b[1]);return ['+',a,b]},
+  sub(a,b){if(fx.isN(b,0))return a;if(fx.isN(a,0))return fx.neg(b);if(fx.isN(a)&&fx.isN(b)&&!a[2]&&!b[2])return fx.N(a[1]-b[1]);if(b[0]==='neg')return fx.add(a,b[1]);return ['-',a,b]},
+  neg(a){if(a[0]==='neg')return a[1];if(fx.isN(a)&&!a[2])return fx.N(-a[1]);if(a[0]==='*'&&fx.isN(a[1])&&!a[1][2])return fx.mul(fx.N(-a[1][1]),a[2]);return ['neg',a]},
+  mul(a,b){if(fx.isN(a,0)||fx.isN(b,0))return fx.N(0);if(fx.isN(a,1))return b;if(fx.isN(b,1))return a;if(fx.isN(a,-1))return fx.neg(b);if(fx.isN(b,-1))return fx.neg(a);
+    if(a[0]==='neg')return fx.neg(fx.mul(a[1],b));if(b[0]==='neg')return fx.neg(fx.mul(a,b[1]));
+    if(fx.isN(a)&&fx.isN(b)&&!a[2]&&!b[2])return fx.N(a[1]*b[1]);if(fx.isN(b)&&!fx.isN(a))return fx.mul(b,a);
+    if(fx.isN(a)&&!a[2]&&b[0]==='*'&&fx.isN(b[1])&&!b[1][2])return fx.mul(fx.N(a[1]*b[1][1]),b[2]);
+    if(b[0]==='/'&&fx.isN(b[1],1))return fx.div(a,b[2]);if(a[0]==='/'&&fx.isN(a[1],1))return fx.div(b,a[2]);
+    if(fx.same(a,b))return fx.pow(a,fx.N(2));return ['*',a,b]},
+  same:(a,b)=>JSON.stringify(a)===JSON.stringify(b),
+  div(a,b){if(fx.isN(a,0))return fx.N(0);if(fx.isN(b,1))return a;if(fx.same(a,b))return fx.N(1);return ['/',a,b]},
+  pow(a,b){if(fx.isN(b,0))return fx.N(1);if(fx.isN(b,1))return a;return ['^',a,b]},
+  d(a){const D=fx.d,M=fx.mul;switch(a[0]){case 'n':return fx.N(0);case 'x':return fx.N(1);case 'neg':return fx.neg(D(a[1]));
+    case '+':return fx.add(D(a[1]),D(a[2]));case '-':return fx.sub(D(a[1]),D(a[2]));
+    case '*':return fx.add(M(D(a[1]),a[2]),M(a[1],D(a[2])));
+    case '/':return fx.isN(a[2])?fx.div(D(a[1]),a[2]):fx.div(fx.sub(M(D(a[1]),a[2]),M(a[1],D(a[2]))),fx.pow(a[2],fx.N(2)));
+    case '^':{const [,b,c]=a;if(!fx.hasX(c))return fx.isN(c)&&!c[2]?M(M(c,fx.pow(b,fx.N(c[1]-1))),D(b)):M(M(c,fx.pow(b,fx.sub(c,fx.N(1)))),D(b));
+      if(!fx.hasX(b))return M(M(a,fx.isN(b,Math.E)&&b[2]?fx.N(1):['f','ln',b]),D(c));
+      return M(a,fx.add(M(D(c),['f','ln',b]),fx.div(M(c,D(b)),b)))}
+    case 'f':{const u=a[2],du=D(u),g={sin:['f','cos',u],cos:fx.neg(['f','sin',u]),tan:fx.div(fx.N(1),fx.pow(['f','cos',u],fx.N(2))),exp:['f','exp',u],
+      ln:fx.div(fx.N(1),u),sqrt:fx.div(fx.N(1),M(fx.N(2),['f','sqrt',u]))}[a[1]];
+      return M(du,g)}}},
+  // printer: P = precedence of the context (1 sum, 2 product, 3 power base / unary)
+  str(a,P=0){const S=fx.str,w=(s,q)=>q?'('+s+')':s;switch(a[0]){
+    case 'n':return a[2]||(Number.isInteger(a[1])?String(a[1]):String(+a[1].toFixed(4))).replace('-','−');
+    case 'x':return 'x';case 'neg':return w('−'+S(a[1],2),P>=2);
+    case '+':return w(S(a[1],1)+' + '+S(a[2],1),P>1);case '-':return w(S(a[1],1)+' − '+S(a[2],2),P>1);
+    case '*':{const l=S(a[1],2),r=S(a[2],2);return w(l+(/^−?[0-9.]+$/.test(l)&&/^[a-zA-Zπ(]/.test(r)||/^\(/.test(r)&&/\)$/.test(l)?'':' × ')+r,P>2)}
+    case '/':return w(S(a[1],2)+'/'+S(a[2],3),P>2);
+    case '^':return a[1][0]==='n'&&a[1][2]==='e'?'e^'+(a[2][0]==='n'||a[2][0]==='x'?S(a[2],3):'('+S(a[2])+')'):w(S(a[1],3)+'^'+(a[2][0]==='n'&&a[2][1]>=0||a[2][0]==='x'?S(a[2],3):'('+S(a[2])+')'),P>3);
+    case 'f':return a[1]+'('+S(a[2])+')'}},
+  // stationary points of f on [lo,hi]: sign changes of f′, plus touching zeros (stationary points of inflection)
+  stationary(f,df,lo,hi){const n=1200,h=(hi-lo)/n,xs=[],ys=[];for(let i=0;i<=n;i++){xs.push(lo+i*h);ys.push(fx.ev(df,lo+i*h))}
+    const out=[],big=Math.max(1e-9,...ys.filter(Number.isFinite).map(Math.abs)),add=x=>{if(Number.isFinite(fx.ev(f,x))&&!out.some(o=>Math.abs(o-x)<h*1.5))out.push(x)};
+    for(let i=0;i<n;i++){const a=ys[i],b=ys[i+1];if(!Number.isFinite(a)||!Number.isFinite(b))continue;
+      if(a===0)add(xs[i]);else if(a*b<0){let l=xs[i],r=xs[i+1],fl=a;for(let k=0;k<60;k++){const m=(l+r)/2,fm=fx.ev(df,m);if(fm*fl<=0)r=m;else{l=m;fl=fm}}
+        if(Math.abs(fx.ev(df,(l+r)/2))<1e-6*big)add((l+r)/2)}}
+    for(let i=1;i<n;i++){const a=Math.abs(ys[i-1]),b=Math.abs(ys[i]),c=Math.abs(ys[i+1]);if(b<=a&&b<=c&&b<1e-3*big){let l=xs[i-1],r=xs[i+1];
+      for(let k=0;k<80;k++){const m1=l+(r-l)/3,m2=r-(r-l)/3;if(Math.abs(fx.ev(df,m1))<Math.abs(fx.ev(df,m2)))r=m2;else l=m1}const m=(l+r)/2;if(Math.abs(fx.ev(df,m))<1e-7*big)add(m)}}
+    return out.sort((a,b)=>a-b).map(x=>{const e=Math.max(1e-4,h/4),L=fx.ev(df,x-e),R=fx.ev(df,x+e),s=v=>Math.abs(v)<1e-12?0:Math.sign(v);
+      const kind=s(L)<0&&s(R)>0?'local minimum':s(L)>0&&s(R)<0?'local maximum':'stationary point of inflection';return {x,y:fx.ev(f,x),kind}})}
+};
+const TOOLS={specialist:{18:{title:'Argand diagram',
+  html:()=>'<p>Type two complex numbers such as <b>3+2i</b>, <b>-1-i</b> or <b>2i</b>. The diagram and the table update as you type.</p>'+
+    '<div class="ctl"><label>z = <input id="az" value="3+2i" inputmode="text" autocomplete="off" spellcheck="false" size="10"></label><label>w = <input id="aw" value="1-2i" inputmode="text" autocomplete="off" spellcheck="false" size="10"></label></div>'+
+    '<div id="aout" aria-live="polite"></div>',
+  update(){const z=cx.parse($('#az').value),w=cx.parse($('#aw').value),o=$('#aout');
+    if(!z||!w){o.innerHTML='<p class="msg">Write each number as a + bi, for example 3-2i, 4 or -i.</p>';return}
+    const pts=[['z',z,'#1f4fa3'],['w',w,'#c2410c'],['z + w',cx.add(z,w),'#15803d'],['zw',cx.mul(z,w),'#7c3aed'],['z̄',cx.conj(z),'#64748b']];
+    const R=Math.max(1,...pts.map(([,p])=>Math.max(Math.abs(p[0]),Math.abs(p[1]))))*1.15,S=300,c=S/2,k=c/R,X=v=>c+v*k,Y=v=>c-v*k;
+    const step=R>12?Math.ceil(R/6):R>6?2:1;let g='';for(let v=-Math.floor(R/step)*step;v<=R;v+=step)if(v)g+='<line x1="'+X(v)+'" y1="0" x2="'+X(v)+'" y2="'+S+'" class="gr"/><line x1="0" y1="'+Y(v)+'" x2="'+S+'" y2="'+Y(v)+'" class="gr"/>';
+    const svg='<svg viewBox="0 0 '+S+' '+S+'" class="argand" role="img" aria-label="Argand diagram of the five numbers listed in the table">'+g+
+      '<line x1="0" y1="'+c+'" x2="'+S+'" y2="'+c+'" class="ax"/><line x1="'+c+'" y1="0" x2="'+c+'" y2="'+S+'" class="ax"/><text x="'+(S-4)+'" y="'+(c-6)+'" text-anchor="end">Re</text><text x="'+(c+6)+'" y="14">Im</text>'+
+      pts.map(([n,p,col])=>'<line x1="'+c+'" y1="'+c+'" x2="'+X(p[0])+'" y2="'+Y(p[1])+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+col+'"/><text x="'+(p[0]>R*0.4?X(p[0])-7:X(p[0])+7)+'" y="'+(Y(p[1])-7)+'" fill="'+col+'" text-anchor="'+(p[0]>R*0.4?'end':'start')+'">'+n+'</text>').join('')+'</svg>';
+    o.innerHTML=svg+'<table class="tt"><thead><tr><th scope="col"></th><th scope="col">a + bi</th><th scope="col">Modulus</th><th scope="col">Argument</th></tr></thead><tbody>'+
+      pts.map(([n,p,col])=>'<tr><th scope="row" title="'+(n==='z̄'?'conjugate of z':n)+'"><span class="dot" style="background:'+col+'"></span>'+n+'</th><td>'+cstr(p)+'</td><td>'+num(cx.mod(p))+'</td><td>'+argstr(p)+'</td></tr>').join('')+'</tbody></table><p class="meta">z̄ is the conjugate of z. Arguments are principal values, in (−π, π].</p>'}},
+ 20:{title:'Matrix transformation',
+  html:()=>'<p>Enter a 2 × 2 matrix. The blue unit square and the orange F shape are drawn before (faint) and after the transformation.</p>'+
+    '<div class="mgrid" role="group" aria-label="Matrix entries"><span class="br">[</span><input id="ma" value="2" aria-label="row 1, column 1"><input id="mb" value="1" aria-label="row 1, column 2"><input id="mc" value="0" aria-label="row 2, column 1"><input id="md" value="1" aria-label="row 2, column 2"><span class="br">]</span></div>'+
+    '<div class="ctl">'+[['Rotate 90°','0,-1,1,0'],['Reflect in y = x','0,1,1,0'],['Dilate ×2 from y-axis','2,0,0,1'],['Shear x by 1','1,1,0,1'],['Identity','1,0,0,1']].map(([t,v])=>'<button data-mx="'+v+'">'+t+'</button>').join('')+'</div>'+
+    '<div id="mout" aria-live="polite"></div>',
+  update(){const v=['ma','mb','mc','md'].map(i=>$('#'+i).value.trim()),o=$('#mout');
+    const f=v.map(t=>{if(!/^[+-−]?(\d+\.?\d*|\.\d+)(\/\d+)?$/.test(t))return NaN;const [p,q]=t.replace('−','-').split('/');return +p/(q?+q:1)});
+    if(f.some(x=>!Number.isFinite(x))){o.innerHTML='<p class="msg">Each entry must be a number, like 2, -0.5 or 1/2.</p>';return}
+    const [a,b,c,d]=f,T=([x,y])=>[a*x+b*y,c*x+d*y],det=a*d-b*c;
+    const sq=[[0,0],[1,0],[1,1],[0,1]],F=[[0,0],[0,2],[1.2,2],[1.2,1.7],[0.3,1.7],[0.3,1.2],[0.9,1.2],[0.9,0.9],[0.3,0.9],[0.3,0]];
+    const all=[...sq,...F,...sq.map(T),...F.map(T)],R=Math.max(2,...all.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))))*1.12,S=300,h=S/2,k=h/R,X=x=>h+x*k,Y=y=>h-y*k;
+    const poly=(ps,cls)=>'<polygon points="'+ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" class="'+cls+'"/>';
+    const step=R>10?Math.ceil(R/5):1;let g='';for(let t=-Math.floor(R/step)*step;t<=R;t+=step)if(t)g+='<line x1="'+X(t)+'" y1="0" x2="'+X(t)+'" y2="'+S+'" class="gr"/><line x1="0" y1="'+Y(t)+'" x2="'+S+'" y2="'+Y(t)+'" class="gr"/>';
+    const svg='<svg viewBox="0 0 '+S+' '+S+'" class="argand" role="img" aria-label="The unit square and an F shape before and after the transformation; the corner coordinates are in the table">'+g+
+      '<line x1="0" y1="'+h+'" x2="'+S+'" y2="'+h+'" class="ax"/><line x1="'+h+'" y1="0" x2="'+h+'" y2="'+S+'" class="ax"/><text x="'+(S-4)+'" y="'+(h-6)+'" text-anchor="end">x</text><text x="'+(h+6)+'" y="14">y</text>'+
+      poly(sq,'sq0')+poly(F,'f0')+poly(sq.map(T),'sq1')+poly(F.map(T),'f1')+'</svg>';
+    const pt=p=>'('+num(p[0])+', '+num(p[1])+')';
+    const what=det===0?'The determinant is 0: the plane is squashed onto a line (or a point), so the square has no area and the matrix has no inverse.':
+      'The determinant is '+num(det)+', so every area is multiplied by '+num(Math.abs(det))+(det<0?'. It is negative, so orientation is reversed: the F is flipped.':'. It is positive, so the F is not flipped.');
+    o.innerHTML=svg+'<p><b>det = ad − bc = '+num(a)+' × '+num(d)+' − '+num(b)+' × '+num(c)+' = '+num(det)+'</b></p><p>'+what+'</p>'+
+      '<table class="tt"><thead><tr><th scope="col">Unit square corner</th><th scope="col">Image</th></tr></thead><tbody>'+sq.map(p=>'<tr><td>'+pt(p)+'</td><td>'+pt(T(p))+'</td></tr>').join('')+'</tbody></table>'+
+      '<p class="meta">Area of the image of the unit square: |det| = '+num(Math.abs(det))+'.</p>'}}}};
+const GRAPH={title:'Graph of f and f′',
+  html:()=>'<p>Type a rule for f(x), for example <b>x^3 - 3x</b>, <b>x e^(-x)</b>, <b>sin(2x)</b> or <b>ln(x^2+1)</b>. The page finds f′(x), draws both graphs and lists the stationary points.</p>'+
+    '<div class="ctl"><label>f(x) = <input id="gf" value="x^3 - 3x" autocomplete="off" spellcheck="false" autocapitalize="off" style="width:13em"></label></div>'+
+    '<div class="ctl"><label>x from <input id="gx0" value="-3" inputmode="decimal" style="width:5em"></label><label>to <input id="gx1" value="3" inputmode="decimal" style="width:5em"></label></div>'+
+    '<div class="ctl">'+[['x^3 - 3x','-3,3'],['x^4 - 4x^3','-2,5'],['x e^(-x)','-1,6'],['sin(x) + cos(x)','-4,4'],['ln(x^2 + 1)','-4,4'],['(x+1)/(x-2)','-4,6']].map(([f,r])=>'<button data-gf="'+f+'" data-gr="'+r+'">'+f+'</button>').join('')+'</div>'+
+    '<div id="gout" aria-live="polite"></div>',
+  update(){const o=$('#gout');let f,df;
+    try{f=fx.parse($('#gf').value);df=fx.d(f)}catch(e){o.innerHTML='<p class="msg">'+esc(e.message)+'</p>';return}
+    const rd=v=>+String(v).trim().replace('−','-'),lo=rd($('#gx0').value),hi=rd($('#gx1').value);
+    if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){o.innerHTML='<p class="msg">Give an x interval with the first number smaller, like −3 to 3.</p>';return}
+    const n=400,xs=Array.from({length:n+1},(_,i)=>lo+(hi-lo)*i/n),F=xs.map(x=>fx.ev(f,x)),D=xs.map(x=>fx.ev(df,x));
+    const vals=[...F,...D].filter(Number.isFinite).sort((a,b)=>a-b);
+    if(!vals.length){o.innerHTML='<p class="msg">f isn’t defined anywhere on that interval. Try another one.</p>';return}
+    let y0=vals[Math.floor(vals.length*.03)],y1=vals[Math.ceil(vals.length*.97)-1];if(y1-y0<1e-9){y0-=1;y1+=1}const pad=(y1-y0)*.12;y0-=pad;y1+=pad;
+    const W=340,H=260,X=x=>(x-lo)/(hi-lo)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+    const path=V=>{let d='',on=false;V.forEach((v,i)=>{const ok=Number.isFinite(v)&&v>y0-(y1-y0)*3&&v<y1+(y1-y0)*3&&!(on&&Math.abs(v-V[i-1])>(y1-y0)*1.5);
+      if(ok){d+=(on?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1);on=true}else on=false});return d};
+    const sp=fx.stationary(f,df,lo,hi);
+    const ax=(lo<0&&hi>0?'<line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" class="ax"/>':'')+(y0<0&&y1>0?'<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" class="ax"/>':'');
+    const svg='<svg viewBox="0 0 '+W+' '+H+'" class="argand graph" role="img" aria-label="Graphs of f in blue and f′ in orange; the stationary points are listed below">'+ax+
+      '<path d="'+path(D)+'" class="gd"/><path d="'+path(F)+'" class="gfn"/>'+
+      sp.filter(p=>p.y>y0&&p.y<y1).map(p=>'<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="5" class="gsp"/><circle cx="'+X(p.x)+'" cy="'+Y(0)+'" r="3.5" class="gz"/>').join('')+
+      '<text x="'+(W-4)+'" y="'+(H-6)+'" text-anchor="end">y from '+num(y0)+' to '+num(y1)+'</text></svg>';
+    o.innerHTML='<p><span class="dot" style="background:#1f4fa3"></span><b>f(x) = '+esc(fx.str(f))+'</b><br><span class="dot" style="background:#c2410c"></span><b>f′(x) = '+esc(fx.str(df))+'</b></p>'+svg+
+      (sp.length?'<table class="tt"><thead><tr><th scope="col">Stationary point</th><th scope="col">Nature</th></tr></thead><tbody>'+sp.map(p=>'<tr><td>('+num(p.x)+', '+num(p.y)+')</td><td>'+p.kind+'</td></tr>').join('')+'</tbody></table>'+
+        '<p class="meta">Each one is where f′(x) = 0 (the orange curve crosses or touches the x-axis). Coordinates are rounded to 3 decimal places: solve f′(x) = 0 by hand for exact values.</p>'
+        :'<p>No stationary points between x = '+num(lo)+' and x = '+num(hi)+': f′(x) is never 0 there.</p>')}};
+TOOLS.methods={1:GRAPH,2:GRAPH,3:GRAPH,11:GRAPH}; // the differentiation parts
+const prob={ // binomial and normal probabilities, plain JS
+  binom(n,p){const lp=Math.log(p),lq=Math.log(1-p),L=[n*lq];for(let k=0;k<n;k++)L.push(L[k]+Math.log((n-k)/(k+1))+lp-lq);
+    return p===0?L.map((_,k)=>k===0?1:0):p===1?L.map((_,k)=>k===n?1:0):L.map(Math.exp)},
+  normPdf:(x,m,s)=>Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI)),
+  normBetween(a,b,m,s){const lo=Math.max(a,m-12*s),hi=Math.min(b,m+12*s);if(hi<=lo)return 0;const N=4000,h=(hi-lo)/N;let t=prob.normPdf(lo,m,s)+prob.normPdf(hi,m,s);
+    for(let i=1;i<N;i++)t+=(i%2?4:2)*prob.normPdf(lo+i*h,m,s);return Math.min(1,t*h/3)}, // Simpson's rule: error far below 4 decimal places
+};
+const DIST={title:'Binomial and normal probabilities',
+  html:()=>'<p>Choose a distribution and an interval. Leave an end blank for no limit. The shaded part of the graph is the probability.</p>'+
+    '<div class="ctl" role="radiogroup" aria-label="Distribution"><label class="chk"><input type="radio" name="dk" value="b" checked> Binomial</label><label class="chk"><input type="radio" name="dk" value="n"> Normal</label></div>'+
+    '<div class="ctl" id="dpb"><label>n = <input id="dn" value="20" inputmode="numeric" style="width:5em"></label><label>p = <input id="dp" value="0.3" inputmode="decimal" style="width:5em"></label></div>'+
+    '<div class="ctl" id="dpn" hidden><label>μ = <input id="dm" value="50" inputmode="decimal" style="width:5em"></label><label>σ = <input id="ds" value="10" inputmode="decimal" style="width:5em"></label></div>'+
+    '<div class="ctl"><label><input id="da" value="4" inputmode="decimal" style="width:5em" aria-label="lower end"></label><span id="drel">≤ X ≤</span><label><input id="db" value="8" inputmode="decimal" style="width:5em" aria-label="upper end"></label></div>'+
+    '<div id="dout" aria-live="polite"></div>',
+  update(){const o=$('#dout'),bin=$('input[name=dk]:checked').value==='b';$('#dpb').hidden=!bin;$('#dpn').hidden=bin;$('#drel').textContent=bin?'≤ X ≤':'< X <';
+    const rd=id=>{const v=$('#'+id).value.trim().replace('−','-');return v===''?null:+v},bad=m=>{o.innerHTML='<p class="msg">'+m+'</p>'};
+    let a=rd('da'),b=rd('db');if([a,b].some(v=>v!==null&&!Number.isFinite(v)))return bad('Each end must be a number, or blank for no limit.');
+    const W=340,H=200,f4=v=>v.toFixed(4);
+    if(bin){const n=rd('dn'),p=rd('dp');
+      if(!Number.isInteger(n)||n<1||n>1000)return bad('n must be a whole number from 1 to 1000.');if(p===null||!(p>=0&&p<=1))return bad('p must be between 0 and 1.');
+      a=a===null?0:Math.ceil(a);b=b===null?n:Math.floor(b);const P=prob.binom(n,p),pr=a>b?0:P.slice(Math.max(0,a),Math.min(n,b)+1).reduce((s,v)=>s+v,0);
+      const lo=Math.max(0,Math.floor(n*p-4.5*Math.sqrt(n*p*(1-p))-1)),hi=Math.min(n,Math.ceil(n*p+4.5*Math.sqrt(n*p*(1-p))+1)),top=Math.max(...P.slice(lo,hi+1)),bw=W/(hi-lo+1);
+      const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Bar chart of the binomial distribution, with the bars from '+a+' to '+b+' shaded">'+
+        P.slice(lo,hi+1).map((v,i)=>{const k=lo+i,h=v/top*(H-10);return '<rect x="'+(i*bw+bw*.1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+(bw*.8).toFixed(1)+'" height="'+h.toFixed(1)+'" class="'+(k>=a&&k<=b?'din':'dout')+'"/>'}).join('')+
+        '<line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/><text x="2" y="'+(H+15)+'">'+lo+'</text><text x="'+(W-2)+'" y="'+(H+15)+'" text-anchor="end">'+hi+'</text></svg>';
+      o.innerHTML='<p><b>X ~ Bi('+n+', '+num(p)+'):&nbsp; Pr('+a+' ≤ X ≤ '+b+') = '+f4(pr)+'</b></p>'+svg+
+        '<p>E(X) = np = '+num(n*p)+', &nbsp;sd(X) = √(np(1 − p)) = '+num(Math.sqrt(n*p*(1-p)))+'</p>'+
+        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>binomCdf('+n+','+num(p).replace('−','-')+','+a+','+b+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>binomialCDf('+a+','+b+','+n+','+num(p).replace('−','-')+')</code></td></tr></tbody></table>'+
+        '<p class="meta">For one value, Pr(X = k), use binomPdf(n, p, k). For "more than 4" use a lower end of 5: binomial counts are whole numbers.</p>'}
+    else{const m=rd('dm'),s=rd('ds');if(m===null||!Number.isFinite(m))return bad('μ must be a number.');if(!(s>0))return bad('σ must be a positive number.');
+      const A=a===null?-Infinity:a,B=b===null?Infinity:b,pr=A>=B?0:prob.normBetween(A,B,m,s),x0=m-4*s,x1=m+4*s,X=x=>(x-x0)/(x1-x0)*W,top=prob.normPdf(m,m,s),Y=y=>H-y/top*(H-10);
+      const pts=[];for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;pts.push([x,prob.normPdf(x,m,s)])}
+      const sh=pts.filter(([x])=>x>=A&&x<=B),cl=v=>Math.min(x1,Math.max(x0,v));
+      const area=A<B&&cl(A)<cl(B)?'<path class="din" d="M'+X(cl(A)).toFixed(1)+' '+H+' '+[[cl(A),prob.normPdf(cl(A),m,s)],...sh,[cl(B),prob.normPdf(cl(B),m,s)]].map(([x,y])=>'L'+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')+' L'+X(cl(B)).toFixed(1)+' '+H+'Z"/>':'';
+      const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Normal curve with the region from '+(a===null?'minus infinity':num(a))+' to '+(b===null?'infinity':num(b))+' shaded">'+area+
+        '<path class="gfn" d="'+pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')+'"/><line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/>'+
+        [-2,0,2].map(k=>'<text x="'+X(m+k*s)+'" y="'+(H+15)+'" text-anchor="middle">'+num(m+k*s)+'</text>').join('')+'</svg>';
+      const lim=v=>v===null?'':num(v).replace('−','-'),tl=a===null?'-∞':lim(a),tu=b===null?'∞':lim(b);
+      o.innerHTML='<p><b>X ~ N('+num(m)+', '+num(s)+'²):&nbsp; Pr('+(a===null&&b===null?'−∞ &lt; X &lt; ∞':a===null?'X &lt; '+num(b):b===null?'X &gt; '+num(a):num(a)+' &lt; X &lt; '+num(b))+') = '+f4(pr)+'</b></p>'+svg+
+        (a!==null&&b!==null?'<p>Standardised: Pr('+num((a-m)/s)+' &lt; Z &lt; '+num((b-m)/s)+')</p>':'')+
+        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>normCdf('+tl+','+tu+','+lim(m)+','+lim(s)+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>normCDf('+tl+','+tu+','+lim(s)+','+lim(m)+')</code></td></tr></tbody></table>'+
+        '<p class="meta">For a normal variable, &lt; and ≤ give the same probability. To go the other way (a value from a probability), use invNorm on the calculator.</p>'}}};
+TOOLS.methods[7]=TOOLS.methods[9]=TOOLS.methods[10]=DIST; // binomial, normal, sample proportions
+const toolFor=d=>topical(d)&&TOOLS[SUBJ]?.[d.ch];
+function toolHTML(d){const t=toolFor(d);return t?'<details class="block tool" id="tool"><summary><b>'+t.title+'</b>&nbsp;· interactive</summary><div id="toolbody">'+t.html()+'</div></details>':''}
+function renderDay(qn){ // the lesson screen: preview, then its questions one at a time
+  const d=DAYS[cur-1];
+  let h='<h2>Lesson '+d.d+'</h2>'+lessonHead(d);
+  let pv='<section class="block sum"><h3>What this lesson covers</h3><p class="focus">'+d.focus+'</p>'+(d.summary||'')+'</section>';
+  if(d.examples.length)pv+='<section class="block"><h3>Worked examples</h3>'+d.examples.map((e,i)=>'<div class="ex"><p><b>Example '+(i+1)+'.</b> '+e.q+'</p>'+e.s+'</div>').join('')+'</section>';
+  if(d.refs)pv+='<p class="refs">Extra practice in book: '+esc(d.refs)+'</p>';
+  if(!(qn>1))h+='<div id="preview">'+pv+'</div>'; // the preview shows once, on arrival; moving between questions removes it
+  h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
+  h+=toolHTML(d);
+  h+='<div id="ratebox">'+rateHTML(d)+'</div>';
+  h+=noteHTML(d);
+  h+='<nav class="dnav bot" aria-label="Lesson navigation">'+link('#days','← All lessons','back')+'<span><button id="pday">Print this lesson</button>'+(d.d>1?link('#day-'+(d.d-1),'← Lesson '+(d.d-1)):'')+(d.d<N?link('#day-'+(d.d+1),'Lesson '+(d.d+1)+' →'):'')+'</span></nav>';
+  $('#page').innerHTML=h;math($('#page'));if($('#tool'))toolFor(d).update();
+  if(qn)$('#qbox').scrollIntoView({block:'start'});
+}
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});scrollables(el)};
+// Display maths wider than the screen scrolls sideways: let keyboard and screen-reader users reach it too.
+const scrollables=el=>[el,...el.querySelectorAll('.katex-display,.sol,.rules dd')].forEach(k=>{if(!k.matches('.katex-display,.sol,.rules dd'))return;if(k.scrollWidth>k.clientWidth+1){k.tabIndex=0;if(k.tagName!=='DD'){k.setAttribute('role','region');k.setAttribute('aria-label','Wide maths, scroll sideways')}}});
+
+function buildPrint(){ // every question of the lesson on paper, with ruled working space; answers start on a new page
+  const d=DAYS[cur-1],qs=dayQs(d);
+  let h='<h2>'+esc(COURSE)+' · Lesson '+d.d+'</h2>'+lessonHead(d).replace(/<\/?span[^>]*>/g,' ');
+  h+='<section class="sum"><p class="focus">'+d.focus+'</p>'+(d.summary||'')+'</section>';
+  if(d.examples.length)h+='<h3>Worked examples</h3>'+d.examples.map((e,i)=>'<div class="ex"><p><b>Example '+(i+1)+'.</b> '+e.q+'</p>'+e.s+'</div>').join('');
+  if(d.refs)h+='<p class="refs">Extra practice in book: '+esc(d.refs)+'</p>';
+  const num=([dd,,i,r],n)=>'Q'+n+(r?' (redo of Lesson '+dd.d+' Q'+(i+1)+')':'');
+  if(qs.length){
+    h+='<h3>Questions</h3>'+qs.map((x,n)=>{const [,q]=x;
+      const parts=q.parts?'<ol class="parts">'+q.parts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+      const opts=q.opts?'<ol class="parts opts">'+q.opts.map(p=>'<li>'+p+'</li>').join('')+'</ol>':'';
+      const lines=q.kind==='mc'?2:Math.min(14,3+Math.round(qmin(q)*0.6));
+      return '<div class="pq"><div class="qh"><span class="n">'+num(x,n+1)+'</span><span class="tag">'+esc(q.sec)+'</span><span class="tag">'+KIND[q.kind]+'</span><span class="tag">'+(q.tech==='CAS'?'CAS-active':'Technology-free')+'</span><span class="tag">'+qmin(q)+' min</span></div><div>'+q.q+'</div>'+parts+opts+'<div class="work">'+'<i></i>'.repeat(lines)+'</div></div>'}).join('');
+    const sc=d.sc||[];
+    if(sc.length)h+='<h3>Quick self-check</h3>'+sc.map((c,i)=>'<div class="pq"><div class="qh"><span class="n">Self-check '+(i+1)+'</span></div><div>'+c.q+'</div><div class="work">'+'<i></i>'.repeat(3)+'</div></div>').join('');
+    h+='<section class="pans"><h3>Answers · Lesson '+d.d+'</h3>'+qs.map((x,n)=>'<div class="pa"><b>'+num(x,n+1)+'</b>'+x[1].s+'</div>').join('')+sc.map((c,i)=>'<div class="pa"><b>Self-check '+(i+1)+'</b><p>'+c.a+'</p></div>').join('')+'</section>';
+  }
+  $('#print').innerHTML=h;math($('#print'));document.body.classList.add('printing');
+}
+addEventListener('beforeprint',()=>{if(cur)buildPrint()});
+addEventListener('afterprint',()=>{document.body.classList.remove('printing');$('#print').innerHTML=''});
+
+function renderProgress(){
+  const a=allQ();const done=a.filter(([,id])=>S.done[id]).length;
+  const rn=redoIds().length;$('#redobtn').textContent='Redo pile ('+rn+')';
+  $('#ob').style.width=(a.length?100*done/a.length:0)+'%';$('#ot').textContent=done+' / '+a.length+' questions';
+  const bar=(name,q)=>{const k=q.filter(([,id])=>S.done[id]).length;return '<div><span>'+esc(name)+'</span><span>'+k+'/'+q.length+'</span><div class="bar"><i style="width:'+(q.length?100*k/q.length:0)+'%"></i></div></div>'};
+  $('#chs').innerHTML=groups().map(([k])=>k==='mix'?bar('Redo, revision and exams',a.filter(([d])=>!d.ch)):bar(UNIT+' '+k+' '+DATA.chapters[k],a.filter(([d])=>String(d.ch)===k))).join('');
+}
+
+// ----- practice sets and the redo pile -----
+const QBY={};DAYS.forEach(d=>d.qs.forEach((q,i)=>{QBY[q.id]=[d,q,i]}));
+const gname=k=>k==='mix'?'Revision and practice exams':UNIT+' '+k+' · '+DATA.chapters[k];
+const gkey=d=>topical(d)?String(d.ch):'mix';
+let PS=null; // current set: {kind:'practice'|'redo', ids:[...], n:index}
+try{PS=JSON.parse(sessionStorage.getItem('ps-'+SUBJ)||'null')}catch(e){}
+const keepPS=()=>{try{sessionStorage.setItem('ps-'+SUBJ,JSON.stringify(PS))}catch(e){}};
+const redoIds=()=>Object.keys(QBY).filter(id=>S.wrong[id]&&!S.redo[id]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function renderPracticeSetup(){
+  const opts=groups().map(([k,ds])=>{const n=ds.reduce((a,d)=>a+d.qs.length,0);return '<label class="chk"><input type="checkbox" name="pg" value="'+k+'" checked> '+esc(gname(k))+' <small>('+n+')</small></label>'}).join('');
+  $('#page').innerHTML='<h2>Practice set</h2><p class="focus">A random mix of questions from the topics you pick. Ticks here count towards your progress, and anything you mark wrong goes to the redo pile.</p>'+
+   '<fieldset class="pick"><legend>Topics</legend><div class="ctl"><button type="button" id="pall">All</button><button type="button" id="pnone">None</button></div><div class="pgs">'+opts+'</div></fieldset>'+
+   '<div class="ctl"><label for="pnum">Questions</label><select id="pnum"><option>5</option><option selected>10</option><option>20</option><option>40</option></select>'+
+   '<label for="ptech">Type</label><select id="ptech"><option value="">Any</option><option value="TF">Technology-free only</option><option value="CAS">CAS-active only</option></select>'+
+   '<label class="chk"><input type="checkbox" id="pnew" checked> Skip questions I\'ve done</label></div>'+
+   '<div class="ctl" style="margin-top:14px"><button class="pri" id="pgo">Start</button>'+link('#days','← All lessons','hbtn')+'</div><p class="msg" id="pmsg" role="status"></p>';
+}
+function startPractice(){
+  const ks=new Set([...document.querySelectorAll('input[name=pg]:checked')].map(c=>c.value));
+  const tech=$('#ptech').value,fresh=$('#pnew').checked,n=+$('#pnum').value;
+  let pool=Object.keys(QBY).filter(id=>{const [d,q]=QBY[id];return ks.has(gkey(d))&&(!tech||q.tech===tech)&&(!fresh||!S.done[id])});
+  if(!pool.length){$('#pmsg').textContent=ks.size?'No questions match. Untick "Skip questions I\'ve done" or pick more topics.':'Pick at least one topic.';return}
+  PS={kind:'practice',ids:shuffle(pool).slice(0,n),n:0};keepPS();location.hash='#set';
+}
+function setBox(){
+  const ids=PS.ids.filter(id=>QBY[id]);if(!ids.length)return '<p class="empty">'+(PS.kind==='redo'?'Your redo pile is empty. Questions you mark "Got wrong / redo" will show up here.':'This set is empty.')+'</p>';
+  const n=Math.min(ids.length-1,Math.max(0,PS.n)),id=ids[n],[d,q,i]=QBY[id],redo=PS.kind==='redo';
+  const pb=(k,t,c)=>'<button'+(c?' class="'+c+'"':'')+' data-pn="'+k+'">'+t+'</button>';
+  return '<h3>Question '+(n+1)+' of '+ids.length+'</h3><p class="meta">From '+link('#day-'+d.d,'Lesson '+d.d)+' · '+esc(label(d))+'</p>'+qHTML(d,q,i,redo?id:undefined)+
+   '<nav class="dnav bot" aria-label="Question navigation"><span>'+(n>0?pb(n-1,'← Previous'):'')+'</span><span>'+(n<ids.length-1?pb(n+1,'Next →','pri'):pb('end','Finish','pri'))+'</span></nav>';
+}
+function renderSet(){
+  if(!PS){location.replace('#practice');return}
+  const redo=PS.kind==='redo';
+  $('#page').innerHTML='<h2>'+(redo?'Redo pile':'Practice set')+'</h2>'+(redo?'<p class="focus">Try each one again without looking at the answer first. Tick Redone when you get it right; it then leaves the pile.</p>':'')+
+   '<section class="block qbox" id="qbox">'+setBox()+'</section><nav class="dnav bot">'+link('#days','← All lessons','back')+(redo?'':link('#practice','New practice set'))+'</nav>';
+  math($('#page'));
+}
+function renderSetEnd(){
+  const ids=PS.ids.filter(id=>QBY[id]),redo=PS.kind==='redo';
+  const done=ids.filter(id=>redo?S.redo[id]:S.done[id]).length,wrong=ids.filter(id=>S.wrong[id]&&!S.redo[id]).length;
+  $('#qbox').innerHTML='<h3>Set finished</h3><p class="focus">'+(redo?done+' of '+ids.length+' redone. '+redoIds().length+' left in the redo pile.':done+' of '+ids.length+' ticked done, '+wrong+' marked to redo.')+'</p>'+
+   '<div class="ctl">'+(redo?link('#redo','Go through the pile again','back'):link('#practice','Another practice set','back'))+(wrong&&!redo?link('#redo','Open the redo pile'):'')+'</div>';
+  $('#qbox').querySelectorAll('.ctl a').forEach(a=>a.classList.add('hbtn'));
+}
+const notes=()=>S.notes||(S.notes={}); // lesson notes live in S.notes only once there is one
+const when=ms=>ms?new Date(ms).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+function noteHTML(d){const n=(S.notes||{})[d.d];
+  return '<section class="block note" aria-label="Your notes"><h3><label for="notebox">Your notes on this lesson</label></h3><textarea id="notebox" data-d="'+d.d+'" rows="4" placeholder="Anything to remember: a trick, a mistake you keep making, a question for your teacher.">'+esc(n?n.t:'')+'</textarea><p class="meta" id="notesaved">'+(n?'Saved '+when(n.at):'Saved as you type, in this browser and in your Export file.')+'</p></section>'}
+function saveNote(el){ // el is the textarea; its lesson comes from the element, not from cur, which may have moved on
+  const d=+el.dataset.d,t=el.value,old=(S.notes||{})[d];if((old?old.t:'')===t)return;
+  if(t.trim())notes()[d]={t,at:Date.now()};else if(S.notes){delete S.notes[d];if(!Object.keys(S.notes).length)delete S.notes}
+  save();const m=$('#notesaved');if(m&&el.isConnected)m.textContent=t.trim()?'Saved '+when(Date.now()):'Note cleared.';notesCount()}
+const notesCount=()=>{const n=Object.keys(S.notes||{}).length;$('#notesbtn').textContent='My notes'+(n?' ('+n+')':'')};
+function renderNotes(){ // every lesson note, most recently edited first
+  const ns=Object.entries(S.notes||{}).map(([k,n])=>[DAYS[+k-1],n]).filter(([d])=>d).sort((a,b)=>b[1].at-a[1].at||a[0].d-b[0].d);
+  $('#page').innerHTML='<h2>My notes</h2><p class="meta">'+(ns.length?ns.length+' lesson'+(ns.length>1?'s':'')+' with notes, most recently edited first. Edit a note on its lesson.':'No notes yet. Every lesson has a notes box under its questions.')+'</p>'+
+    ns.map(([d,n])=>'<section class="block"><h3><a href="#day-'+d.d+'">Lesson '+d.d+'</a> · '+esc(label(d))+'</h3><p class="meta">Last edited '+when(n.at)+'</p><div class="notetext">'+esc(n.t)+'</div></section>').join('')+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
+function renderStats(){ // progress by topic: questions done and lesson ratings, as bars and as a table
+  const R=S.rate||{},rows=groups().map(([k,ds])=>{const ids=ds.flatMap(d=>d.qs.map((q,i)=>qid(d.d,i))),done=ids.filter(id=>S.done[id]).length,
+      wrong=ids.filter(id=>S.wrong[id]&&!S.redo[id]).length,rated=ds.filter(d=>R[d.d]).map(d=>R[d.d]),avg=rated.length?rated.reduce((a,b)=>a+b,0)/rated.length:0;
+    return {name:k==='mix'?'Revision and exams':UNIT+' '+k+' · '+DATA.chapters[k],k,done,n:ids.length,wrong,rated:rated.length,lessons:ds.filter(d=>d.qs.length).length,avg,first:ds[0].d}}).filter(r=>r.n);
+  const pc=r=>r.n?Math.round(100*r.done/r.n):0,conf=r=>r.rated?RATE[Math.round(r.avg)]+' ('+r.avg.toFixed(1)+' from '+r.rated+' rated)':'Not rated yet';
+  const W=320,bh=14,gap=34,svg='<svg viewBox="0 0 '+W+' '+(rows.length*gap+4)+'" class="argand stats" role="img" aria-label="Bar chart of the share of questions done in each '+UNIT.toLowerCase()+'; the same numbers are in the table below">'+
+    rows.map((r,i)=>{const y=i*gap+4;return '<text x="0" y="'+(y+10)+'">'+esc(r.name.length>38?r.name.slice(0,37)+'…':r.name)+'</text><rect x="0" y="'+(y+15)+'" width="'+W+'" height="'+bh+'" rx="4" class="sbg"/><rect x="0" y="'+(y+15)+'" width="'+(W*pc(r)/100).toFixed(1)+'" height="'+bh+'" rx="4" class="sfg"/>'+
+      (r.rated?'<circle cx="'+(W-8)+'" cy="'+(y+22)+'" r="5" class="sr'+Math.round(r.avg)+'"/>':'')}).join('')+'</svg>';
+  const tot=rows.reduce((a,r)=>[a[0]+r.done,a[1]+r.n],[0,0]);
+  $('#page').innerHTML='<h2>Progress by topic</h2><p class="meta">'+tot[0]+' of '+tot[1]+' questions done. Bars show the share done in each '+UNIT.toLowerCase()+'; a dot at the end shows your average lesson rating (red shaky, amber okay, green solid).</p>'+svg+
+    '<table class="tt"><thead><tr><th scope="col">Topic</th><th scope="col">Done</th><th scope="col">Rating</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td><a href="#day-'+r.first+'">'+esc(r.name)+'</a>'+(r.wrong?'<br><span class="meta">'+r.wrong+' to redo</span>':'')+'</td><td>'+r.done+' / '+r.n+' ('+pc(r)+'%)</td><td>'+conf(r)+'</td></tr>').join('')+'</tbody></table>'+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
+function renderExams(){ // links to VCAA past papers, and what to look for in them for each part
+  const E=DATA.exams,parts=Object.keys(E.parts).sort((a,b)=>a-b);
+  $('#page').innerHTML='<h2>Past exams</h2><p class="meta">Links only: the papers stay on the VCAA site. They open in a new tab.</p>'+
+    '<section class="block"><ul class="links">'+E.links.map(([u,t,d])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(t)+'</a><br><span class="meta">'+esc(d)+'</span></li>').join('')+'</ul><p>'+esc(E.tips)+'</p></section>'+
+    '<section class="block"><h3>What to look for, by part</h3><dl class="exparts">'+parts.map(k=>{const first=DAYS.find(d=>topical(d)&&+d.ch===+k);
+      return '<dt>'+UNIT+' '+k+' · '+esc(DATA.chapters[k])+(first?' <a href="#day-'+first.d+'">Lesson '+first.d+'</a>':'')+'</dt><dd>'+esc(E.parts[k])+'</dd>'}).join('')+'</dl></section>'+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
+function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
+  $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
+    DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
+    (DATA.rulesLink?'<p>In the exams you get the official VCAA formula sheet. It is on the <a href="'+DATA.rulesLink+'" target="_blank" rel="noopener">VCAA Mathematical Methods exams page</a>, under Examination specifications.</p>':'')+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+  math($('#page'));
+}
+function route(){
+  const h=location.hash;
+  if(h==='#continue'){location.replace('#day-'+nextLesson());return}
+  if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
+  const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
+  const other=h==='#practice'||h==='#set'||h==='#mynotes'||h==='#stats'||(h==='#rules'&&!!DATA.rules)||(h==='#exams'&&!!DATA.exams),open=!!cur||other;
+  $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
+  if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
+  else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
+  else if(h==='#rules'&&DATA.rules){scrollTo(0,0);renderRules()}
+  else if(h==='#exams'&&DATA.exams){scrollTo(0,0);renderExams()}
+  else if(h==='#mynotes'){scrollTo(0,0);renderNotes()}
+  else if(h==='#stats'){scrollTo(0,0);renderStats()}
+  else if(h==='#set'){scrollTo(0,0);renderSet()}
+  else renderList();
+}
+function all(){renderProgress();route()}
+
+$('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint();print();return}
+  const gf=e.target.closest('[data-gf]');if(gf){$('#gf').value=gf.dataset.gf;const [a,b]=gf.dataset.gr.split(',');$('#gx0').value=a;$('#gx1').value=b;toolFor(DAYS[cur-1]).update();return}
+  const mx=e.target.closest('[data-mx]');if(mx){mx.dataset.mx.split(',').forEach((v,i)=>{$('#'+['ma','mb','mc','md'][i]).value=v.replace('-','−')});toolFor(DAYS[cur-1]).update();return}
+  const rb=e.target.closest('[data-rate]');if(rb){const v=+rb.dataset.rate;if(rates()[cur]===v)delete rates()[cur];else rates()[cur]=v;save();$('#ratebox').innerHTML=rateHTML(DAYS[cur-1]);$('#ratebox [data-rate="'+v+'"]')?.focus();return}
+  if(e.target.closest('#pgo')){startPractice();return}
+  if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
+  const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
+  const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;if(!s.hidden)scrollables(s);b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
+let noteT=0;
+$('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update();if(e.target.id==='notebox'){const el=e.target;clearTimeout(noteT);noteT=setTimeout(()=>saveNote(el),400)}});
+$('#page').addEventListener('focusout',e=>{if(e.target.id==='notebox'){clearTimeout(noteT);saveNote(e.target)}});
+addEventListener('pagehide',()=>{const el=$('#notebox');if(el){clearTimeout(noteT);saveNote(el)}});
+$('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
+  const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
+$('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
+wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}notesCount();all()});
+// Another tab (or an older version of the site still open) saved progress: take it in before this tab saves again,
+// so a stale tab can never write over ticks made elsewhere. Only the ticks and counts are refreshed, not the view.
+addEventListener('storage',e=>{if(e.key!==SUBJECTS[SUBJ].key&&e.key!==null)return;S=loadSubj(SUBJ);
+  document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!S[c.dataset.k]?.[c.dataset.id];if(c.dataset.k==='wrong')c.closest('.q')?.classList.toggle('flag',c.checked)});
+  const rb=$('#ratebox');if(rb&&cur)rb.innerHTML=rateHTML(DAYS[cur-1]);renderProgress();notesCount()});
+addEventListener('hashchange',route);
+
+if(DATA.rules)$('#rulesbtn').hidden=false;if(DATA.exams)$('#examsbtn').hidden=false;
+notesCount();
+$('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
+if(!canStore)$('#msg').textContent=STORE_MSG;
+all();
+}
+</script>
+</body>
+</html>

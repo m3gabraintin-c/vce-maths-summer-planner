@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadCommon, pageData, RESTORE_AT, RESTORED_KEY, SUBJECTS } from './helpers.mjs';
 
-const MM = 'mm34-planner-v1', SM = 'sm12-planner-v1';
+const MM = 'mm34-planner-v1', SM = 'sm12-planner-v1', S34 = 'sm34-planner-v1';
 // The Methods reorder of 13 Dec 2026: old day -> new day (probability moved to the front).
 const oldToNew = n => n <= 17 ? n + 32 : n <= 28 ? n + 4 : n <= 49 ? n - 28 : n;
 
@@ -13,6 +13,30 @@ test('localStorage keys are the ones the old separate sites used', () => {
   const { SUBJECTS } = loadCommon();
   assert.equal(SUBJECTS.specialist.key, SM, 'changing this key hides every saved Specialist tick');
   assert.equal(SUBJECTS.methods.key, MM, 'changing this key hides every saved Methods tick');
+  assert.equal(SUBJECTS.specialist34.key, S34, 'changing this key hides every saved Specialist 3&4 tick');
+});
+
+test('Specialist 3&4 (added 18 Dec 2026) saves under its own key and leaves the other subjects alone', () => {
+  const c = loadCommon({ storage: { [SM]: { done: { d1q1: 1 }, wrong: {}, redo: {} } } });
+  assert.deepEqual(c.loadSubj('specialist34'), { done: {}, wrong: {}, redo: {} }, 'nothing saved yet: empty, not the 1&2 ticks');
+  assert.equal(c.saveSubj('specialist34', { done: { d1q2: 1 }, wrong: {}, redo: {} }), true);
+  assert.deepEqual(c.saved(S34).done, { d1q2: 1 });
+  assert.deepEqual(c.saved(SM).done, { d1q1: 1 }, 'Specialist 1&2 ticks untouched');
+});
+
+test('Import: an export file from before Specialist 3&4 existed still loads, and leaves 3&4 alone', () => {
+  const c = loadCommon({ subj: 'specialist34', storage: { [S34]: { done: { d3q1: 1 }, wrong: {}, redo: {} } } });
+  const { msg } = c.importText({ vce: 1, specialist: { done: { d2q1: 1 }, wrong: {}, redo: {} }, methods: { done: { d40q1: 1 }, wrong: {}, redo: {}, v: 2 } });
+  assert.match(msg, /Progress loaded for Specialist Maths 1&2 and Methods 3&4/);
+  assert.deepEqual(c.saved(SM).done, { d2q1: 1 });
+  assert.deepEqual(c.saved(S34).done, { d3q1: 1 }, 'a subject missing from the file keeps its ticks');
+});
+
+test('Import: an export with all three subjects round-trips', () => {
+  const S = { specialist: { done: { d9q1: 1 }, wrong: {}, redo: {} }, methods: { done: { d1q1: 1 }, wrong: {}, redo: {}, v: 2 }, specialist34: { done: { d2q3: 1 }, wrong: { d2q3: 1 }, redo: {}, rate: { 2: 1 } } };
+  const b = loadCommon();
+  b.importText({ vce: 1, ...S });
+  for (const k of Object.keys(S)) assert.deepEqual(b.loadSubj(k), S[k]);
 });
 
 test('Methods remap sends each old day to the documented new day', () => {
@@ -119,6 +143,10 @@ test('Import: old single-subject files go to the right subject', () => {
   const meth = loadCommon({ subj: 'methods' });
   meth.importText({ done: { d1q1: 1 }, wrong: {}, redo: {} }); // pre-reorder Methods file: remapped on import
   assert.deepEqual(meth.saved(MM).done, { d33q1: 1 });
+  const s34 = loadCommon({ subj: 'specialist34' }); // there was never an old 3&4 site: an old file there is Specialist 1&2's
+  s34.importText({ done: { d5q1: 1 }, wrong: {}, redo: {} });
+  assert.deepEqual(s34.saved(SM).done, { d5q1: 1 });
+  assert.equal(s34.saved(S34), null);
 });
 
 test('Import merges into saved progress: nothing already saved is lost', () => {
@@ -214,6 +242,6 @@ test('restore point: every tick in it is a question on the site today', () => {
   const { RESTORE } = loadCommon();
   for (const subj of SUBJECTS) {
     const ids = new Set(pageData(subj).days.flatMap(d => d.qs.map(q => q.id)));
-    for (const f of ['done', 'wrong', 'redo']) for (const id in RESTORE[subj][f] || {}) assert.ok(ids.has(id), `${subj} ${id}`);
+    for (const f of ['done', 'wrong', 'redo']) for (const id in RESTORE[subj]?.[f] || {}) assert.ok(ids.has(id), `${subj} ${id}`);
   }
 });
