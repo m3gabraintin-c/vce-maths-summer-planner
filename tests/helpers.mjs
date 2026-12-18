@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-export const SUBJECTS = ['specialist', 'methods'];
+export const SUBJECTS = ['specialist', 'methods', 'specialist34'];
 
 /** DATA from a built page (specialist.html / methods.html): the first <script> holds `const DATA=...`. */
 export function pageData(subj) {

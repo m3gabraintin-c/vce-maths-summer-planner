@@ -75,3 +75,39 @@ for (const [subj, data] of [['specialist', S], ['methods', M]]) test(`${subj}: e
     assert.match(r.f, /^\\\(.*\\\)$/s, `${r.n}: formula must be one inline-maths expression`);
   }
 });
+
+// Specialist 3&4 is built chapter by chapter: lessons follow src/specialist34/plan.py in order, with no gaps.
+const S34 = pageData('specialist34');
+
+test('specialist34: lessons so far follow the plan, and learn lessons are complete', () => {
+  assert.ok(S34.days.length >= 8 && S34.days.length <= 58, `${S34.days.length} lessons`);
+  for (const d of S34.days) {
+    assert.ok(d.qs.length, `lesson ${d.d}: written lessons have questions`);
+    if (d.type !== 'learn') { assert.ok(!d.sc, `lesson ${d.d}: self-checks only go on learn lessons`); continue }
+    assert.ok(d.secs.length && d.summary.length && d.examples.length >= 2, `lesson ${d.d}: sections, summary and two examples`);
+    assert.ok(d.qs.length >= 6, `lesson ${d.d}: only ${d.qs.length} questions`);
+    assert.equal(d.sc?.length, 3, `lesson ${d.d}: three self-check questions`);
+    for (const q of d.qs) assert.ok(d.secs.includes(q.sec), `${q.id}: section ${q.sec} isn't taught in lesson ${d.d}`);
+  }
+});
+
+test('specialist34: lessons take 60-120 minutes and reviews are exam-shaped', () => {
+  for (const d of S34.days) {
+    const m = base[d.type] + d.qs.reduce((a, q) => a + qmin(q), 0);
+    if (d.type !== 'exam') assert.ok(m >= 60 && m <= 120, `lesson ${d.d} (${d.type}) is ${m} minutes`);
+    if (d.type === 'review') {
+      const k = d.qs.map(q => q.kind);
+      assert.ok(k.filter(x => x === 'mc').length >= 5 && k.filter(x => x === 'ext').length >= 2, `lesson ${d.d}: 5+ multiple choice and 2+ extended`);
+    }
+  }
+});
+
+test('specialist34: every chapter with a learn lesson gets its review before the next chapter starts', () => {
+  const learnt = [...new Set(S34.days.filter(d => d.type === 'learn').map(d => d.ch))];
+  const last = S34.days.at(-1);
+  for (const c of learnt) {
+    const reviewed = S34.days.some(d => d.type === 'review' && d.ch === c);
+    const stillOpen = last.ch === c; // the newest chapter may still be in progress
+    assert.ok(reviewed || stillOpen || c === 1, `chapter ${c} is taught but has no review`); // chapter 1 is preliminary revision
+  }
+});

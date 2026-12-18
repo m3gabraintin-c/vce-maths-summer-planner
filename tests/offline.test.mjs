@@ -18,7 +18,7 @@ test('pages work offline after one visit, and a new version is offered', { skip 
     const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
     if (p === 'sw.js') { res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-cache' }); return res.end(swBody) }
     const f = path.join(ROOT, p);
-    if (!/^(index|methods|specialist)\.html$/.test(p) || !fs.existsSync(f)) { res.writeHead(404); return res.end() }
+    if (!/^(index|methods|specialist|specialist34)\.html$/.test(p) || !fs.existsSync(f)) { res.writeHead(404); return res.end() }
     res.writeHead(200, { 'content-type': 'text/html' }); res.end(fs.readFileSync(f));
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -38,7 +38,7 @@ test('pages work offline after one visit, and a new version is offered', { skip 
   assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller), 'page is controlled');
 
   await ctx.setOffline(true);
-  for (const p of ['specialist.html#day-3', 'methods.html', 'index.html', '']) {
+  for (const p of ['specialist.html#day-3', 'methods.html', 'specialist34.html#day-2', 'index.html', '']) {
     await page.goto(base + p);
     assert.ok(await page.locator('h1').count(), `${p || '/'} loads offline`);
   }
