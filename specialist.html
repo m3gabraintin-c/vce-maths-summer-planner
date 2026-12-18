@@ -145,6 +145,7 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
 
 #swnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--paper);max-width:calc(100% - 24px)}#swnote button{background:var(--paper)}
 @media print{#swnote{display:none}}
+.note textarea{width:100%;min-height:6em;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:inherit;font-size:16px}.notetext{white-space:pre-wrap;overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -157,6 +158,7 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
   <button class="pri" id="cont">Continue</button>
   <a class="hbtn" href="#practice">Practice set</a>
   <a class="hbtn" href="#rules" id="rulesbtn" hidden>Formulas</a>
+  <a class="hbtn" href="#mynotes" id="notesbtn">My notes</a>
   <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
   <button id="exp">Export progress</button>
   <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
@@ -1007,7 +1009,11 @@ const clean=(subj,o)=>{o=o&&typeof o==='object'?o:{};if(subj==='methods')remapMe
  // rate: {lesson number: 1 shaky, 2 okay, 3 solid}, added 14 Dec 2026; files without it just have no ratings
  // only kept when it holds a rating, so saves without ratings stay exactly as they were
  const rate={};if(o.rate&&typeof o.rate==='object')for(const k in o.rate)if(/^\d+$/.test(k)&&[1,2,3].includes(o.rate[k]))rate[k]=o.rate[k];
- if(Object.keys(rate).length)r.rate=rate;return r};
+ if(Object.keys(rate).length)r.rate=rate;
+ // notes: {lesson number: {t: text, at: ms}}, added 18 Dec 2026; only non-empty notes are kept
+ const notes={};if(o.notes&&typeof o.notes==='object')for(const k in o.notes){const n=o.notes[k];if(/^\d+$/.test(k)&&n&&typeof n.t==='string'&&n.t.trim())notes[k]={t:n.t.slice(0,20000),at:Number.isFinite(n.at)?n.at:0}}
+ if(Object.keys(notes).length)r.notes=notes;
+ return r};
 let canStore=true;
 function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
@@ -1039,10 +1045,13 @@ function wireBackup($,live,onLoad){ // live(): {subject: current in-memory state
     for(const f of['done','wrong','redo']){for(const id in b[f])if(!(id in r[f])){r[f][id]=b[f][id];added++}for(const id in a[f])if(!(id in b[f]))lost++}
     const rt={...(b.rate||{}),...(a.rate||{})};if(Object.keys(rt).length)r.rate=rt;
     for(const d in a.rate||{})if(b.rate?.[d]!==a.rate[d])lost++;
+    // notes: a lesson with a note in both keeps the current one
+    const nt={...(b.notes||{}),...(a.notes||{})};if(Object.keys(nt).length)r.notes=nt;
+    for(const d in a.notes||{})if(b.notes?.[d]?.t!==a.notes[d].t)lost++;
     merged[k]=r}
    for(const k in merged)saveSubj(k,merged[k]);onLoad(merged);
    const names=Object.keys(got).map(k=>SUBJECTS[k].name).join(' and ');
-   msg('Progress loaded for '+names+': '+added+' tick'+(added===1?'':'s')+' added, nothing removed.'+(lost?' Your current progress has '+lost+' tick'+(lost===1?'':'s')+' or rating'+(lost===1?'':'s')+' the file doesn\'t, so it was merged rather than replaced.':''));
+   msg('Progress loaded for '+names+': '+added+' tick'+(added===1?'':'s')+' added, nothing removed.'+(lost?' Your current progress has '+lost+' tick, rating or note'+(lost===1?'':'s')+' the file doesn\'t, so it was merged rather than replaced.':''));
    const rep=$('#replace');if(rep){rep.hidden=!lost;rep.onclick=()=>{
     for(const k in got)saveSubj(k,got[k]);onLoad(got);rep.hidden=true;msg('Replaced: '+names+' progress is now exactly what the file holds.')}}};
   $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
@@ -1217,6 +1226,7 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
   h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
   h+=toolHTML(d);
   h+='<div id="ratebox">'+rateHTML(d)+'</div>';
+  h+=noteHTML(d);
   h+='<nav class="dnav bot" aria-label="Lesson navigation">'+link('#days','← All lessons','back')+'<span><button id="pday">Print this lesson</button>'+(d.d>1?link('#day-'+(d.d-1),'← Lesson '+(d.d-1)):'')+(d.d<N?link('#day-'+(d.d+1),'Lesson '+(d.d+1)+' →'):'')+'</span></nav>';
   $('#page').innerHTML=h;math($('#page'));if($('#tool'))toolFor(d).update();
   if(qn)$('#qbox').scrollIntoView({block:'start'});
@@ -1299,6 +1309,21 @@ function renderSetEnd(){
    '<div class="ctl">'+(redo?link('#redo','Go through the pile again','back'):link('#practice','Another practice set','back'))+(wrong&&!redo?link('#redo','Open the redo pile'):'')+'</div>';
   $('#qbox').querySelectorAll('.ctl a').forEach(a=>a.classList.add('hbtn'));
 }
+const notes=()=>S.notes||(S.notes={}); // lesson notes live in S.notes only once there is one
+const when=ms=>ms?new Date(ms).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+function noteHTML(d){const n=(S.notes||{})[d.d];
+  return '<section class="block note" aria-label="Your notes"><h3><label for="notebox">Your notes on this lesson</label></h3><textarea id="notebox" data-d="'+d.d+'" rows="4" placeholder="Anything to remember: a trick, a mistake you keep making, a question for your teacher.">'+esc(n?n.t:'')+'</textarea><p class="meta" id="notesaved">'+(n?'Saved '+when(n.at):'Saved as you type, in this browser and in your Export file.')+'</p></section>'}
+function saveNote(el){ // el is the textarea; its lesson comes from the element, not from cur, which may have moved on
+  const d=+el.dataset.d,t=el.value,old=(S.notes||{})[d];if((old?old.t:'')===t)return;
+  if(t.trim())notes()[d]={t,at:Date.now()};else if(S.notes){delete S.notes[d];if(!Object.keys(S.notes).length)delete S.notes}
+  save();const m=$('#notesaved');if(m&&el.isConnected)m.textContent=t.trim()?'Saved '+when(Date.now()):'Note cleared.';notesCount()}
+const notesCount=()=>{const n=Object.keys(S.notes||{}).length;$('#notesbtn').textContent='My notes'+(n?' ('+n+')':'')};
+function renderNotes(){ // every lesson note, most recently edited first
+  const ns=Object.entries(S.notes||{}).map(([k,n])=>[DAYS[+k-1],n]).filter(([d])=>d).sort((a,b)=>b[1].at-a[1].at||a[0].d-b[0].d);
+  $('#page').innerHTML='<h2>My notes</h2><p class="meta">'+(ns.length?ns.length+' lesson'+(ns.length>1?'s':'')+' with notes, most recently edited first. Edit a note on its lesson.':'No notes yet. Every lesson has a notes box under its questions.')+'</p>'+
+    ns.map(([d,n])=>'<section class="block"><h3><a href="#day-'+d.d+'">Lesson '+d.d+'</a> · '+esc(label(d))+'</h3><p class="meta">Last edited '+when(n.at)+'</p><div class="notetext">'+esc(n.t)+'</div></section>').join('')+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
 function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
   $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
     DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
@@ -1310,11 +1335,12 @@ function route(){
   if(h==='#continue'){location.replace('#day-'+nextLesson());return}
   if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
   const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
-  const other=h==='#practice'||h==='#set'||(h==='#rules'&&!!DATA.rules),open=!!cur||other;
+  const other=h==='#practice'||h==='#set'||h==='#mynotes'||(h==='#rules'&&!!DATA.rules),open=!!cur||other;
   $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
   if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
   else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
   else if(h==='#rules'&&DATA.rules){scrollTo(0,0);renderRules()}
+  else if(h==='#mynotes'){scrollTo(0,0);renderNotes()}
   else if(h==='#set'){scrollTo(0,0);renderSet()}
   else renderList();
 }
@@ -1327,14 +1353,18 @@ $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
   const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
   const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
-$('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update()});
+let noteT=0;
+$('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update();if(e.target.id==='notebox'){const el=e.target;clearTimeout(noteT);noteT=setTimeout(()=>saveNote(el),400)}});
+$('#page').addEventListener('focusout',e=>{if(e.target.id==='notebox'){clearTimeout(noteT);saveNote(e.target)}});
+addEventListener('pagehide',()=>{const el=$('#notebox');if(el){clearTimeout(noteT);saveNote(el)}});
 $('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
   const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
 $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
-wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}all()});
+wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}notesCount();all()});
 addEventListener('hashchange',route);
 
 if(DATA.rules)$('#rulesbtn').hidden=false;
+notesCount();
 $('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
 if(!canStore)$('#msg').textContent=STORE_MSG;
 all();

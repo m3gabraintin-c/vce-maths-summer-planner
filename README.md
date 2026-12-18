@@ -29,6 +29,9 @@ the top of the lesson list, with lessons on an upcoming test first (tests are se
 **Works offline.** After one visit with a connection, the site opens with none (a service worker, `sw.js`, keeps
 the pages, KaTeX and fonts). When a newer version has downloaded, a note offers to reload.
 
+**Notes:** every lesson has a notes box under its questions; **My notes** lists them all, most recently edited first.
+Notes are saved with your progress and go into the Export file.
+
 ## Your progress stays on your device
 
 Ticks are saved in your browser's `localStorage`, under the same keys the two old separate sites used

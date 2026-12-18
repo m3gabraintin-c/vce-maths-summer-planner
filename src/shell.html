@@ -21,6 +21,7 @@
   <button class="pri" id="cont">Continue</button>
   <a class="hbtn" href="#practice">Practice set</a>
   <a class="hbtn" href="#rules" id="rulesbtn" hidden>Formulas</a>
+  <a class="hbtn" href="#mynotes" id="notesbtn">My notes</a>
   <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
   <button id="exp">Export progress</button>
   <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
@@ -209,6 +210,7 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
   h+='<section class="block qbox" id="qbox">'+qBox(d,qn||1)+'</section>';
   h+=toolHTML(d);
   h+='<div id="ratebox">'+rateHTML(d)+'</div>';
+  h+=noteHTML(d);
   h+='<nav class="dnav bot" aria-label="Lesson navigation">'+link('#days','← All lessons','back')+'<span><button id="pday">Print this lesson</button>'+(d.d>1?link('#day-'+(d.d-1),'← Lesson '+(d.d-1)):'')+(d.d<N?link('#day-'+(d.d+1),'Lesson '+(d.d+1)+' →'):'')+'</span></nav>';
   $('#page').innerHTML=h;math($('#page'));if($('#tool'))toolFor(d).update();
   if(qn)$('#qbox').scrollIntoView({block:'start'});
@@ -291,6 +293,21 @@ function renderSetEnd(){
    '<div class="ctl">'+(redo?link('#redo','Go through the pile again','back'):link('#practice','Another practice set','back'))+(wrong&&!redo?link('#redo','Open the redo pile'):'')+'</div>';
   $('#qbox').querySelectorAll('.ctl a').forEach(a=>a.classList.add('hbtn'));
 }
+const notes=()=>S.notes||(S.notes={}); // lesson notes live in S.notes only once there is one
+const when=ms=>ms?new Date(ms).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+function noteHTML(d){const n=(S.notes||{})[d.d];
+  return '<section class="block note" aria-label="Your notes"><h3><label for="notebox">Your notes on this lesson</label></h3><textarea id="notebox" data-d="'+d.d+'" rows="4" placeholder="Anything to remember: a trick, a mistake you keep making, a question for your teacher.">'+esc(n?n.t:'')+'</textarea><p class="meta" id="notesaved">'+(n?'Saved '+when(n.at):'Saved as you type, in this browser and in your Export file.')+'</p></section>'}
+function saveNote(el){ // el is the textarea; its lesson comes from the element, not from cur, which may have moved on
+  const d=+el.dataset.d,t=el.value,old=(S.notes||{})[d];if((old?old.t:'')===t)return;
+  if(t.trim())notes()[d]={t,at:Date.now()};else if(S.notes){delete S.notes[d];if(!Object.keys(S.notes).length)delete S.notes}
+  save();const m=$('#notesaved');if(m&&el.isConnected)m.textContent=t.trim()?'Saved '+when(Date.now()):'Note cleared.';notesCount()}
+const notesCount=()=>{const n=Object.keys(S.notes||{}).length;$('#notesbtn').textContent='My notes'+(n?' ('+n+')':'')};
+function renderNotes(){ // every lesson note, most recently edited first
+  const ns=Object.entries(S.notes||{}).map(([k,n])=>[DAYS[+k-1],n]).filter(([d])=>d).sort((a,b)=>b[1].at-a[1].at||a[0].d-b[0].d);
+  $('#page').innerHTML='<h2>My notes</h2><p class="meta">'+(ns.length?ns.length+' lesson'+(ns.length>1?'s':'')+' with notes, most recently edited first. Edit a note on its lesson.':'No notes yet. Every lesson has a notes box under its questions.')+'</p>'+
+    ns.map(([d,n])=>'<section class="block"><h3><a href="#day-'+d.d+'">Lesson '+d.d+'</a> · '+esc(label(d))+'</h3><p class="meta">Last edited '+when(n.at)+'</p><div class="notetext">'+esc(n.t)+'</div></section>').join('')+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+}
 function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
   $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
     DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
@@ -302,11 +319,12 @@ function route(){
   if(h==='#continue'){location.replace('#day-'+nextLesson());return}
   if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
   const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
-  const other=h==='#practice'||h==='#set'||(h==='#rules'&&!!DATA.rules),open=!!cur||other;
+  const other=h==='#practice'||h==='#set'||h==='#mynotes'||(h==='#rules'&&!!DATA.rules),open=!!cur||other;
   $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
   if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
   else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
   else if(h==='#rules'&&DATA.rules){scrollTo(0,0);renderRules()}
+  else if(h==='#mynotes'){scrollTo(0,0);renderNotes()}
   else if(h==='#set'){scrollTo(0,0);renderSet()}
   else renderList();
 }
@@ -319,14 +337,18 @@ $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
   const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
   const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
-$('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update()});
+let noteT=0;
+$('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update();if(e.target.id==='notebox'){const el=e.target;clearTimeout(noteT);noteT=setTimeout(()=>saveNote(el),400)}});
+$('#page').addEventListener('focusout',e=>{if(e.target.id==='notebox'){clearTimeout(noteT);saveNote(e.target)}});
+addEventListener('pagehide',()=>{const el=$('#notebox');if(el){clearTimeout(noteT);saveNote(el)}});
 $('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return;const m=S[c.dataset.k];if(c.checked)m[c.dataset.id]=1;else delete m[c.dataset.id];save();renderProgress();
   const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
 $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
-wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}all()});
+wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}notesCount();all()});
 addEventListener('hashchange',route);
 
 if(DATA.rules)$('#rulesbtn').hidden=false;
+notesCount();
 $('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
 if(!canStore)$('#msg').textContent=STORE_MSG;
 all();

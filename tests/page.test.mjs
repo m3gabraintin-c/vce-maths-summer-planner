@@ -124,3 +124,23 @@ test('specialist.html: matrix transformation tool on transformations lessons', {
   await page.fill('#ma', 'x');
   assert.match(await page.textContent('#mout'), /must be a number/);
 });
+
+for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-planner-v1']]) {
+  test(`${subj}.html: lesson notes save, survive reload and list on My notes`, { skip }, async t => {
+    const { page, saved } = await open(t);
+    await page.goto(SITE + subj + '.html#day-2');
+    await page.fill('#notebox', 'Check the sign\nbefore dividing');
+    await page.locator('#notebox').blur();
+    assert.equal((await saved(key)).notes[2].t, 'Check the sign\nbefore dividing');
+    await page.goto(SITE + subj + '.html#day-3'); // moving on must not copy the note to lesson 3
+    assert.equal(await page.inputValue('#notebox'), '');
+    await page.reload();
+    await page.goto(SITE + subj + '.html#mynotes');
+    assert.match(await page.textContent('#page'), /Lesson 2[\s\S]*Check the sign\nbefore dividing/);
+    assert.equal(await page.textContent('#notesbtn'), 'My notes (1)');
+    await page.goto(SITE + subj + '.html#day-2');
+    await page.fill('#notebox', '');
+    await page.locator('#notebox').blur();
+    assert.equal((await saved(key)).notes, undefined, 'clearing the last note removes the notes key');
+  });
+}
