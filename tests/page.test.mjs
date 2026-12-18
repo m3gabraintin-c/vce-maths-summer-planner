@@ -92,3 +92,21 @@ test('index.html: home page counts both subjects', { skip }, async t => {
   assert.ok(cards.some(c => c.includes('Specialist') && c.includes(`1 / ${total(spec)}`) && c.includes('1 flagged to redo')), cards.join('\n'));
   assert.ok(cards.some(c => c.includes('Methods') && c.includes(`1 / ${total(meth)}`)), cards.join('\n'));
 });
+
+test('specialist.html: Argand diagram tool on complex numbers lessons', { skip }, async t => {
+  const { page } = await open(t);
+  const d = pageData('specialist').days.find(d => d.type === 'learn' && d.ch === 18);
+  await page.goto(SITE + 'specialist.html#day-1');
+  assert.equal(await page.locator('#tool').count(), 0, 'no tool on a lesson outside chapter 18');
+  await page.goto(SITE + 'specialist.html#day-' + d.d);
+  await page.click('#tool summary');
+  await page.fill('#az', '1+i');
+  await page.fill('#aw', '-i');
+  const rows = await page.locator('.tt tbody tr').allInnerTexts();
+  assert.equal(rows.length, 5);
+  assert.match(rows[0], /1 \+ i\s+1\.414\s+π\/4/);
+  assert.match(rows[3], /zw\s+1 − i/);
+  assert.equal(await page.locator('.argand circle').count(), 5);
+  await page.fill('#az', 'nonsense');
+  assert.match(await page.textContent('#aout'), /Write each number as a \+ bi/);
+});
