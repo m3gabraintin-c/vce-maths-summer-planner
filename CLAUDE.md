@@ -22,7 +22,7 @@ Playwright's Chromium is preinstalled in the Claude cloud container; elsewhere t
 `npm test` runs only the tests (about 2 seconds) against the committed `.html` files, so rebuild first.
 
 Commit the rebuilt outputs with the source change. `index.html`, `methods.html`, `specialist.html`,
-`src/specialist/data.js`, `src/methods/testprep.js` and `src/specialist/answer_report.md` are all generated:
+`src/specialist/data.js`, `src/methods/testprep.js`, `src/specialist/answer_report.md` and `sw.js` are all generated:
 never edit them by hand.
 
 ## Layout
@@ -34,6 +34,7 @@ src/shell.html      subject page: lesson list, lesson view, practice sets, redo 
 src/home.html       home page: progress for both subjects
 src/common.js       saved progress (localStorage), Methods day-order remap, Export/Import
 src/style.css       shared styles (light grid-paper theme only)
+src/sw.js           service worker template -> ../sw.js (offline; version = hash of the built pages)
 src/specialist/     Python generator -> data.js
   plan.py             chapters, sections, the original 63-lesson skeleton
   week1-9.py          lessons 1-63 content
@@ -94,5 +95,7 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   (Tian's rule since 14 Dec 2026); any other PR waits for Tian to merge it.
 - Parallel PRs usually conflict on README.md and the built `.html` files: merge main, keep both README
   lines, then rebuild instead of hand-merging the `.html`.
+- Offline: pages are network-first with a cache fallback; KaTeX and Google Fonts are cache-first. A new build
+  changes sw.js's version, and open pages offer a Reload rather than switching mid-question.
 - The cloud container can't reach `*.github.io` or `cdn.jsdelivr.net`; the page tests serve the files
   locally and run without KaTeX.

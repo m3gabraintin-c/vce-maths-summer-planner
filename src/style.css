@@ -131,3 +131,6 @@ fieldset.pick legend{font-weight:700;padding:0 6px}
 .pgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pgs small{color:var(--soft)}
 select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+
+#swnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--paper);max-width:calc(100% - 24px)}#swnote button{background:var(--paper)}
+@media print{#swnote{display:none}}
