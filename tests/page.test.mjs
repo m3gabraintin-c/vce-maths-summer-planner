@@ -144,3 +144,18 @@ for (const [subj, key] of [['specialist', 'sm12-planner-v1'], ['methods', 'mm34-
     assert.equal((await saved(key)).notes, undefined, 'clearing the last note removes the notes key');
   });
 }
+
+test('phone width: no sideways scroll, and a wide answer can be reached by keyboard', { skip }, async t => {
+  const { page } = await open(t);
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const p of ['index.html', 'specialist.html', 'methods.html', 'specialist.html#day-1', 'methods.html#day-1']) {
+    await page.goto(SITE + p);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    assert.ok(w[0] <= w[1], `${p} scrolls sideways at 375px: ${w}`);
+  }
+  // KaTeX is blocked here, so stand in a wide formula for one the CDN would render
+  await page.evaluate(() => { document.querySelector('.sol').insertAdjacentHTML('beforeend', '<span class="katex-display" style="display:block"><span style="display:inline-block;width:900px">x</span></span>') });
+  await page.locator('[data-sol]').first().click();
+  const k = await page.evaluate(() => { const e = document.querySelector('.sol .katex-display'); return [e.tabIndex, e.getAttribute('role'), e.getAttribute('aria-label')] });
+  assert.deepEqual(k, [0, 'region', 'Wide maths, scroll sideways']);
+});

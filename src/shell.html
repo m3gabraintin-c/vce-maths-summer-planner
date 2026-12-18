@@ -215,7 +215,9 @@ function renderDay(qn){ // the lesson screen: preview, then its questions one at
   $('#page').innerHTML=h;math($('#page'));if($('#tool'))toolFor(d).update();
   if(qn)$('#qbox').scrollIntoView({block:'start'});
 }
-const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});scrollables(el)};
+// Display maths wider than the screen scrolls sideways: let keyboard and screen-reader users reach it too.
+const scrollables=el=>[el,...el.querySelectorAll('.katex-display,.sol')].forEach(k=>{if(!k.matches('.katex-display,.sol'))return;if(k.scrollWidth>k.clientWidth+1){k.tabIndex=0;k.setAttribute('role','region');k.setAttribute('aria-label','Wide maths, scroll sideways')}});
 
 function buildPrint(){ // every question of the lesson on paper, with ruled working space; answers start on a new page
   const d=DAYS[cur-1],qs=dayQs(d);
@@ -336,7 +338,7 @@ $('#page').addEventListener('click',e=>{if(e.target.closest('#pday')){buildPrint
   if(e.target.closest('#pgo')){startPractice();return}
   if(e.target.closest('#pall')||e.target.closest('#pnone')){const on=!!e.target.closest('#pall');document.querySelectorAll('input[name=pg]').forEach(c=>c.checked=on);return}
   const pn=e.target.closest('[data-pn]');if(pn){if(pn.dataset.pn==='end'){renderSetEnd()}else{PS.n=+pn.dataset.pn;keepPS();$('#qbox').innerHTML=setBox();math($('#qbox'))}$('#qbox').scrollIntoView({block:'start'});return}const n=e.target.closest('[data-qn]');if(n){$('#preview')?.remove();$('#qbox').innerHTML=qBox(DAYS[cur-1],+n.dataset.qn);math($('#qbox'));$('#qbox').scrollIntoView({block:'start'});return}
-  const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
+  const b=e.target.closest('[data-sol]');if(!b)return;const s=$('#s-'+b.dataset.sol);s.hidden=!s.hidden;if(!s.hidden)scrollables(s);b.textContent=s.hidden?'Show answer':'Hide answer';b.setAttribute('aria-expanded',String(!s.hidden))});
 let noteT=0;
 $('#page').addEventListener('input',e=>{if(e.target.closest('#toolbody'))toolFor(DAYS[cur-1])?.update();if(e.target.id==='notebox'){const el=e.target;clearTimeout(noteT);noteT=setTimeout(()=>saveNote(el),400)}});
 $('#page').addEventListener('focusout',e=>{if(e.target.id==='notebox'){clearTimeout(noteT);saveNote(e.target)}});
