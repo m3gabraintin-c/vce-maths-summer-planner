@@ -65,6 +65,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   and marks `v:2`. Don't change that mapping. Specialist has no version flag and needs none.
 - Append new lessons at the END (`X` in extra.py, `L` in testprep.py) so lesson numbers never shift.
   `testprep.js` throws if Methods doesn't have exactly 63 lessons before it.
+- Import merges into saved progress and never drops a tick; only the "Replace with the file instead" button
+  overwrites. Keep it that way.
 - Anything that changes how progress is stored needs old saves and old Export files to keep loading.
   The tests in `tests/progress.test.mjs` cover today's formats; add a case for any new one.
 

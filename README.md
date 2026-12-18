@@ -22,7 +22,9 @@ the top of the lesson list, with lessons on an upcoming test first (tests are se
 Ticks are saved in your browser's `localStorage`, under the same keys the two old separate sites used
 (`sm12-planner-v1` and `mm34-planner-v1`); ratings are saved there too, under `rate`. On the same web address (`m3gabraintin-c.github.io`) the
 old ticks show up here without doing anything. **Export progress** downloads one file holding both
-subjects; **Import progress** loads it, and also accepts files exported from the old sites.
+subjects; **Import progress** merges it into what's saved (ticks, flags and ratings from both are kept, so nothing is lost), and also
+accepts files exported from the old sites. If your saved progress has something the file doesn't, a **Replace with the file
+instead** button appears; only pressing it overwrites.
 
 Extra Specialist practice lives in `src/specialist/extra.py`. Each question there can carry `chk` answer checks, which
 the Specialist build runs through SymPy; a wrong answer stops the build.
