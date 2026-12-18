@@ -22,14 +22,14 @@ function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);c
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
 function saveSubj(subj,S){if(!canStore)return false;try{localStorage.setItem(SUBJECTS[subj].key,JSON.stringify(S));return true}catch(e){canStore=false;return false}}
 
-// Restore point: Tian's completed progress, copied from the live site, shipped with every build. The first time a
+// Restore point: Tian's completed progress (the old claude.ai planner and the live site, merged on 18 Dec 2026), shipped with every build. The first time a
 // browser opens a version carrying a new restore point, these ticks are merged into what that browser has saved
 // (a new phone, a cleared browser, a private window all start with them). Merging only adds: nothing saved is
 // removed or changed, and a tick unticked after the restore stays unticked. To ship a newer restore point, paste
 // an Export file's two subjects in and change `at`.
-const RESTORE={at:'2026-12-18',
- specialist:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1},wrong:{},redo:{}},
- methods:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d1q10:1,d1q11:1,d1q12:1,d1q13:1},wrong:{},redo:{},v:2}};
+const RESTORE={at:'2026-12-18b',
+ specialist:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d2q1:1,d2q2:1,d2q3:1,d2q4:1,d2q5:1,d2q6:1,d2q7:1,d2q8:1,d2q9:1,d2q10:1,d2q11:1,d3q1:1,d3q2:1,d3q3:1,d3q4:1,d3q5:1,d3q6:1,d3q7:1,d3q8:1,d4q1:1,d4q2:1,d4q3:1,d4q4:1,d4q5:1,d4q6:1,d4q7:1,d4q8:1,d4q9:1,d4q10:1,d4q11:1,d5q1:1,d5q2:1,d5q3:1,d5q4:1,d5q5:1,d5q6:1,d5q7:1,d5q8:1,d5q9:1,d6q1:1,d6q2:1,d6q3:1,d6q4:1,d6q5:1,d6q6:1,d6q7:1,d6q8:1,d6q9:1,d8q1:1,d8q2:1,d8q3:1,d8q4:1,d8q5:1,d8q6:1,d8q7:1,d8q8:1,d8q9:1,d8q10:1,d8q11:1},wrong:{d3q6:1},redo:{}},
+ methods:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d1q10:1,d1q11:1,d1q12:1,d1q13:1,d2q1:1,d2q2:1,d2q3:1,d2q4:1,d2q5:1,d2q6:1,d2q7:1,d2q8:1,d2q9:1,d2q10:1,d2q11:1,d2q12:1,d2q13:1,d3q1:1,d3q2:1,d3q3:1,d3q4:1,d3q5:1,d3q6:1,d3q7:1,d3q8:1,d3q9:1,d3q10:1,d3q11:1,d3q12:1,d4q1:1,d4q2:1,d4q3:1,d4q4:1,d4q5:1,d4q6:1,d4q7:1,d4q8:1,d4q9:1,d4q10:1,d4q11:1,d4q12:1,d5q1:1,d5q2:1,d5q3:1,d5q4:1,d5q5:1,d5q6:1,d5q7:1,d5q8:1,d5q9:1,d5q10:1,d5q11:1},wrong:{},redo:{},v:2}};
 const RESTORED_KEY='vce-maths-restored'; // the `at` of the last restore point merged into this browser
 function applyRestore(){
  try{if(localStorage.getItem(RESTORED_KEY)===RESTORE.at)return}catch(e){return}
