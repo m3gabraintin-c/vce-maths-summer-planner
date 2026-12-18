@@ -30,4 +30,13 @@ SC = {
  13: [Q(r"Write the plane through the origin with normal \((1,-1,3)\).", r"\(x-y+3z=0\)"),
       Q(r"Find the distance from \((0,0,0)\) to \(x+2y+2z=9\).", r"\(\tfrac93=3\)", [("9/Matrix([1,2,2]).norm()","3")]),
       Q(r"Where does \(\boldsymbol r=t(1,1,1)\) meet \(x+y+z=6\)?", r"\(t=2\): \((2,2,2)\)", [("solve(3*m-6,m)","[2]")])],
+ 16: [Q(r"Find \(|5+12i|\).", r"\(13\)", [("Abs(5+12*I)","13")]),
+      Q(r"Simplify \(i^{6}\).", r"\(-1\)", [("I**6","-1")]),
+      Q(r"Write \(2i\) in polar form.", r"\(2\operatorname{cis}\tfrac\pi2\)", [("arg(2*I)","pi/2")])],
+ 17: [Q(r"Simplify \(\left(\operatorname{cis}\tfrac\pi6\right)^3\).", r"\(\operatorname{cis}\tfrac\pi2=i\)", [("simplify(exp(I*pi/6)**3)","I")]),
+      Q(r"Solve \(z^2=-9\).", r"\(z=\pm3i\)", [("solve(w**2+9,w)","[-3*I,3*I]")]),
+      Q(r"A real cubic has roots \(2\) and \(1+i\). What is the third root?", r"\(1-i\) (conjugate pairs)")],
+ 18: [Q(r"How many solutions does \(z^6=1\) have, and how far apart are their arguments?", r"Six, \(\tfrac{2\pi}{6}=\tfrac\pi3\) apart.", [("len(solve(w**6-1,w))","6")]),
+      Q(r"Describe \(\{z:|z+2|=1\}\).", r"Circle, centre \(-2\), radius \(1\)."),
+      Q(r"Find the Cartesian equation of \(\operatorname{Im}(z)=\operatorname{Re}(z)+1\).", r"\(y=x+1\)")],
 }
