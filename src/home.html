@@ -28,6 +28,7 @@
   <div class="ctl"><button id="copy">Copy</button><button id="load">Load pasted progress</button></div>
  </details>
 </header>
+<section class="upnext" id="upnext" aria-labelledby="upnexth"><h2 id="upnexth">Up next</h2><div id="upnextl"></div></section>
 <main class="subjs" id="subjs"></main>
 <footer class="note"><p>Export saves one file with both subjects. Progress files from the old separate Methods and Specialist sites still load: import them on that subject's page.</p></footer>
 </div>
@@ -38,7 +39,16 @@
 {
 const $=s=>document.querySelector(s);
 const INFO=/*INFO*/;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// the first lesson with questions left, the same rule as Continue on the subject page
+function upNext(k,v,S){
+  const e=v.days.find(e=>e[4]>e[3]&&v.ids.slice(e[3],e[4]).some(id=>!S.done[id]));
+  if(!e)return '<a class="nx" href="'+SUBJECTS[k].file+'"><b>'+v.name+'</b><span>Every lesson done. Pick any to revise.</span></a>';
+  const [d,lab,min,a,b]=e,got=v.ids.slice(a,b).filter(id=>S.done[id]).length;
+  return '<a class="nx" href="'+SUBJECTS[k].file+'#day-'+d+'"><b>'+v.name+'</b><span>Lesson '+d+' · '+esc(lab)+'</span><small>About '+min+' min · '+got+' of '+(b-a)+' questions done</small></a>';
+}
 function render(){
+  $('#upnextl').innerHTML=Object.entries(INFO).map(([k,v])=>upNext(k,v,loadSubj(k))).join('');
   $('#subjs').innerHTML=Object.entries(INFO).map(([k,v])=>{const S=loadSubj(k);const done=v.ids.filter(id=>S.done[id]).length,wrong=v.ids.filter(id=>S.wrong[id]&&!S.redo[id]).length;
     return '<section class="card"><h2>'+v.name+'</h2><p>'+v.blurb+'</p><div class="overall"><span>Done</span><div class="bar"><i style="width:'+(100*done/v.ids.length)+'%"></i></div><span>'+done+' / '+v.ids.length+'</span></div>'+
       '<p>'+v.lessons+' lessons · '+(wrong?wrong+' flagged to redo':'nothing flagged to redo')+'</p><div class="ctl"><a class="pri" href="'+SUBJECTS[k].file+'#continue">'+(done?'Continue':'Start')+'</a><a href="'+SUBJECTS[k].file+'">All lessons</a><a href="'+SUBJECTS[k].file+'#practice">Practice set</a>'+(wrong?'<a href="'+SUBJECTS[k].file+'#redo">Redo pile ('+wrong+')</a>':'')+'</div></section>'}).join('');

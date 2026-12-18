@@ -29,6 +29,9 @@ the top of the lesson list, with lessons on an upcoming test first (tests are se
 **Works offline.** After one visit with a connection, the site opens with none (a service worker, `sw.js`, keeps
 the pages, KaTeX and fonts). When a newer version has downloaded, a note offers to reload.
 
+**Up next.** The home page shows the next unfinished lesson in each subject, with its minutes and how many questions
+are done, so one screen says where to pick up.
+
 **Phones and keyboards.** Every page fits a 375 px screen without sideways scrolling, even with text enlarged to 200%.
 A formula too wide for the screen scrolls on its own and can be reached with Tab. Checked with axe-core at 375 px; `tests/page.test.mjs` keeps it that way.
 

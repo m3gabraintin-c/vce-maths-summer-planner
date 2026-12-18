@@ -37,9 +37,15 @@ def nav(cur):
     items = [('index.html', 'Home', 'home'), ('methods.html', 'Methods 3&amp;4', 'methods'), ('specialist.html', 'Specialist 1&amp;2', 'specialist')]
     return ''.join(f'<a href="{h}"' + (' aria-current="page"' if k == cur else '') + f'>{t}</a>' for h, t, k in items)
 
-def load_days(data):
-    """Question ids and lesson count, read by running the data file in node."""
-    js = data + '\nconsole.log(JSON.stringify({n:DATA.days.length,ids:DATA.days.flatMap(d=>d.qs.map(q=>q.id))}));'
+# the subject page's own label and minutes helpers, so the home page's "Up next" matches the lesson list
+HELPERS = '\n'.join(re.findall(r'^const (?:TYPE|qmin|base|dayMin|topical|label)=.*$', shell, re.M))
+assert HELPERS.count('\nconst ') == 5, 'shell.html helpers moved: update HELPERS in build.py'
+
+def load_days(data, unit):
+    """Question ids, lesson count and [lesson, label, minutes, first id, end id] per lesson, read by running the data file in node."""
+    js = (data + f'\nconst UNIT={json.dumps(unit)};\n' + HELPERS +
+          '\nlet at=0;const lessons=DATA.days.map(d=>{const e=[d.d,label(d),dayMin(d),at,at+d.qs.length];at+=d.qs.length;return e});'
+          '\nconsole.log(JSON.stringify({n:DATA.days.length,ids:DATA.days.flatMap(d=>d.qs.map(q=>q.id)),lessons}));')
     return json.loads(subprocess.run(['node', '-'], input=js, capture_output=True, text=True, check=True).stdout)
 
 info = {}
@@ -49,10 +55,10 @@ for k, v in SUBJ.items():
     if os.path.exists(os.path.join(here, k, 'testprep.js')):  # extra lessons appended after the generated ones
         data += '\n' + rd(f'{k}/testprep.js').strip()
     data = re.sub(r'(notes:|"notes":)\[.*?\](,\s*"?days"?:)', lambda m: m.group(1) + json.dumps(v['notes'] + COMMON_NOTES) + m.group(2), data, count=1, flags=re.S)
-    meta = load_days(data)
+    meta = load_days(data, v['unit'])
     assert all(isinstance(i, str) and re.fullmatch(r'd\d+q\d+', i) for i in meta['ids']), k + ': every question needs a permanent id'
     assert len(meta['ids']) == len(set(meta['ids'])), k + ': duplicate question ids'
-    info[k] = dict(name=v['title'].replace('&', '&amp;'), blurb=v['blurb'], lessons=meta['n'], ids=meta['ids'])
+    info[k] = dict(name=v['title'].replace('&', '&amp;'), blurb=v['blurb'], lessons=meta['n'], ids=meta['ids'], days=meta['lessons'])
     page = shell
     for a, b in {'{{TITLE}}': v['title'].replace('&', '&amp;'), '{{H1}}': v['h1'], '{{SUBJ}}': k, '{{UNIT}}': v['unit'],
                  '{{UNITWORD}}': v['unitword'], '{{TESTS}}': json.dumps(v['tests']), '{{SEARCH}}': v['search'], '{{NAV}}': nav(k)}.items():
