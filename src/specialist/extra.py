@@ -2002,3 +2002,93 @@ X.append(dict(ch=4, focus=PACK+"Set 4 of 4: partial fractions (4D) with repeated
    r"<p>c</p>"+A(r"x^4+x+3&=x(x^3+1)+3",r"\frac{x^4+x+3}{x^3+1}&=x+\frac{3}{x^3+1}=\boxed{x+\frac{1}{x+1}+\frac{2-x}{x^2-x+1}}")+
    r"<p>d</p>"+A(r"\text{LHS}&=\frac{1+1+3}{2}=\frac52",r"\text{RHS}&=1+\frac12+\frac{1}{1}=\frac52\ \checkmark")),
 ]))
+
+# ================= Proof practice (SP15): 15 short proofs over two lessons =================
+# Lessons 108-109, Chapter 6. Each has a model proof and a full-marks checklist in its solution.
+def CL(*items): return r"<p><b>Full-marks checklist</b></p><ul>"+"".join("<li>"+i+"</li>" for i in items)+"</ul>"
+PROOF = "<b>Proof practice.</b> "
+
+X.append(dict(ch=6, focus=PROOF+"Part 1 of 2: eight short proofs, direct (6A), by contrapositive (6B) and by contradiction (6C). Write each proof in full before opening the model proof, then mark yourself against its checklist.", qs=[
+ dict(id="d108q1",sec="6A",kind="proof",tech="TF",min=8,q=r"Prove that the product of any two odd integers is odd.",
+  chk=[("expand((2*a+1)*(2*b+1))","expand(2*(2*a*b+a+b)+1)")],
+  s=r"<p>Let the integers be \(2a+1\) and \(2b+1\), where \(a,b\in\mathbb Z\).</p>"+A(r"(2a+1)(2b+1)&=4ab+2a+2b+1=2(2ab+a+b)+1")+
+   r"<p>\(2ab+a+b\) is an integer, so the product has the form \(2m+1\) and is odd. \(\blacksquare\)</p>"+
+   CL(r"Both odd numbers written with <i>different</i> letters (\(2a+1\), \(2b+1\)), each stated to be an integer",r"Product expanded and written as \(2(\dots)+1\)",r"Says why the bracket is an integer",r"A concluding sentence")),
+ dict(id="d108q2",sec="6A",kind="proof",tech="TF",min=8,q=r"Prove that the square of every integer has the form \(3k\) or \(3k+1\) for some integer \(k\).",
+  chk=[("expand((3*m)**2)","3*(3*m**2)"),("expand((3*m+1)**2)","expand(3*(3*m**2+2*m)+1)"),("expand((3*m+2)**2)","expand(3*(3*m**2+4*m+1)+1)")],
+  s=r"<p>Every integer \(n\) is \(3m\), \(3m+1\) or \(3m+2\) for some integer \(m\). Check each case:</p>"+
+   A(r"(3m)^2&=9m^2=3(3m^2)",r"(3m+1)^2&=9m^2+6m+1=3(3m^2+2m)+1",r"(3m+2)^2&=9m^2+12m+4=3(3m^2+4m+1)+1")+
+   r"<p>In every case \(n^2\) is \(3k\) or \(3k+1\) with \(k\) an integer. \(\blacksquare\)</p>"+
+   CL(r"States that the three cases cover every integer",r"All three cases worked, not just one",r"Each result written as \(3k\) or \(3k+1\) with \(k\) identified")),
+ dict(id="d108q3",sec="6A",kind="proof",tech="TF",min=8,q=r"Prove that \(x^2-4x+5\gt0\) for every real number \(x\).",
+  chk=[("expand((x-2)**2+1)","x**2-4*x+5")],
+  s=A(r"x^2-4x+5&=(x-2)^2+1",r"(x-2)^2&\ge0\quad\text{for all real }x",r"(x-2)^2+1&\ge1\gt0")+r"<p>So \(x^2-4x+5\gt0\) for every real \(x\). \(\blacksquare\)</p>"+
+   CL(r"Completes the square correctly",r"Gives the reason a square is at least 0",r"Ends with the strict inequality asked for")),
+ dict(id="d108q4",sec="6B",kind="proof",tech="TF",min=8,q=r"Let \(n\) be an integer. Prove that if \(5n+3\) is even, then \(n\) is odd.",
+  chk=[("5*(2*k)+3","2*(5*k+1)+1")],
+  s=r"<p>Prove the contrapositive: if \(n\) is even, then \(5n+3\) is odd.</p><p>Let \(n=2k\), \(k\in\mathbb Z\).</p>"+A(r"5n+3&=10k+3=2(5k+1)+1")+
+   r"<p>This is odd. The contrapositive is true, so the original statement is true. \(\blacksquare\)</p>"+
+   CL(r"Writes the contrapositive correctly (negate <i>and</i> swap)",r"Proves the contrapositive, not the converse",r"Says the original follows because it is equivalent to its contrapositive")),
+ dict(id="d108q5",sec="6B",kind="proof",tech="TF",min=8,q=r"Prove that if \(xy\) is irrational, then \(x\) is irrational or \(y\) is irrational.",
+  s=r"<p>Contrapositive: if \(x\) and \(y\) are both rational, then \(xy\) is rational.</p><p>Let \(x=\dfrac ab\) and \(y=\dfrac cd\) with \(a,b,c,d\in\mathbb Z\) and \(b,d\ne0\). Then \(xy=\dfrac{ac}{bd}\), where \(ac,bd\in\mathbb Z\) and \(bd\ne0\), so \(xy\) is rational.</p><p>The contrapositive holds, so the statement holds. \(\blacksquare\)</p>"+
+   CL(r"Negates \"\(x\) or \(y\) irrational\" as \"both rational\" (De Morgan)",r"Writes rationals as integer over non-zero integer",r"Checks the new denominator is non-zero")),
+ dict(id="d108q6",sec="6C",kind="proof",tech="TF",min=8,q=r"Prove that there is no smallest positive rational number.",
+  s=r"<p>Suppose there is a smallest positive rational number, \(q\).</p><p>Then \(\dfrac q2\) is rational (a rational divided by 2), and \(0\lt\dfrac q2\lt q\).</p><p>So \(\dfrac q2\) is a positive rational smaller than \(q\), which contradicts \(q\) being the smallest. Hence there is no smallest positive rational. \(\blacksquare\)</p>"+
+   CL(r"Opens by assuming the opposite",r"Builds a specific smaller positive rational and says why it is rational",r"Names the contradiction and concludes")),
+ dict(id="d108q7",sec="6C",kind="proof",tech="TF",min=8,q=r"Prove that \(\log_2 3\) is irrational.",
+  chk=[("log(3,2)","1.585")],
+  s=r"<p>\(\log_23\gt0\) since \(3\gt1\). Suppose \(\log_23=\dfrac pq\) with \(p,q\) positive integers.</p>"+A(r"2^{p/q}&=3",r"2^p&=3^q")+
+   r"<p>\(2^p\) is even (as \(p\ge1\)) and \(3^q\) is odd, so they can't be equal. This contradiction shows \(\log_23\) is irrational. \(\blacksquare\)</p>"+
+   CL(r"Justifies taking \(p,q\) positive",r"Converts the log statement to \(2^p=3^q\)",r"Uses parity (even \(\ne\) odd) for the contradiction")),
+ dict(id="d108q8",sec="6C",kind="proof",tech="TF",min=8,q=r"Prove that there are no integers \(x\) and \(y\) with \(x^2-y^2=10\).",
+  chk=[("expand((x-y)*(x+y))","x**2-y**2"),("(x+y)-(x-y)","2*y")],
+  s=r"<p>Suppose integers \(x,y\) satisfy \((x-y)(x+y)=10\).</p><p>\((x+y)-(x-y)=2y\) is even, so \(x-y\) and \(x+y\) are both even or both odd.</p>"+
+   r"<ul><li>Both odd: their product is odd, but 10 is even.</li><li>Both even: their product is a multiple of 4, but 10 isn't.</li></ul><p>Either way there is a contradiction, so no such integers exist. \(\blacksquare\)</p>"+
+   CL(r"Factorises as a difference of squares",r"Shows the two factors have the same parity",r"Rules out both cases")),
+]))
+
+X.append(dict(ch=6, focus=PROOF+"Part 2 of 2: seven proofs, six by induction (6F) and one if-and-only-if (6D). For induction, the checklist is the same every time: base case, assumption, step that uses it, conclusion.", qs=[
+ dict(id="d109q1",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(1+3+5+\dots+(2n-1)=n^2\) for all \(n\in\mathbb N\).",
+  chk=[("k**2+(2*(k+1)-1)","(k+1)**2")],
+  s=r"<p>Let \(P(n)\) be the statement. <b>Base:</b> \(n=1\): LHS \(=1\), RHS \(=1^2=1\). True.</p><p><b>Assume</b> \(P(k)\): \(1+3+\dots+(2k-1)=k^2\) for some \(k\in\mathbb N\).</p>"+
+   A(r"1+3+\dots+(2k-1)+(2k+1)&=k^2+2k+1&&\text{by the assumption}",r"&=(k+1)^2")+
+   r"<p>So \(P(k)\Rightarrow P(k+1)\). By induction \(P(n)\) is true for all \(n\in\mathbb N\). \(\blacksquare\)</p>"+
+   CL(r"Base case checked with both sides shown",r"Assumption stated for a general \(k\)",r"Step marks where the assumption is used",r"Conclusion mentions induction and all \(n\in\mathbb N\)")),
+ dict(id="d109q2",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}{2}\right)^2\) for all \(n\in\mathbb N\).",
+  chk=[("(k*(k+1)/2)**2+(k+1)**3","((k+1)*(k+2)/2)**2")],
+  s=r"<p><b>Base:</b> \(n=1\): LHS \(=1\), RHS \(=1^2=1\).</p><p><b>Assume</b> \(1^3+\dots+k^3=\dfrac{k^2(k+1)^2}{4}\).</p>"+
+   A(r"1^3+\dots+k^3+(k+1)^3&=\frac{k^2(k+1)^2}{4}+(k+1)^3",r"&=\frac{(k+1)^2\left(k^2+4k+4\right)}{4}",r"&=\left(\frac{(k+1)(k+2)}{2}\right)^2")+
+   r"<p>This is the statement for \(n=k+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>"+
+   CL(r"Base case",r"Assumption",r"Factorises out \((k+1)^2\) rather than expanding everything",r"Shows the result matches the target form",r"Conclusion")),
+ dict(id="d109q3",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(7^n-1\) is divisible by 6 for all \(n\in\mathbb N\).",
+  chk=[("expand(7*(7**k-1)+6)","7**(k+1)-1")],
+  s=r"<p><b>Base:</b> \(7^1-1=6\), divisible by 6.</p><p><b>Assume</b> \(7^k-1=6m\) for some integer \(m\).</p>"+
+   A(r"7^{k+1}-1&=7\cdot7^k-1=7(7^k-1)+6",r"&=7(6m)+6=6(7m+1)")+
+   r"<p>\(7m+1\) is an integer, so \(6\mid7^{k+1}-1\). By induction the result holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>"+
+   CL(r"Writes divisibility as \(=6m\) with \(m\) an integer",r"Rewrites \(7^{k+1}-1\) so \(7^k-1\) appears",r"Ends with \(6\times\)(integer)")),
+ dict(id="d109q4",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(3^{2n}-1\) is divisible by 8 for all \(n\in\mathbb N\).",
+  chk=[("expand(9*(9**k-1)+8)","9**(k+1)-1")],
+  s=r"<p><b>Base:</b> \(3^2-1=8\).</p><p><b>Assume</b> \(3^{2k}-1=8m\), \(m\in\mathbb Z\).</p>"+
+   A(r"3^{2(k+1)}-1&=9\cdot3^{2k}-1=9\left(3^{2k}-1\right)+8",r"&=72m+8=8(9m+1)")+
+   r"<p>So the statement holds for \(k+1\), and by induction for all \(n\in\mathbb N\). \(\blacksquare\)</p>"+
+   CL(r"Base case",r"Assumption with an integer \(m\)",r"Uses \(3^{2(k+1)}=9\cdot3^{2k}\)",r"Factor of 8 shown explicitly")),
+ dict(id="d109q5",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(2^n\gt n^2\) for all integers \(n\ge5\).",
+  chk=[("2**5-5**2","7"),("expand(k**2-2*k-1)","(k-1)**2-2")],
+  s=r"<p><b>Base:</b> \(n=5\): \(2^5=32\gt25=5^2\).</p><p><b>Assume</b> \(2^k\gt k^2\) for some integer \(k\ge5\).</p>"+
+   A(r"2^{k+1}&=2\cdot2^k\gt2k^2&&\text{by the assumption}",r"2k^2-(k+1)^2&=k^2-2k-1=(k-1)^2-2\ge14\gt0&&\text{as }k\ge5",r"\text{so }2^{k+1}&\gt2k^2\gt(k+1)^2")+
+   r"<p>By induction \(2^n\gt n^2\) for every integer \(n\ge5\). \(\blacksquare\)</p>"+
+   CL(r"Base case at \(n=5\), not \(n=1\)",r"Assumption keeps \(k\ge5\)",r"Proves the extra inequality \(2k^2\gt(k+1)^2\) and uses \(k\ge5\) there",r"Conclusion states the range \(n\ge5\)")),
+ dict(id="d109q6",sec="6F",kind="proof",tech="TF",q=r"Prove by induction that \(\dfrac{1}{1\times2}+\dfrac{1}{2\times3}+\dots+\dfrac{1}{n(n+1)}=\dfrac{n}{n+1}\) for all \(n\in\mathbb N\).",
+  chk=[("k/(k+1)+1/((k+1)*(k+2))","(k+1)/(k+2)")],
+  s=r"<p><b>Base:</b> \(n=1\): LHS \(=\tfrac12\), RHS \(=\tfrac12\).</p><p><b>Assume</b> the sum to \(k\) terms is \(\dfrac{k}{k+1}\).</p>"+
+   A(r"\frac{k}{k+1}+\frac{1}{(k+1)(k+2)}&=\frac{k(k+2)+1}{(k+1)(k+2)}",r"&=\frac{(k+1)^2}{(k+1)(k+2)}=\frac{k+1}{k+2}")+
+   r"<p>This is the formula for \(n=k+1\). By induction it holds for all \(n\in\mathbb N\). \(\blacksquare\)</p>"+
+   CL(r"Base case",r"Assumption",r"Adds the correct \((k+1)\)th term, \(\frac{1}{(k+1)(k+2)}\)",r"Simplifies to the target",r"Conclusion")),
+ dict(id="d109q7",sec="6D",kind="proof",tech="TF",q=r"Let \(n\) be an integer. Prove that \(3\mid n\) if and only if \(3\mid n^2\).",
+  chk=[("expand((3*m+1)**2)","expand(3*(3*m**2+2*m)+1)"),("expand((3*m+2)**2)","expand(3*(3*m**2+4*m+1)+1)")],
+  s=r"<p><b>(\(\Rightarrow\))</b> If \(n=3m\), then \(n^2=9m^2=3(3m^2)\), so \(3\mid n^2\).</p>"+
+   r"<p><b>(\(\Leftarrow\))</b> Contrapositive: if \(3\nmid n\) then \(3\nmid n^2\). Then \(n=3m+1\) or \(3m+2\):</p>"+
+   A(r"(3m+1)^2&=3(3m^2+2m)+1",r"(3m+2)^2&=3(3m^2+4m+1)+1")+
+   r"<p>Both leave remainder 1 on division by 3, so \(3\nmid n^2\). Both directions hold. \(\blacksquare\)</p>"+
+   CL(r"Proves <i>both</i> directions, labelled",r"Uses the contrapositive (or another valid method) for the harder direction",r"Covers both non-multiple cases")),
+]))

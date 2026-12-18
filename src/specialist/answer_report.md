@@ -2,24 +2,24 @@
 
 Written by `python3 verify_answers.py` (in `src/specialist`). It recomputes answers with SymPy and changes no question.
 
-1083 questions: **694 checked** (694 matched, 0 mismatched), 389 skipped.
+1098 questions: **707 checked** (707 matched, 0 mismatched), 391 skipped.
 
 | Skipped because | Questions |
 |---|---|
 | no machine-checkable form | 179 |
 | multiple choice: worked value not readable | 109 |
-| proof | 52 |
+| proof | 54 |
 | answer in words | 36 |
 | graph or diagram | 8 |
 | no boxed answer | 5 |
 
 | Check | Passed | Failed | Not confirmed |
 |---|---|---|---|
-| chk | 794 | 0 | 0 |
+| chk | 812 | 0 | 0 |
 | rewrite | 60 | 0 | 0 |
 | solve | 4 | 0 | 0 |
 | mc | 102 | 0 | 0 |
-| arith | 733 | 0 | 0 |
+| arith | 737 | 0 | 0 |
 | mma | 62 | 0 | 0 |
 
 See the top of `verify_answers.py` for what each check does.
