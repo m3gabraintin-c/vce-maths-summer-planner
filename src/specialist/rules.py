@@ -1,0 +1,73 @@
+# Formula and rules reference (SP12): the rules the Specialist lessons use, grouped by topic, written fresh.
+# Each rule names the textbook section it's taught in; the page links it to the first learn lesson with that section.
+# (section, rule name, KaTeX)
+R = [
+ ("Polynomials", [
+  ("4A", "Identities: equate coefficients", r"\(a_nx^n+\dots+a_0\equiv b_nx^n+\dots+b_0\iff a_k=b_k\text{ for every }k\)"),
+  ("4A", "Division", r"\(P(x)=D(x)Q(x)+R(x),\quad\deg R\lt\deg D\)"),
+  ("4A", "Remainder theorem", r"\(P(x)\div(ax+b)\text{ leaves remainder }P\!\left(-\tfrac ba\right)\)"),
+  ("4A", "Factor theorem", r"\(P\!\left(-\tfrac ba\right)=0\iff(ax+b)\text{ is a factor of }P(x)\)"),
+  ("4A", "Sum and difference of cubes", r"\(a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)\)"),
+  ("4B", "Quadratic formula", r"\(ax^2+bx+c=0\Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\)"),
+  ("4B", "Discriminant", r"\(\Delta=b^2-4ac:\ \Delta\gt0\text{ two, }\Delta=0\text{ one, }\Delta\lt0\text{ no real roots}\)"),
+ ]),
+ ("Partial fractions", [
+  ("4D", "Distinct linear factors", r"\(\dfrac{px+q}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}\)"),
+  ("4D", "Repeated linear factor", r"\(\dfrac{px+q}{(x-a)^2}=\dfrac{A}{x-a}+\dfrac{B}{(x-a)^2}\)"),
+  ("4D", "Irreducible quadratic factor", r"\(\dfrac{px^2+qx+r}{(x-a)(x^2+k)}=\dfrac{A}{x-a}+\dfrac{Bx+C}{x^2+k},\ k\gt0\)"),
+  ("4D", "Improper fractions", r"\(\text{if }\deg(\text{top})\ge\deg(\text{bottom}),\text{ divide first: }\dfrac{P}{D}=Q+\dfrac{R}{D}\)"),
+ ]),
+ ("Sequences and series", [
+  ("3B", "Arithmetic sequence", r"\(t_n=a+(n-1)d\)"),
+  ("3C", "Arithmetic series", r"\(S_n=\dfrac n2\big(2a+(n-1)d\big)=\dfrac n2(a+\ell)\)"),
+  ("3D", "Geometric sequence", r"\(t_n=ar^{n-1}\)"),
+  ("3E", "Geometric series", r"\(S_n=\dfrac{a(r^n-1)}{r-1},\ r\ne1\)"),
+  ("3H", "Infinite geometric series", r"\(S_\infty=\dfrac{a}{1-r},\ |r|\lt1\)"),
+  ("3G", "First-order recurrence", r"\(t_n=rt_{n-1}+d\)"),
+ ]),
+ ("Counting and proof", [
+  ("9B", "Arrangements", r"\({}^nP_r=\dfrac{n!}{(n-r)!}\)"),
+  ("9E", "Selections", r"\({}^nC_r=\dbinom nr=\dfrac{n!}{r!\,(n-r)!}\)"),
+  ("9G", "Pascal's identity", r"\(\dbinom nr=\dbinom{n-1}{r-1}+\dbinom{n-1}{r}\)"),
+  ("9I", "Inclusion–exclusion", r"\(|A\cup B|=|A|+|B|-|A\cap B|\)"),
+  ("6B", "Contrapositive", r"\(P\Rightarrow Q\ \text{ is equivalent to }\ \neg Q\Rightarrow\neg P\)"),
+  ("6F", "Induction", r"\(P(1)\text{ true, and }P(k)\Rightarrow P(k+1)\text{ for all }k\ge1\ \Rightarrow\ P(n)\text{ true for all }n\in N\)"),
+  ("7A", "De Morgan's laws", r"\((A\cup B)'=A'\cap B',\quad(A\cap B)'=A'\cup B'\)"),
+ ]),
+ ("Matrices and transformations", [
+  ("11D", "2 × 2 inverse", r"\(\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\ ad-bc\ne0\)"),
+  ("11D", "Determinant", r"\(\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc\)"),
+  ("11E", "Solving a system", r"\(AX=B\Rightarrow X=A^{-1}B\)"),
+  ("11B", "Products", r"\((AB)^{-1}=B^{-1}A^{-1},\quad AB\ne BA\text{ in general}\)"),
+  ("20C", "Rotation by θ anticlockwise", r"\(\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}\)"),
+  ("20C", "Reflection in y = x tan θ", r"\(\begin{bmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{bmatrix}\)"),
+  ("20G", "Area scale factor", r"\(\text{area of image}=|\det T|\times\text{area of original}\)"),
+ ]),
+ ("Trigonometry", [
+  ("15B", "Sine rule", r"\(\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\)"),
+  ("15C", "Cosine rule", r"\(a^2=b^2+c^2-2bc\cos A\)"),
+  ("15D", "Area of a triangle", r"\(\text{Area}=\tfrac12ab\sin C\)"),
+  ("15E", "Arc and sector", r"\(\ell=r\theta,\quad A=\tfrac12r^2\theta\ \ (\theta\text{ in radians})\)"),
+  ("16A", "Pythagorean identities", r"\(\sin^2x+\cos^2x=1,\quad1+\tan^2x=\sec^2x,\quad1+\cot^2x=\operatorname{cosec}^2x\)"),
+  ("16B", "Compound angles", r"\(\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y,\quad\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\)"),
+  ("16B", "Double angles", r"\(\sin2x=2\sin x\cos x,\quad\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1\)"),
+  ("16C", "a cos x + b sin x", r"\(a\cos x+b\sin x=r\cos(x-\alpha),\quad r=\sqrt{a^2+b^2},\ \tan\alpha=\tfrac ba\)"),
+  ("17A", "Inverse circular ranges", r"\(\sin^{-1}:[-\tfrac\pi2,\tfrac\pi2],\quad\cos^{-1}:[0,\pi],\quad\tan^{-1}:(-\tfrac\pi2,\tfrac\pi2)\)"),
+ ]),
+ ("Complex numbers", [
+  ("18A", "Imaginary unit", r"\(i^2=-1,\quad z=a+bi,\ \overline z=a-bi\)"),
+  ("18B", "Division", r"\(\dfrac{z}{w}=\dfrac{z\,\overline w}{|w|^2}\)"),
+  ("18C", "Modulus", r"\(|a+bi|=\sqrt{a^2+b^2},\quad z\overline z=|z|^2\)"),
+  ("18E", "Conjugate root theorem", r"\(P\text{ with real coefficients and }P(z)=0\Rightarrow P(\overline z)=0\)"),
+  ("18F", "Polar form", r"\(z=r\operatorname{cis}\theta=r(\cos\theta+i\sin\theta),\quad\theta\in(-\pi,\pi]\)"),
+  ("18F", "Products in polar form", r"\(r_1\operatorname{cis}\theta_1\cdot r_2\operatorname{cis}\theta_2=r_1r_2\operatorname{cis}(\theta_1+\theta_2)\)"),
+ ]),
+ ("Vectors and kinematics", [
+  ("21B", "Magnitude and unit vector", r"\(|x\mathbf i+y\mathbf j|=\sqrt{x^2+y^2},\quad\hat{\mathbf a}=\dfrac{\mathbf a}{|\mathbf a|}\)"),
+  ("21C", "Scalar product", r"\(\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2=|\mathbf a||\mathbf b|\cos\theta\)"),
+  ("21C", "Perpendicular vectors", r"\(\mathbf a\perp\mathbf b\iff\mathbf a\cdot\mathbf b=0\)"),
+  ("21D", "Projection", r"\(\text{scalar resolute }\mathbf a\cdot\hat{\mathbf b},\quad\text{vector resolute }(\mathbf a\cdot\hat{\mathbf b})\hat{\mathbf b}\)"),
+  ("23A", "Rates of change", r"\(v=\dfrac{dx}{dt},\quad a=\dfrac{dv}{dt}\)"),
+  ("23C", "Constant acceleration", r"\(v=u+at,\quad s=ut+\tfrac12at^2,\quad v^2=u^2+2as,\quad s=\tfrac12(u+v)t\)"),
+ ]),
+]

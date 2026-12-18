@@ -14,6 +14,9 @@ Topics can be done in any order. **Continue** opens the first lesson you haven't
 only, skipping questions you've done). **Redo pile** steps through every question marked
 *Got wrong / redo* that you haven't redone yet; the "Redo flagged questions" lessons show them too.
 
+**Formulas** (Specialist) lists the rules the lessons use by topic, each linking to the lesson that teaches it
+(`src/specialist/rules.py`).
+
 **Rate each lesson** 1 to 3 (shaky, okay, solid) under its questions. Shaky lessons show in a **Revisit** list at
 the top of the lesson list, with lessons on an upcoming test first (tests are set per subject in `src/build.py`).
 

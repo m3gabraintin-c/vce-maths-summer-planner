@@ -109,6 +109,17 @@ for d in days:
             kinds = [q['kind'] for q in d['qs']]
             assert 5 <= kinds.count('mc') <= 8 and kinds.count('ext') >= 2
 
+# formula and rules page: each rule links to the first learn lesson that teaches its section
+from rules import R
+first = {}
+for d in days:
+    if d['type'] == 'learn':
+        for sc in d['secs']: first.setdefault(sc, d['d'])
+rules = []
+for topic, rs in R:
+    for sec, name, tex in rs: assert sec in first, f'rule {name}: no learn lesson teaches {sec}'
+    rules.append(dict(t=topic, r=[dict(n=name, f=tex, sec=sec, d=first[sec]) for sec, name, tex in rs]))
+
 notes = [
  "Order follows the book. Revision chapters 5, 10, 13, 19 and 22 get no days of their own: their job is done by the chapter reviews, the consolidation days and Week 9.",
  "Chapter 1 (Reviewing algebra) is packed into one day because it revises Year 10 skills. Kinematics, the book's online Chapter 23, comes last and uses basic differentiation and antidifferentiation from Mathematical Methods.",
@@ -116,7 +127,7 @@ notes = [
  "Your ticks and flags are saved in this browser only. Use Export progress now and then to keep a backup file.",
 ]
 data = ('const DATA={chapters:' + json.dumps({str(k): v for k, v in CH.items()}) + ',\nsections:' + json.dumps(SEC) +
-        ',\nnotes:' + json.dumps(notes) + ',\ndays:[\n' + ',\n'.join(js(d) for d in days) + '\n]};')
+        ',\nrules:' + js(rules) + ',\nnotes:' + json.dumps(notes) + ',\ndays:[\n' + ',\n'.join(js(d) for d in days) + '\n]};')
 out = sys.argv[1] if len(sys.argv) > 1 else 'data.js'
 open(out, 'w').write(data + '\n')
 print('wrote', out, len(data), 'bytes')
