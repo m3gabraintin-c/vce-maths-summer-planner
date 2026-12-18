@@ -69,12 +69,12 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
 .revisit{border-left:4px solid var(--red);padding-left:12px}
-.hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}
+.ctl[hidden],.hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}
 .tool summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.tool input{width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper)}
 .argand{display:block;width:100%;max-width:340px;margin:12px 0;background:var(--paper);border:1.5px solid var(--line);border-radius:10px}.argand .gr{stroke:var(--line);stroke-width:1}.argand .ax{stroke:var(--ink);stroke-width:1.5}.argand text{font-size:13px;fill:var(--ink)}
 .mgrid{display:grid;grid-template-columns:auto 5em 5em auto;grid-template-rows:auto auto;gap:6px;align-items:center;margin:10px 0}.mgrid .br{grid-row:1/3;grid-column:1;}.mgrid .br:last-child{grid-column:4}.mgrid #ma{grid-area:1/2}.mgrid #mb{grid-area:1/3}.mgrid #mc{grid-area:2/2}.mgrid #md{grid-area:2/3}.mgrid .br{font-size:64px;line-height:1;font-weight:300}.mgrid input{width:5em;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);text-align:center}
 .argand .sq0{fill:none;stroke:#1f4fa3;stroke-opacity:.35;stroke-dasharray:4 3}.argand .f0{fill:none;stroke:#c2410c;stroke-opacity:.35;stroke-dasharray:4 3}.argand .sq1{fill:#1f4fa3;fill-opacity:.18;stroke:#1f4fa3;stroke-width:2}.argand .f1{fill:#c2410c;fill-opacity:.25;stroke:#c2410c;stroke-width:2}
-.graph{max-width:420px}.graph .gfn{fill:none;stroke:#1f4fa3;stroke-width:2.5}.graph .gd{fill:none;stroke:#c2410c;stroke-width:2;stroke-dasharray:6 4}.graph .gsp{fill:#1f4fa3}.graph .gz{fill:#c2410c}
+.graph{max-width:420px}.graph .din{fill:#1f4fa3;fill-opacity:.55}.graph .dout{fill:#94a3b8;fill-opacity:.45}.graph .gfn{fill:none;stroke:#1f4fa3;stroke-width:2.5}.graph .gd{fill:none;stroke:#c2410c;stroke-width:2;stroke-dasharray:6 4}.graph .gsp{fill:#1f4fa3}.graph .gz{fill:#c2410c}
 .tt{border-collapse:collapse;width:100%;font-size:15px}.tt th,.tt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tt td:nth-child(2),.tt th{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
@@ -524,6 +524,49 @@ const GRAPH={title:'Graph of f and f′',
         '<p class="meta">Each one is where f′(x) = 0 (the orange curve crosses or touches the x-axis). Coordinates are rounded to 3 decimal places: solve f′(x) = 0 by hand for exact values.</p>'
         :'<p>No stationary points between x = '+num(lo)+' and x = '+num(hi)+': f′(x) is never 0 there.</p>')}};
 TOOLS.methods={1:GRAPH,2:GRAPH,3:GRAPH,11:GRAPH}; // the differentiation parts
+const prob={ // binomial and normal probabilities, plain JS
+  binom(n,p){const lp=Math.log(p),lq=Math.log(1-p),L=[n*lq];for(let k=0;k<n;k++)L.push(L[k]+Math.log((n-k)/(k+1))+lp-lq);
+    return p===0?L.map((_,k)=>k===0?1:0):p===1?L.map((_,k)=>k===n?1:0):L.map(Math.exp)},
+  normPdf:(x,m,s)=>Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI)),
+  normBetween(a,b,m,s){const lo=Math.max(a,m-12*s),hi=Math.min(b,m+12*s);if(hi<=lo)return 0;const N=4000,h=(hi-lo)/N;let t=prob.normPdf(lo,m,s)+prob.normPdf(hi,m,s);
+    for(let i=1;i<N;i++)t+=(i%2?4:2)*prob.normPdf(lo+i*h,m,s);return Math.min(1,t*h/3)}, // Simpson's rule: error far below 4 decimal places
+};
+const DIST={title:'Binomial and normal probabilities',
+  html:()=>'<p>Choose a distribution and an interval. Leave an end blank for no limit. The shaded part of the graph is the probability.</p>'+
+    '<div class="ctl" role="radiogroup" aria-label="Distribution"><label class="chk"><input type="radio" name="dk" value="b" checked> Binomial</label><label class="chk"><input type="radio" name="dk" value="n"> Normal</label></div>'+
+    '<div class="ctl" id="dpb"><label>n = <input id="dn" value="20" inputmode="numeric" style="width:5em"></label><label>p = <input id="dp" value="0.3" inputmode="decimal" style="width:5em"></label></div>'+
+    '<div class="ctl" id="dpn" hidden><label>μ = <input id="dm" value="50" inputmode="decimal" style="width:5em"></label><label>σ = <input id="ds" value="10" inputmode="decimal" style="width:5em"></label></div>'+
+    '<div class="ctl"><label><input id="da" value="4" inputmode="decimal" style="width:5em" aria-label="lower end"></label><span id="drel">≤ X ≤</span><label><input id="db" value="8" inputmode="decimal" style="width:5em" aria-label="upper end"></label></div>'+
+    '<div id="dout" aria-live="polite"></div>',
+  update(){const o=$('#dout'),bin=$('input[name=dk]:checked').value==='b';$('#dpb').hidden=!bin;$('#dpn').hidden=bin;$('#drel').textContent=bin?'≤ X ≤':'< X <';
+    const rd=id=>{const v=$('#'+id).value.trim().replace('−','-');return v===''?null:+v},bad=m=>{o.innerHTML='<p class="msg">'+m+'</p>'};
+    let a=rd('da'),b=rd('db');if([a,b].some(v=>v!==null&&!Number.isFinite(v)))return bad('Each end must be a number, or blank for no limit.');
+    const W=340,H=200,f4=v=>v.toFixed(4);
+    if(bin){const n=rd('dn'),p=rd('dp');
+      if(!Number.isInteger(n)||n<1||n>1000)return bad('n must be a whole number from 1 to 1000.');if(p===null||!(p>=0&&p<=1))return bad('p must be between 0 and 1.');
+      a=a===null?0:Math.ceil(a);b=b===null?n:Math.floor(b);const P=prob.binom(n,p),pr=a>b?0:P.slice(Math.max(0,a),Math.min(n,b)+1).reduce((s,v)=>s+v,0);
+      const lo=Math.max(0,Math.floor(n*p-4.5*Math.sqrt(n*p*(1-p))-1)),hi=Math.min(n,Math.ceil(n*p+4.5*Math.sqrt(n*p*(1-p))+1)),top=Math.max(...P.slice(lo,hi+1)),bw=W/(hi-lo+1);
+      const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Bar chart of the binomial distribution, with the bars from '+a+' to '+b+' shaded">'+
+        P.slice(lo,hi+1).map((v,i)=>{const k=lo+i,h=v/top*(H-10);return '<rect x="'+(i*bw+bw*.1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+(bw*.8).toFixed(1)+'" height="'+h.toFixed(1)+'" class="'+(k>=a&&k<=b?'din':'dout')+'"/>'}).join('')+
+        '<line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/><text x="2" y="'+(H+15)+'">'+lo+'</text><text x="'+(W-2)+'" y="'+(H+15)+'" text-anchor="end">'+hi+'</text></svg>';
+      o.innerHTML='<p><b>X ~ Bi('+n+', '+num(p)+'):&nbsp; Pr('+a+' ≤ X ≤ '+b+') = '+f4(pr)+'</b></p>'+svg+
+        '<p>E(X) = np = '+num(n*p)+', &nbsp;sd(X) = √(np(1 − p)) = '+num(Math.sqrt(n*p*(1-p)))+'</p>'+
+        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>binomCdf('+n+','+num(p).replace('−','-')+','+a+','+b+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>binomialCDf('+a+','+b+','+n+','+num(p).replace('−','-')+')</code></td></tr></tbody></table>'+
+        '<p class="meta">For one value, Pr(X = k), use binomPdf(n, p, k). For "more than 4" use a lower end of 5: binomial counts are whole numbers.</p>'}
+    else{const m=rd('dm'),s=rd('ds');if(m===null||!Number.isFinite(m))return bad('μ must be a number.');if(!(s>0))return bad('σ must be a positive number.');
+      const A=a===null?-Infinity:a,B=b===null?Infinity:b,pr=A>=B?0:prob.normBetween(A,B,m,s),x0=m-4*s,x1=m+4*s,X=x=>(x-x0)/(x1-x0)*W,top=prob.normPdf(m,m,s),Y=y=>H-y/top*(H-10);
+      const pts=[];for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;pts.push([x,prob.normPdf(x,m,s)])}
+      const sh=pts.filter(([x])=>x>=A&&x<=B),cl=v=>Math.min(x1,Math.max(x0,v));
+      const area=A<B&&cl(A)<cl(B)?'<path class="din" d="M'+X(cl(A)).toFixed(1)+' '+H+' '+[[cl(A),prob.normPdf(cl(A),m,s)],...sh,[cl(B),prob.normPdf(cl(B),m,s)]].map(([x,y])=>'L'+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')+' L'+X(cl(B)).toFixed(1)+' '+H+'Z"/>':'';
+      const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Normal curve with the region from '+(a===null?'minus infinity':num(a))+' to '+(b===null?'infinity':num(b))+' shaded">'+area+
+        '<path class="gfn" d="'+pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')+'"/><line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/>'+
+        [-2,0,2].map(k=>'<text x="'+X(m+k*s)+'" y="'+(H+15)+'" text-anchor="middle">'+num(m+k*s)+'</text>').join('')+'</svg>';
+      const lim=v=>v===null?'':num(v).replace('−','-'),tl=a===null?'-∞':lim(a),tu=b===null?'∞':lim(b);
+      o.innerHTML='<p><b>X ~ N('+num(m)+', '+num(s)+'²):&nbsp; Pr('+(a===null&&b===null?'−∞ &lt; X &lt; ∞':a===null?'X &lt; '+num(b):b===null?'X &gt; '+num(a):num(a)+' &lt; X &lt; '+num(b))+') = '+f4(pr)+'</b></p>'+svg+
+        (a!==null&&b!==null?'<p>Standardised: Pr('+num((a-m)/s)+' &lt; Z &lt; '+num((b-m)/s)+')</p>':'')+
+        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>normCdf('+tl+','+tu+','+lim(m)+','+lim(s)+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>normCDf('+tl+','+tu+','+lim(s)+','+lim(m)+')</code></td></tr></tbody></table>'+
+        '<p class="meta">For a normal variable, &lt; and ≤ give the same probability. To go the other way (a value from a probability), use invNorm on the calculator.</p>'}}};
+TOOLS.methods[7]=TOOLS.methods[9]=TOOLS.methods[10]=DIST; // binomial, normal, sample proportions
 const toolFor=d=>topical(d)&&TOOLS[SUBJ]?.[d.ch];
 function toolHTML(d){const t=toolFor(d);return t?'<details class="block tool" id="tool"><summary><b>'+t.title+'</b>&nbsp;· interactive</summary><div id="toolbody">'+t.html()+'</div></details>':''}
 function renderDay(qn){ // the lesson screen: preview, then its questions one at a time
