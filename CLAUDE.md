@@ -39,6 +39,7 @@ src/specialist/     Python generator -> data.js
   week1-9.py          lessons 1-63 content
   extra.py            lessons 64+ (extra practice, test prep), each question can carry chk answer checks
   selfcheck.py        three quick self-check questions per learn lesson (field `sc`, not ticked or counted)
+  rules.py            the Formulas page (DATA.rules): rules by topic, each tied to a textbook section
   answer_check.py     the chk evaluator shared by build.py and verify_answers.py
   verify_answers.py   recomputes every answer it can read; writes answer_report.md
   mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)

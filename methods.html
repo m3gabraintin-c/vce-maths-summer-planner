@@ -69,6 +69,7 @@ body.dayview header,body.dayview footer{display:none}body.dayview .page{margin-t
 .sum ul{padding-left:20px}.sum li{margin:6px 0}
 .ex{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
 .revisit{border-left:4px solid var(--red);padding-left:12px}
+.hbtn[hidden]{display:none}.rules dl{margin:0}.rules dt{font-weight:600;margin-top:12px}.rules dt a{font-weight:400;font-size:14px;margin-left:6px}.rules dd{margin:4px 0 0;overflow-x:auto;padding:2px 0}
 .sc{margin-top:22px;padding-top:14px;border-top:1.5px dashed var(--line)}.sc h3{margin:0 0 4px}.scq{margin:12px 0}.scq p{margin:0 0 8px}
 .q{border-top:1px solid var(--line);padding:18px 0}
 .qh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
@@ -147,6 +148,7 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
  <div class="ctl">
   <button class="pri" id="cont">Continue</button>
   <a class="hbtn" href="#practice">Practice set</a>
+  <a class="hbtn" href="#rules" id="rulesbtn" hidden>Formulas</a>
   <a class="hbtn" href="#redo" id="redobtn">Redo pile</a>
   <button id="exp">Export progress</button>
   <label class="chk" style="font-weight:600">Import progress<input type="file" id="imp" accept="application/json,.json" style="width:1px;opacity:0;position:absolute"></label>
@@ -425,15 +427,22 @@ function renderSetEnd(){
    '<div class="ctl">'+(redo?link('#redo','Go through the pile again','back'):link('#practice','Another practice set','back'))+(wrong&&!redo?link('#redo','Open the redo pile'):'')+'</div>';
   $('#qbox').querySelectorAll('.ctl a').forEach(a=>a.classList.add('hbtn'));
 }
+function renderRules(){ // formula and rules reference: each rule links to the lesson that teaches it
+  $('#page').innerHTML='<h2>Formulas and rules</h2><p class="meta">The rules the lessons use, by topic. Each one links to the lesson that teaches it.</p>'+
+    DATA.rules.map(g=>'<section class="block rules"><h3>'+esc(g.t)+'</h3><dl>'+g.r.map(r=>'<dt>'+esc(r.n)+' <a href="#day-'+r.d+'">'+esc(r.sec)+' · Lesson '+r.d+'</a></dt><dd>'+r.f+'</dd>').join('')+'</dl></section>').join('')+
+    '<nav class="dnav bot">'+link('#days','← All lessons','back')+'</nav>';
+  math($('#page'));
+}
 function route(){
   const h=location.hash;
   if(h==='#continue'){location.replace('#day-'+nextLesson());return}
   if(h==='#redo'){PS={kind:'redo',ids:redoIds(),n:0};keepPS();location.replace('#set');return}
   const m=h.match(/^#day-(\d+)(?:-q(?:-(\d+))?)?$/);cur=m?Math.min(N,Math.max(1,+m[1])):0;
-  const other=h==='#practice'||h==='#set',open=!!cur||other;
+  const other=h==='#practice'||h==='#set'||(h==='#rules'&&!!DATA.rules),open=!!cur||other;
   $('#list').hidden=open;$('#page').hidden=!open;$('#chblock').hidden=open;document.body.classList.toggle('dayview',open);
   if(cur){scrollTo(0,0);renderDay(/-q/.test(h)?Math.max(1,+m[2]||1):0)}
   else if(h==='#practice'){scrollTo(0,0);renderPracticeSetup()}
+  else if(h==='#rules'&&DATA.rules){scrollTo(0,0);renderRules()}
   else if(h==='#set'){scrollTo(0,0);renderSet()}
   else renderList();
 }
@@ -451,6 +460,7 @@ $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
 wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}all()});
 addEventListener('hashchange',route);
 
+if(DATA.rules)$('#rulesbtn').hidden=false;
 $('#notes').innerHTML=DATA.notes.map(n=>'<p>'+n+'</p>').join('');
 if(!canStore)$('#msg').textContent=STORE_MSG;
 all();

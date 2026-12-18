@@ -7,7 +7,7 @@ const DATA=new Function(src+';return DATA')();
 let n=0,bad=0;
 const strs=[];
 const walk=v=>{if(typeof v==='string')strs.push(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk)};
-walk(DATA.days);
+walk(DATA.days);walk(DATA.rules||[]);
 for(const s of strs){
   const re=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g;let m;let rest=s;
   while((m=re.exec(s))){n++;const tex=m[1]??m[2];if(/[<>]/.test(tex)){bad++;console.log('ANGLE',tex.slice(0,80))}try{katex.renderToString(tex,{displayMode:!!m[1],throwOnError:true})}catch(e){bad++;console.log('ERR',e.message.slice(0,120),'|',tex.slice(0,100))}}

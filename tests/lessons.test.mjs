@@ -66,3 +66,12 @@ test('specialist: the Chapter 4 test prep comes right before the practice pack, 
   assert.ok([...prep, ...pack].every(d => d.ch === 4));
   assert.equal(pack[0].d, prep.at(-1).d + 1);
 });
+
+test('specialist: every formula-page rule links to a learn lesson that teaches its section', () => {
+  assert.ok(S.rules?.length >= 8, 'formula page groups');
+  for (const g of S.rules) for (const r of g.r) {
+    const d = S.days[r.d - 1];
+    assert.ok(d && d.type === 'learn' && d.secs.includes(r.sec), `${r.n}: lesson ${r.d} doesn't teach ${r.sec}`);
+    assert.match(r.f, /^\\\(.*\\\)$/s, `${r.n}: formula must be one inline-maths expression`);
+  }
+});
