@@ -110,3 +110,17 @@ test('specialist.html: Argand diagram tool on complex numbers lessons', { skip }
   await page.fill('#az', 'nonsense');
   assert.match(await page.textContent('#aout'), /Write each number as a \+ bi/);
 });
+
+test('specialist.html: matrix transformation tool on transformations lessons', { skip }, async t => {
+  const { page } = await open(t);
+  const d = pageData('specialist').days.find(d => d.type === 'learn' && d.ch === 20);
+  await page.goto(SITE + 'specialist.html#day-' + d.d);
+  await page.click('#tool summary');
+  await page.click('[data-mx="0,-1,1,0"]'); // rotate 90°
+  assert.match(await page.textContent('#mout b'), /= 1$/);
+  assert.match(await page.locator('#mout .tt').innerText(), /\(1, 0\)\s+\(0, 1\)/);
+  for (const [id, v] of [['ma', '1'], ['mb', '2'], ['mc', '2'], ['md', '4']]) await page.fill('#' + id, v);
+  assert.match(await page.textContent('#mout'), /determinant is 0/);
+  await page.fill('#ma', 'x');
+  assert.match(await page.textContent('#mout'), /must be a number/);
+});

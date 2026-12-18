@@ -20,6 +20,9 @@ only, skipping questions you've done). **Redo pile** steps through every questio
 The complex numbers lessons (Specialist chapter 18) have an interactive **Argand diagram**: type z and w to see z, w,
 z + w, zw and the conjugate of z plotted, with modulus and argument listed as text.
 
+The transformations lessons (Specialist chapter 20) have a **Matrix transformation** tool: enter a 2 × 2 matrix to see
+the unit square and an F shape transformed, with the determinant explained as the area scale factor.
+
 **Rate each lesson** 1 to 3 (shaky, okay, solid) under its questions. Shaky lessons show in a **Revisit** list at
 the top of the lesson list, with lessons on an upcoming test first (tests are set per subject in `src/build.py`).
 
