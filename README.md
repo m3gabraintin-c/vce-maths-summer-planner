@@ -34,6 +34,10 @@ the pages, KaTeX and fonts). When a newer version has downloaded, a note offers 
 x, numbers, e, π, + − × ÷ ^, sin, cos, tan, exp, ln and sqrt, and it shows f′(x), draws both graphs and lists the stationary
 points with their nature. No library and no `eval`: a small parser in `src/shell.html` (`fx`) differentiates symbolically.
 
+**Binomial and normal probabilities.** Methods Parts 7, 9 and 10 have a tool: pick Bi(n, p) or N(μ, σ²) and an interval,
+see the shaded graph, the probability to 4 decimal places and the matching TI-Nspire and ClassPad commands.
+`tests/page.test.mjs` checks its numbers against SymPy.
+
 **Up next.** The home page shows the next unfinished lesson in each subject, with its minutes and how many questions
 are done, so one screen says where to pick up.
 
