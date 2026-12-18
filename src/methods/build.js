@@ -44,7 +44,7 @@ const chks = [];
 DATA.days.forEach(d => [...d.examples.map((e, j) => [e, 'ex' + (j + 1)]), ...d.qs.map((q, j) => [q, 'q' + (j + 1)])].forEach(([o, w]) => {
   if (!o.chk) return;
   const list = Array.isArray(o.chk[0]) ? o.chk : [o.chk];
-  list.forEach(c => chks.push({ where: 'day ' + d.d + ' ' + w, lhs: c[0], rhs: c[1] }));
+  list.forEach(c => chks.push({ where: 'day ' + d.d + ' ' + w, id: o.id, lhs: c[0], rhs: c[1] }));
   delete o.chk;
 }));
 

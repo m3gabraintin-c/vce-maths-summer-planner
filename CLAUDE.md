@@ -92,6 +92,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 - Methods lessons 1-63 keep their checks in Mathematica (`chk:[lhs, rhs]`). `src/methods/sympy_check.py` translates and runs them
   without Wolfram (289 of 297; the rest are listed in chk_report.md). A new `chk` there must pass it, so stick to the functions it
   handles (D, Integrate, Solve, Limit, Sum, CDF/PDF/InverseCDF of Normal/Binomial, MaxValue, ...).
+- 548 of the 725 questions in Methods lessons 1-63 have no `chk` yet; they're listed in `src/methods/unchecked.txt`.
+  `tests/methods-build.test.mjs` fails if a question has neither, or if a listed one gains a `chk` (then delete its line).
 - Methods lessons 1-63 can't be rebuilt without wolframscript. To fix their content, edit BOTH the
   `d0*.js` source and `src/methods/data.js`; a test fails if their questions drift apart.
 

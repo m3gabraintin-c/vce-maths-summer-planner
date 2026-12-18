@@ -95,6 +95,7 @@ src/
 cd src/specialist && python3 build.py && cd ../..   # only if Specialist content changed (needs: pip install sympy)
 node src/methods/build.js                            # only if Methods content changed (needs wolframscript)
 python3 src/methods/sympy_check.py                   # runs lessons 1-63's answer checks in SymPy (no Wolfram); writes chk_report.md
+                                                     # questions without a check are listed in src/methods/unchecked.txt
 python3 src/methods/testprep.py                      # only if Part 11 (Methods lessons 64+) changed (needs sympy)
 python3 src/methods/drills.py                        # only if the tech-free drills (Methods lessons 69-78) changed (needs sympy)
 python3 src/methods/rules.py                         # only if the Methods Formulas page changed
