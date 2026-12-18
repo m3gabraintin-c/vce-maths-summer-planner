@@ -93,6 +93,23 @@ test('index.html: home page counts both subjects', { skip }, async t => {
   assert.ok(cards.some(c => c.includes('Methods') && c.includes(`1 / ${total(meth)}`)), cards.join('\n'));
 });
 
+test('index.html: Up next shows the first unfinished lesson of each subject and links to it', { skip }, async t => {
+  const spec = pageData('specialist'), meth = pageData('methods');
+  const d1 = spec.days[0], done = Object.fromEntries(d1.qs.map(q => [q.id, 1])); // all of Specialist lesson 1 done
+  const m1 = meth.days[0];
+  const { page } = await open(t, {
+    'sm12-planner-v1': { done, wrong: {}, redo: {} },
+    'mm34-planner-v1': { done: { [m1.qs[0].id]: 1 }, wrong: {}, redo: {}, v: 2 },
+  });
+  await page.goto(SITE);
+  const links = await page.locator('#upnextl a').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.textContent]));
+  const s2 = spec.days.find(d => d.qs.length && d.d !== d1.d);
+  assert.equal(links[0][0], 'specialist.html#day-' + s2.d);
+  assert.match(links[0][1], new RegExp(`Lesson ${s2.d} .*0 of ${s2.qs.length} questions done`));
+  assert.equal(links[1][0], 'methods.html#day-' + m1.d);
+  assert.match(links[1][1], new RegExp(`1 of ${m1.qs.length} questions done`));
+});
+
 test('specialist.html: Argand diagram tool on complex numbers lessons', { skip }, async t => {
   const { page } = await open(t);
   const d = pageData('specialist').days.find(d => d.type === 'learn' && d.ch === 18);
