@@ -134,3 +134,4 @@ select{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-ra
 
 #swnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--paper);max-width:calc(100% - 24px)}#swnote button{background:var(--paper)}
 @media print{#swnote{display:none}}
+.note textarea{width:100%;min-height:6em;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font:inherit;font-size:16px}.notetext{white-space:pre-wrap;overflow-wrap:anywhere}

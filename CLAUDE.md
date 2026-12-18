@@ -57,7 +57,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 - localStorage keys are `sm12-planner-v1` (Specialist) and `mm34-planner-v1` (Methods), shared with the old
   separate sites. Never rename them.
 - A save is `{done:{id:1}, wrong:{id:1}, redo:{id:1}}`; Methods saves also carry `v:2`. Since 14 Dec 2026 a save may
-  also carry `rate:{lesson number: 1|2|3}` (lesson ratings); `clean()` adds the key only when a rating exists.
+  also carry `rate:{lesson number: 1|2|3}` (lesson ratings); `clean()` adds the key only when a rating exists. Since 18 Dec 2026 also
+  `notes:{lesson number: {t: text, at: ms}}`, kept only when non-empty. Import merges both; current values win.
 - Ticks are keyed by each question's permanent `id` (`d{lesson}q{n}` from when it was written), not by
   position. Moving a question to another lesson keeps its id. A new question gets an id never used before.
 - Every id ever used is listed in `tests/question-ids/{specialist,methods}.txt`. After adding questions,

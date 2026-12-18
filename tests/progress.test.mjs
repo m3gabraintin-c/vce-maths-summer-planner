@@ -148,6 +148,20 @@ test('Import: a file that holds everything already saved offers no replace', () 
   assert.equal(c.el('replace').hidden, true);
 });
 
+test('clean() keeps lesson notes with text, drops empty or malformed ones', () => {
+  const { clean } = loadCommon();
+  assert.deepEqual(clean('specialist', { done: {}, notes: { 3: { t: 'hi', at: 5 }, 4: { t: '  ' }, x: { t: 'a' }, 6: 'str', 7: { t: 'no time' } } }),
+    { done: {}, wrong: {}, redo: {}, notes: { 3: { t: 'hi', at: 5 }, 7: { t: 'no time', at: 0 } } });
+  assert.deepEqual(clean('specialist', { done: {}, notes: {} }), { done: {}, wrong: {}, redo: {} }, 'no notes: no notes key');
+});
+
+test('Import merges notes: a lesson with a note in both keeps the current one and Replace is offered', () => {
+  const c = loadCommon({ subj: 'specialist', storage: { [SM]: { done: {}, wrong: {}, redo: {}, notes: { 2: { t: 'mine', at: 1 } } } } });
+  c.importText({ vce: 1, specialist: { done: {}, wrong: {}, redo: {}, notes: { 2: { t: 'theirs', at: 2 }, 5: { t: 'new', at: 3 } } } });
+  assert.deepEqual(c.saved(SM).notes, { 2: { t: 'mine', at: 1 }, 5: { t: 'new', at: 3 } });
+  assert.equal(c.el('replace').hidden, false);
+});
+
 test('Import: rubbish is refused and nothing is saved', () => {
   const c = loadCommon({ subj: 'specialist' });
   for (const bad of ['not json', 'null', '42', '{}', '{"vce":1}']) {

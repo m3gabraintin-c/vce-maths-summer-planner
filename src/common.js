@@ -12,7 +12,11 @@ const clean=(subj,o)=>{o=o&&typeof o==='object'?o:{};if(subj==='methods')remapMe
  // rate: {lesson number: 1 shaky, 2 okay, 3 solid}, added 14 Dec 2026; files without it just have no ratings
  // only kept when it holds a rating, so saves without ratings stay exactly as they were
  const rate={};if(o.rate&&typeof o.rate==='object')for(const k in o.rate)if(/^\d+$/.test(k)&&[1,2,3].includes(o.rate[k]))rate[k]=o.rate[k];
- if(Object.keys(rate).length)r.rate=rate;return r};
+ if(Object.keys(rate).length)r.rate=rate;
+ // notes: {lesson number: {t: text, at: ms}}, added 18 Dec 2026; only non-empty notes are kept
+ const notes={};if(o.notes&&typeof o.notes==='object')for(const k in o.notes){const n=o.notes[k];if(/^\d+$/.test(k)&&n&&typeof n.t==='string'&&n.t.trim())notes[k]={t:n.t.slice(0,20000),at:Number.isFinite(n.at)?n.at:0}}
+ if(Object.keys(notes).length)r.notes=notes;
+ return r};
 let canStore=true;
 function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
@@ -44,10 +48,13 @@ function wireBackup($,live,onLoad){ // live(): {subject: current in-memory state
     for(const f of['done','wrong','redo']){for(const id in b[f])if(!(id in r[f])){r[f][id]=b[f][id];added++}for(const id in a[f])if(!(id in b[f]))lost++}
     const rt={...(b.rate||{}),...(a.rate||{})};if(Object.keys(rt).length)r.rate=rt;
     for(const d in a.rate||{})if(b.rate?.[d]!==a.rate[d])lost++;
+    // notes: a lesson with a note in both keeps the current one
+    const nt={...(b.notes||{}),...(a.notes||{})};if(Object.keys(nt).length)r.notes=nt;
+    for(const d in a.notes||{})if(b.notes?.[d]?.t!==a.notes[d].t)lost++;
     merged[k]=r}
    for(const k in merged)saveSubj(k,merged[k]);onLoad(merged);
    const names=Object.keys(got).map(k=>SUBJECTS[k].name).join(' and ');
-   msg('Progress loaded for '+names+': '+added+' tick'+(added===1?'':'s')+' added, nothing removed.'+(lost?' Your current progress has '+lost+' tick'+(lost===1?'':'s')+' or rating'+(lost===1?'':'s')+' the file doesn\'t, so it was merged rather than replaced.':''));
+   msg('Progress loaded for '+names+': '+added+' tick'+(added===1?'':'s')+' added, nothing removed.'+(lost?' Your current progress has '+lost+' tick, rating or note'+(lost===1?'':'s')+' the file doesn\'t, so it was merged rather than replaced.':''));
    const rep=$('#replace');if(rep){rep.hidden=!lost;rep.onclick=()=>{
     for(const k in got)saveSubj(k,got[k]);onLoad(got);rep.hidden=true;msg('Replaced: '+names+' progress is now exactly what the file holds.')}}};
   $('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(load);e.target.value=''});
