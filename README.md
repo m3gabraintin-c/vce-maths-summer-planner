@@ -44,6 +44,9 @@ Mathematical Methods exams page for the official formula sheet. Source: `src/met
 **Past exams (Methods).** Links to the VCAA past papers, examination reports and formula sheets (links only), and
 for each part the question types to look for. Source: `src/methods/rules.py` (`EXAMS`).
 
+**Progress by topic.** The Progress button on each subject shows, for every chapter or part, the share of questions done
+(bars and a table with the numbers), the questions left to redo, and the average of your lesson ratings.
+
 **Up next.** The home page shows the next unfinished lesson in each subject, with its minutes and how many questions
 are done, so one screen says where to pick up.
 
