@@ -80,7 +80,7 @@ s:String.raw`\[\begin{aligned}4x^3-12x^2&=-16\\x^3-3x^2+4&=0\\(x+1)(x-2)^2&=0&&x
 s:String.raw`\[\begin{aligned}2x^{-\frac12}&\to-x^{-\frac32}=-\frac{1}{x\sqrt x}\end{aligned}\]<p>\(\boxed{\text{B}}\)</p>`},
 {id:"d34q12",sec:"1D",kind:"mc",tech:"TF",q:String.raw`If \(f(x)=(x-2)^2\), then \(f'(3)\) is`,opts:[String.raw`\(1\)`,String.raw`\(2\)`,String.raw`\(4\)`,String.raw`\(6\)`,String.raw`\(0\)`],
 s:String.raw`\[\begin{aligned}f(x)&=x^2-4x+4,\quad f'(x)=2x-4,\quad f'(3)=2\end{aligned}\]<p>\(\boxed{\text{B}}\)</p>`},
-{id:"d34q13",sec:"1C",kind:"worded",tech:"CAS",q:String.raw`Let \(f(x)=x^{\frac23}(x-5)\) for \(x\gt 0\).`,parts:[String.raw`Expand and find \(f'(x)\).`,String.raw`Show that \(f'(x)=\dfrac{5(x-2)}{3x^{\frac13}}\).`,String.raw`Find the exact coordinates of the point where the gradient is zero.`],chk:["Simplify[D[x^(2/3)(x-5),x]-5(x-2)/(3x^(1/3)),x>0]","0"],
+{id:"d34q13",sec:"1C",kind:"worded",tech:"CAS",q:String.raw`Let \(f(x)=x^{\frac23}(x-5)\) for \(x\gt 0\).`,parts:[String.raw`Expand and find \(f'(x)\).`,String.raw`Show that \(f'(x)=\dfrac{5(x-2)}{3x^{\frac13}}\).`,String.raw`Find the exact coordinates of the point where the gradient is zero.`],chk:["D[x^(2/3)(x-5),x]","5(x-2)/(3x^(1/3))"],
 s:String.raw`\[\begin{aligned}\text{a}\quad f(x)&=x^{\frac53}-5x^{\frac23}\\f'(x)&=\tfrac53x^{\frac23}-\tfrac{10}{3}x^{-\frac13}\\\text{b}\quad&=\tfrac53x^{-\frac13}(x-2)=\frac{5(x-2)}{3x^{\frac13}}\\\text{c}\quad x&=2,\ f(2)=2^{\frac23}(-3)\\&\boxed{\left(2,\,-3\sqrt[3]{4}\right)}\end{aligned}\]`+MM(String.raw`f[x_] := x^(2/3) (x - 5);
 Simplify[f'[x], x > 0]
 Solve[f'[x] == 0, x]
