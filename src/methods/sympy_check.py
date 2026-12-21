@@ -9,7 +9,7 @@ Usage: python3 src/methods/sympy_check.py
 """
 import json, os, re, subprocess, sys, tempfile
 from sympy import (Abs, Integral, KroneckerDelta, Piecewise, Poly, im, re as re_, roots, Basic, Eq, Expr, Float, Integer, Interval, Rational, S, Symbol, Tuple, binomial, ceiling, diff,
-                   erfinv, factor, floor, integrate, limit, maximum, minimum, nsolve, oo, reduce_inequalities,
+                   erfinv, factor, factorial, floor, integrate, limit, maximum, minimum, nsolve, oo, reduce_inequalities,
                    simplify, solve, sqrt, summation, together, expand, N)
 from sympy.core.function import AppliedUndef
 from sympy.parsing.mathematica import parse_mathematica
@@ -155,6 +155,8 @@ def call(name, a):
         return Tuple(*out)
     if name == 'Binomial':
         return binomial(*a)
+    if name == 'Factorial':
+        return factorial(a[0])
     if name in ('Simplify', 'FullSimplify'):
         return simplify(a[0])
     if name == 'Factor':
