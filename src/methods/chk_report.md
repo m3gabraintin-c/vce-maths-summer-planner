@@ -2,4 +2,4 @@
 
 Written by `python3 src/methods/sympy_check.py`. Lessons 1-63 carry Mathematica checks for `node src/methods/build.js` (needs wolframscript); this runs the ones SymPy can read.
 
-978 checks: 978 passed, 0 failed, 0 not run by SymPy.
+1074 checks: 1074 passed, 0 failed, 0 not run by SymPy.
