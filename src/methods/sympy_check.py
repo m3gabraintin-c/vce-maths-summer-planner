@@ -8,8 +8,8 @@ Writes src/methods/chk_report.md (every check SymPy can't run, with the reason) 
 Usage: python3 src/methods/sympy_check.py
 """
 import json, os, re, subprocess, sys, tempfile
-from sympy import (Abs, Integral, Poly, im, re as re_, roots, Basic, Eq, Expr, Float, Integer, Interval, Rational, S, Symbol, Tuple, binomial, ceiling, diff,
-                   erfinv, factor, floor, integrate, limit, maximum, minimum, nsolve, oo, reduce_inequalities,
+from sympy import (Abs, Integral, KroneckerDelta, Piecewise, Poly, im, re as re_, roots, Basic, Eq, Expr, Float, Integer, Interval, Rational, S, Symbol, Tuple, binomial, ceiling, diff,
+                   erfinv, factor, factorial, floor, integrate, limit, maximum, minimum, nsolve, oo, reduce_inequalities,
                    simplify, solve, sqrt, summation, together, expand, N)
 from sympy.core.function import AppliedUndef
 from sympy.parsing.mathematica import parse_mathematica
@@ -129,9 +129,22 @@ def call(name, a):
         if d.kind != 'normal':
             raise Unsupported('InverseCDF of a binomial')
         return d.a[0] + d.a[1] * sqrt(2) * erfinv(2 * p - 1)
-    if name == 'Sum':
-        it = list(a[1])
-        return summation(a[0], (it[0], 1, it[1]) if len(it) == 2 else tuple(it))
+    if name == 'Sum':  # Sum[f,{i,..},{j,..}]: the last iterator is the innermost
+        r = a[0]
+        for it in reversed(a[1:]):
+            v, lo, hi = (it[0], S(1), it[1]) if len(it) == 2 else tuple(it)
+            if lo.is_Integer and hi.is_Integer:  # add the terms one by one, so Boole and KroneckerDelta evaluate
+                r = sum((r.subs(v, k) for k in range(int(lo), int(hi) + 1)), Integer(0))
+            else:
+                r = summation(r, (v, lo, hi))
+        return r
+    if name == 'Table':
+        v, lo, hi = (a[1][0], 1, a[1][1]) if len(a[1]) == 2 else tuple(a[1])
+        return Tuple(*[a[0].subs(v, k) for k in range(int(lo), int(hi) + 1)])
+    if name == 'Boole':
+        return Piecewise((1, a[0]), (0, True))
+    if name == 'KroneckerDelta':
+        return KroneckerDelta(*a)
     if name == 'N':
         return N(a[0], 20)
     if name == 'Union':
@@ -142,6 +155,8 @@ def call(name, a):
         return Tuple(*out)
     if name == 'Binomial':
         return binomial(*a)
+    if name == 'Factorial':
+        return factorial(a[0])
     if name in ('Simplify', 'FullSimplify'):
         return simplify(a[0])
     if name == 'Factor':
@@ -195,7 +210,7 @@ def ev(e):
 
 
 def parse(s):
-    if re.search(r'[_#]|/;|&(?!&)', s):
+    if re.search(r'[_#]|/;|(?<!&)&(?!&)', s):
         raise Unsupported('pattern or pure function')
     s = re.sub(r'(\w+)\s*(<=?)\s*(\w+)\s*(<=?)\s*(\w+)', r'\1\2\3&&\3\4\5', s)  # 0<x<20 -> 0<x&&x<20
     # SymPy reads x^-2/2 as x^(-2/2) and E^-x+1 as E^(-x+1); Mathematica means (x^-2)/2 and E^(-x)+1
