@@ -59,7 +59,7 @@ X.append(dict(ch=1, focus="Extra exam-style practice on all of Chapter 1: index 
  dict(id="d64q9",sec="Mixed",kind="mc",tech="TF",q=r"If \(2^{x}\times4^{x+1}=32\), then \(x\) equals",
   opts=[r"\(\tfrac13\)",r"\(1\)",r"\(\tfrac32\)",r"\(\tfrac73\)",r"\(3\)"],chk=[("2**1*4**2","32")],
   s=A(r"2^{x}\times2^{2x+2}&=2^{5}",r"3x+2&=5\Rightarrow x=1")+r"<p>\(\boxed{\text{B}}\)</p>"),
- dict(id="d64q10",sec="Mixed",kind="mc",tech="TF",q=r"Given \(s=\tfrac12at^2\) with \(a>0\) and \(t>0\), \(t\) equals",
+ dict(id="d64q10",chk=[("Rational(1,2)*a*sqrt(2*u/a)**2","u")],sec="Mixed",kind="mc",tech="TF",q=r"Given \(s=\tfrac12at^2\) with \(a>0\) and \(t>0\), \(t\) equals",
   opts=[r"\(\dfrac{2s}{a}\)",r"\(\sqrt{\dfrac{s}{2a}}\)",r"\(\sqrt{\dfrac{2s}{a}}\)",r"\(\dfrac{\sqrt{2s}}{a}\)",r"\(2\sqrt{\dfrac{s}{a}}\)"],
   s=A(r"t^2&=\frac{2s}{a}\Rightarrow t=\sqrt{\frac{2s}{a}}")+r"<p>\(\boxed{\text{C}}\)</p>"),
  dict(id="d64q11",sec="Mixed",kind="mc",tech="TF",q=r"\(\dfrac{(2\times10^{3})^{3}}{4\times10^{-2}}\) equals",
@@ -308,7 +308,7 @@ X.append(dict(ch=7, focus="Extra exam-style practice on Chapter 7: set algebra, 
   chk=[("simplify_logic(((p>>q)&~q)>>~p)","True"),("simplify_logic(((p>>q)&q)>>p)","p|~q")],
   s=r"<p>Let \(p\): I study, \(q\): I pass.</p><p>a The form is \(p\Rightarrow q,\ \neg q\ \therefore\ \neg p\) (modus tollens). The only row with both premises true is \(p=\text F,q=\text F\), where the conclusion is true. \(\boxed{\text{Valid}}\)</p>"+
    r"<p>b The form is \(p\Rightarrow q,\ q\ \therefore\ p\). In the row \(p=\text F,q=\text T\) both premises are true but the conclusion is false. \(\boxed{\text{Invalid}}\) (this is the converse error).</p>"),
- dict(id="d69q7",sec="7F",kind="drill",tech="TF",q=r"A logic circuit outputs \(f=xy+x'z\).",
+ dict(id="d69q7",chk=[("[(X,Y,Z) for X in (1,0) for Y in (1,0) for Z in (1,0) if (X and Y) or ((1-X) and Z)]","[(1,1,1),(1,1,0),(0,1,1),(0,0,1)]")],sec="7F",kind="drill",tech="TF",q=r"A logic circuit outputs \(f=xy+x'z\).",
   parts=[r"Complete a truth table for \(f\).",r"Which gates are needed to build it?",r"For which inputs is \(f=1\)?"],
   s=TT(["x","y","z","f"],[V(0),V(1),V(2),lambda a,b,c:(a and b) or ((not a) and c)],3)+
    r"<p>b One NOT gate (for \(x'\)), two AND gates and one OR gate.</p><p>c \(f=1\) for \((x,y,z)=(1,1,1),(1,1,0),(0,1,1),(0,0,1)\).</p>"),
@@ -334,7 +334,7 @@ X.append(dict(ch=7, focus="Extra exam-style practice on Chapter 7: set algebra, 
 
 # ---------------- Chapter 8: Algorithms ----------------
 X.append(dict(ch=8, focus="Extra exam-style practice on Chapter 8: tracing algorithms, selection and iteration, writing pseudocode, and functions such as the Euclidean algorithm and bisection.", qs=[
- dict(id="d70q1",sec="8A",kind="drill",tech="TF",q=r"Trace this algorithm for the input \(n=6\) and state the output."+PRE("""
+ dict(id="d70q1",chk=[("(lambda f: f(f,6,0))(lambda f,N,C: C if N<=1 else f(f, N//2 if N%2==0 else 3*N+1, C+1))","8")],sec="8A",kind="drill",tech="TF",q=r"Trace this algorithm for the input \(n=6\) and state the output."+PRE("""
 input n
 c ← 0
 while n > 1
@@ -400,7 +400,7 @@ print x"""),chk=[("2*(2*(2*(2*(2*1+1)+2)+3)+4)+5","89")],
  dict(id="d70q8",sec="Mixed",kind="mc",tech="TF",q=r"How many times does the body of the loop “for i from 2 to 20 step 3” run?",
   opts=[r"\(6\)",r"\(7\)",r"\(8\)",r"\(18\)",r"\(19\)"],chk=[("len(range(2,21,3))","7")],
   s=r"<p>\(i=2,5,8,11,14,17,20\): 7 times. \(\boxed{\text{B}}\)</p>"),
- dict(id="d70q9",sec="Mixed",kind="mc",tech="TF",q=r"After running the code below, what is printed?"+PRE("""
+ dict(id="d70q9",chk=[("(lambda A,B: (lambda A: (lambda B: Matrix([A-B, B]))(A-B))(A+B))(5,3)","Matrix([3,5])")],sec="Mixed",kind="mc",tech="TF",q=r"After running the code below, what is printed?"+PRE("""
 a ← 5
 b ← 3
 a ← a + b
@@ -502,7 +502,7 @@ X.append(dict(ch=11, focus="Extra exam-style practice on Chapter 11: matrix arit
  dict(id="d72q8",sec="11G",kind="drill",tech="CAS",q=r"Solve \(x+y+z=6\), \(2x-y+z=3\), \(x+2y-z=2\).",
   chk=[("Matrix([[1,1,1],[2,-1,1],[1,2,-1]]).inv()*Matrix([6,3,2])","Matrix([1,2,3])")],
   s=A(M([[1,1,1],[2,-1,1],[1,2,-1]])+M([["x"],["y"],["z"]])+"&="+M([[6],[3],[2]]))+r"<p>With CAS, \(X=A^{-1}B\) gives \(\boxed{x=1,\ y=2,\ z=3}\). Check in equation 3: \(1+4-3=2\).</p>"),
- dict(id="d72q9",sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is a \(2\times3\) matrix and \(B\) is a \(3\times4\) matrix. The order of \(AB\) is",
+ dict(id="d72q9",chk=[("Matrix((ones(2,3)*ones(3,4)).shape)","Matrix([2,4])")],sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is a \(2\times3\) matrix and \(B\) is a \(3\times4\) matrix. The order of \(AB\) is",
   opts=[r"\(2\times3\)",r"\(2\times4\)",r"\(3\times3\)",r"\(3\times4\)",r"not defined"],
   s=r"<p>Inner orders match (3); the outer orders give \(2\times4\). \(\boxed{\text{B}}\)</p>"),
  dict(id="d72q10",sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is a \(2\times2\) matrix with \(\det A=5\). Then \(\det(2A)\) equals",
@@ -527,9 +527,9 @@ X.append(dict(ch=12, focus="Extra exam-style practice on Chapter 12: degrees and
  dict(id="d73q1",sec="12A",kind="drill",tech="TF",q=r"Use the graph \(G\) below."+_g,parts=[r"Give the degree of each vertex and check the handshaking lemma.",r"Write the adjacency matrix with the vertices in the order A, B, C, D."],
   chk=[("2+3+3+2","2*5")],
   s=r"<p>a \(\deg A=2,\ \deg B=3,\ \deg C=3,\ \deg D=2\). Sum \(=10=2\times5\) edges.</p>"+A(r"\text{b}\quad&"+M([[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]]))),
- dict(id="d73q2",sec="12B",kind="drill",tech="TF",q=r"For the graph \(G\) in the previous question, does it have an Euler circuit or an Euler trail? Give one if it exists.",
+ dict(id="d73q2",chk=[("sorted(''.join(sorted(e)) for e in zip('BACBDC','ACBDC'))==sorted({'AB','AC','BC','BD','CD'})","True"),("[sum(v in e for e in {'AB','AC','BC','BD','CD'}) % 2 for v in 'ABCD']","[0,1,1,0]")],sec="12B",kind="drill",tech="TF",q=r"For the graph \(G\) in the previous question, does it have an Euler circuit or an Euler trail? Give one if it exists.",
   s=r"<p>B and C have odd degree, every other vertex even. So there is no Euler circuit, but there is an Euler trail from B to C, for example \(\boxed{B\,A\,C\,B\,D\,C}\) (uses AB, AC, CB, BD, DC once each).</p>"),
- dict(id="d73q3",sec="12C",kind="drill",tech="TF",q=r"Find a Hamiltonian cycle in \(G\) from question 1.",
+ dict(id="d73q3",chk=[("set(sorted(''.join(sorted(e)) for e in zip('ABDCA','BDCA')))<={'AB','AC','BC','BD','CD'} and sorted('ABDC')==list('ABCD')","True")],sec="12C",kind="drill",tech="TF",q=r"Find a Hamiltonian cycle in \(G\) from question 1.",
   s=r"<p>\(\boxed{A\,B\,D\,C\,A}\): it uses edges AB, BD, DC, CA and visits every vertex once before returning.</p>"),
  dict(id="d73q4",sec="12D",kind="drill",tech="CAS",q=r"Let \(M\) be the adjacency matrix of \(G\) from question 1.",parts=[r"How many walks of length 2 go from A to D? List them.",r"Use CAS to find the number of walks of length 3 from A back to A."],
   chk=[("(Matrix([[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]])**2)[0,3]","2"),("(Matrix([[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]])**3)[0,0]","2")],
@@ -548,7 +548,7 @@ X.append(dict(ch=12, focus="Extra exam-style practice on Chapter 12: degrees and
  dict(id="d73q9",sec="Mixed",kind="mc",tech="TF",q=r"A graph has vertex degrees \(3,3,2,2,1,1\). The number of edges is",
   opts=[r"\(5\)",r"\(6\)",r"\(12\)",r"\(3\)",r"impossible to tell"],chk=[("(3+3+2+2+1+1)/2","6")],
   s=r"<p>\(12/2=6\). \(\boxed{\text{B}}\)</p>"),
- dict(id="d73q10",sec="Mixed",kind="mc",tech="TF",q=r"Which one of these graphs has an Euler circuit?",
+ dict(id="d73q10",chk=[("Matrix([(4-1)%2,(5-1)%2,3%2])","Matrix([1,0,1])")],sec="Mixed",kind="mc",tech="TF",q=r"Which one of these graphs has an Euler circuit?",
   opts=[r"\(K_4\)",r"\(K_5\)",r"\(K_{3,3}\)",r"\(K_{1,3}\)",r"a path with 4 vertices"],
   s=r"<p>A connected graph has an Euler circuit exactly when every degree is even. \(K_5\) is 4-regular; \(K_4\) and \(K_{3,3}\) are 3-regular, and the others have degree-1 vertices. \(\boxed{\text{B}}\)</p>"),
  dict(id="d73q11",sec="12F",kind="worded",tech="TF",q=r"Find a minimum spanning tree for the weighted graph below, and its total weight."+_w,
@@ -587,7 +587,7 @@ X.append(dict(ch=14, focus="Extra exam-style practice on Chapter 14: expected va
  dict(id="d74q8",sec="14D",kind="drill",tech="TF",q=r"A population has mean 50 and standard deviation 12. Random samples of size \(n\) are taken.",parts=[r"For \(n=36\), find the mean and standard deviation of the sample mean \(\bar X\).",r"Find \(n\) so that \(\mathrm{sd}(\bar X)=1.5\)."],
   chk=[("12/sqrt(36)","2"),("(12/Rational(3,2))**2","64")],
   s=A(r"\mathrm E(\bar X)&=\boxed{50},\quad\mathrm{sd}(\bar X)=\frac{12}{\sqrt{36}}=\boxed{2}",r"\frac{12}{\sqrt n}&=1.5\Rightarrow\sqrt n=8\Rightarrow n=\boxed{64}")),
- dict(id="d74q9",sec="14D",kind="worded",tech="TF",q=r"A simulation of sample means is run first with samples of size 25 and then with samples of size 100. Describe how the two histograms of sample means would compare.",
+ dict(id="d74q9",chk=[("(1/sqrt(100))/(1/sqrt(25))","Rational(1,2)")],sec="14D",kind="worded",tech="TF",q=r"A simulation of sample means is run first with samples of size 25 and then with samples of size 100. Describe how the two histograms of sample means would compare.",
   s=r"<p>Both centre on the population mean. Since \(\mathrm{sd}(\bar X)=\sigma/\sqrt n\), quadrupling \(n\) halves the spread: the \(n=100\) histogram is about half as wide and more peaked. Both look roughly bell-shaped.</p>"),
  dict(id="d74q10",sec="Mixed",kind="mc",tech="TF",q=r"If \(\mathrm{Var}(X)=4\), then \(\mathrm{Var}(2X+3)\) equals",opts=[r"\(8\)",r"\(11\)",r"\(16\)",r"\(19\)",r"\(64\)"],chk=[("2**2*4","16")],
   s=r"<p>\(2^2\times4=16\). \(\boxed{\text{C}}\)</p>"),
@@ -695,7 +695,7 @@ X.append(dict(ch=17, focus="Extra exam-style practice on Chapter 17: inverse cir
  dict(id="d77q1",sec="17A",kind="drill",tech="TF",q=r"Find exact values.",parts=[r"\(\sin^{-1}\!\left(-\tfrac12\right)\)",r"\(\cos^{-1}\!\left(-\tfrac{\sqrt3}2\right)\)",r"\(\tan^{-1}\sqrt3\)",r"\(\cos\!\left(\sin^{-1}\tfrac35\right)\)"],
   chk=[("asin(-Rational(1,2))","-pi/6"),("acos(-sqrt(3)/2)","5*pi/6"),("atan(sqrt(3))","pi/3"),("cos(asin(Rational(3,5)))","Rational(4,5)")],
   s=A(r"\text{a}&\ \boxed{-\tfrac\pi6}",r"\text{b}&\ \boxed{\tfrac{5\pi}6}&&\text{range of }\cos^{-1}\text{ is }[0,\pi]",r"\text{c}&\ \boxed{\tfrac\pi3}",r"\text{d}&\ \sqrt{1-\tfrac9{25}}=\boxed{\tfrac45}&&\text{angle is acute}")),
- dict(id="d77q2",sec="17A",kind="drill",tech="TF",q=r"State the maximal domain and the range of \(y=2\cos^{-1}(x-1)\).",
+ dict(id="d77q2",chk=[("[2*acos(0-1), 2*acos(2-1)]","[2*pi,0]")],sec="17A",kind="drill",tech="TF",q=r"State the maximal domain and the range of \(y=2\cos^{-1}(x-1)\).",
   s=A(r"-1\le x-1\le1&\Rightarrow\boxed{\text{domain }[0,2]}",r"0\le\cos^{-1}(x-1)\le\pi&\Rightarrow\boxed{\text{range }[0,2\pi]}")),
  dict(id="d77q3",sec="17B",kind="drill",tech="TF",q=r"Let \(f(x)=x^2-4\). Describe the graph of \(y=\dfrac1{f(x)}\): give its asymptotes and its turning point.",
   chk=[("1/(0**2-4)","-Rational(1,4)")],
@@ -706,9 +706,9 @@ X.append(dict(ch=17, focus="Extra exam-style practice on Chapter 17: inverse cir
  dict(id="d77q5",sec="17F",kind="drill",tech="TF",q=r"Find the Cartesian equation of the locus of points that are equidistant from the point \((0,2)\) and the line \(y=-2\). Name the curve.",
   chk=[("expand(x**2+(y-2)**2-(y+2)**2)","x**2-8*y")],
   s=A(r"\sqrt{x^2+(y-2)^2}&=|y+2|",r"x^2+y^2-4y+4&=y^2+4y+4",r"\boxed{x^2=8y}")+r"<p>A parabola with focus \((0,2)\) and directrix \(y=-2\).</p>"),
- dict(id="d77q6",sec="17G",kind="drill",tech="TF",q=r"For the ellipse \(\dfrac{(x-1)^2}{9}+\dfrac{(y+2)^2}{4}=1\), give the centre, the lengths of the semi-axes, and the four points at the ends of the axes.",
+ dict(id="d77q6",chk=[("[(Integer(X)-1)**2/9+(Integer(Y)+2)**2/4 for X,Y in [(-2,-2),(4,-2),(1,-4),(1,0)]]","[1,1,1,1]")],sec="17G",kind="drill",tech="TF",q=r"For the ellipse \(\dfrac{(x-1)^2}{9}+\dfrac{(y+2)^2}{4}=1\), give the centre, the lengths of the semi-axes, and the four points at the ends of the axes.",
   s=r"<p>Centre \(\boxed{(1,-2)}\); semi-axes \(\boxed{3}\) (horizontal) and \(\boxed{2}\) (vertical).</p><p>Ends of axes: \((-2,-2)\), \((4,-2)\), \((1,-4)\), \((1,0)\).</p>"),
- dict(id="d77q7",sec="17H",kind="drill",tech="TF",q=r"For the hyperbola \(\dfrac{x^2}{16}-\dfrac{y^2}{9}=1\), find the \(x\)-intercepts and the equations of the asymptotes.",
+ dict(id="d77q7",chk=[("solve(m**2/16-1,m)","[-4,4]"),("limit(sqrt(9*(x**2/16-1))/x,x,oo)","Rational(3,4)")],sec="17H",kind="drill",tech="TF",q=r"For the hyperbola \(\dfrac{x^2}{16}-\dfrac{y^2}{9}=1\), find the \(x\)-intercepts and the equations of the asymptotes.",
   s=A(r"y=0:\ x^2&=16\Rightarrow\boxed{x=\pm4}",r"\text{asymptotes: }\frac{x^2}{16}&=\frac{y^2}{9}\Rightarrow\boxed{y=\pm\tfrac34x}")),
  dict(id="d77q8",sec="17I",kind="drill",tech="TF",q=r"Find the Cartesian equation of each curve.",parts=[r"\(x=2\cos t,\ y=3\sin t\)",r"\(x=t+1,\ y=t^2\)"],
   chk=[("simplify((2*cos(t))**2/4+(3*sin(t))**2/9)","1"),("((t+1)-1)**2","t**2")],
@@ -717,7 +717,7 @@ X.append(dict(ch=17, focus="Extra exam-style practice on Chapter 17: inverse cir
   chk=[("2*cos(2*pi/3)","-1"),("2*sin(2*pi/3)","sqrt(3)"),("sqrt(9+9)","3*sqrt(2)")],
   s=A(r"\text{a}\quad(2\cos\tfrac{2\pi}3,\ 2\sin\tfrac{2\pi}3)&=\boxed{(-1,\sqrt3)}",r"\text{b}\quad r=\sqrt{18}=3\sqrt2,\ \theta&=\tfrac{3\pi}4\ (\text{quadrant 2})\Rightarrow\boxed{\left[3\sqrt2,\tfrac{3\pi}4\right]}",
      r"\text{c}\quad r^2=4r\cos\theta&\Rightarrow x^2+y^2=4x",r"(x-2)^2+y^2&=4")+r"<p>A circle, centre \((2,0)\), radius 2.</p>"),
- dict(id="d77q10",sec="Mixed",kind="mc",tech="TF",q=r"The range of \(y=\tan^{-1}x\) is",opts=[r"\(\mathbb R\)",r"\([-\tfrac\pi2,\tfrac\pi2]\)",r"\((-\tfrac\pi2,\tfrac\pi2)\)",r"\([0,\pi]\)",r"\((0,\pi)\)"],
+ dict(id="d77q10",chk=[("[limit(atan(x),x,oo),limit(atan(m),m,-oo)]","[pi/2,-pi/2]")],sec="Mixed",kind="mc",tech="TF",q=r"The range of \(y=\tan^{-1}x\) is",opts=[r"\(\mathbb R\)",r"\([-\tfrac\pi2,\tfrac\pi2]\)",r"\((-\tfrac\pi2,\tfrac\pi2)\)",r"\([0,\pi]\)",r"\((0,\pi)\)"],
   s=r"<p>The asymptotes \(y=\pm\tfrac\pi2\) are never reached. \(\boxed{\text{C}}\)</p>"),
  dict(id="d77q11",sec="Mixed",kind="mc",tech="TF",q=r"The curve \(x=\sec t\), \(y=\tan t\) has Cartesian equation",opts=[r"\(x^2+y^2=1\)",r"\(x^2-y^2=1\)",r"\(y^2-x^2=1\)",r"\(y=x\)",r"\(xy=1\)"],chk=[("simplify(1/cos(t)**2-tan(t)**2)","1")],
   s=r"<p>\(\sec^2t-\tan^2t=1\). \(\boxed{\text{B}}\)</p>"),
@@ -773,9 +773,9 @@ X.append(dict(ch=18, focus="Extra exam-style practice on Chapter 18: arithmetic 
 X.append(dict(ch=20, focus="Extra exam-style practice on Chapter 20: matrices of linear and geometric transformations, rotations and reflections, compositions, inverses, images of graphs, and area.", qs=[
  dict(id="d79q1",sec="20A",kind="drill",tech="TF",q=r"A linear transformation maps \((1,0)\) to \((2,1)\) and \((0,1)\) to \((-1,3)\).",parts=[r"Write its matrix.",r"Find the image of \((3,2)\)."],
   chk=[("Matrix([[2,-1],[1,3]])*Matrix([3,2])","Matrix([4,9])")],
-  s=A(r"\text{a}\quad T&=\boxed{"+M([[2,-1],[1,3]])+"}&&\text{images of the basis vectors are the columns}",r"\text{b}\quad T"+M([[3],[2]])+"&="+M([[4],[9]])+r"\Rightarrow\boxed{(4,9)}")),
- dict(id="d79q2",sec="20B",kind="drill",tech="TF",q=r"Write the matrix of each transformation.",parts=[r"Reflection in the line \(y=x\).",r"Dilation of factor 3 from the \(y\)-axis.",r"Shear of factor 2 parallel to the \(x\)-axis."],
-  s=A(r"\text{a}&\ \boxed{"+M([[0,1],[1,0]])+"}",r"\text{b}&\ \boxed{"+M([[3,0],[0,1]])+"}&&x\text{ values are tripled}",r"\text{c}&\ \boxed{"+M([[1,2],[0,1]])+"}&&(x,y)\to(x+2y,y)")),
+  s=A(r"\text{a}\quad T&=\boxed{"+M([[2,-1],[1,3]])+r"}&&\text{images of the basis vectors are the columns}",r"\text{b}\quad T"+M([[3],[2]])+"&="+M([[4],[9]])+r"\Rightarrow\boxed{(4,9)}")),
+ dict(id="d79q2",chk=[("Matrix([[0,1],[1,0]])*Matrix([2,5])","Matrix([5,2])"),("Matrix([[3,0],[0,1]])*Matrix([2,5])","Matrix([6,5])"),("Matrix([[1,2],[0,1]])*Matrix([2,5])","Matrix([12,5])")],sec="20B",kind="drill",tech="TF",q=r"Write the matrix of each transformation.",parts=[r"Reflection in the line \(y=x\).",r"Dilation of factor 3 from the \(y\)-axis.",r"Shear of factor 2 parallel to the \(x\)-axis."],
+  s=A(r"\text{a}&\ \boxed{"+M([[0,1],[1,0]])+"}",r"\text{b}&\ \boxed{"+M([[3,0],[0,1]])+r"}&&x\text{ values are tripled}",r"\text{c}&\ \boxed{"+M([[1,2],[0,1]])+r"}&&(x,y)\to(x+2y,y)")),
  dict(id="d79q3",sec="20C",kind="drill",tech="TF",q=r"Rotations and reflections.",parts=[r"Write the matrix of the rotation of \(60^\circ\) anticlockwise about the origin, and find the image of \((2,0)\).",r"Write the matrix of the reflection in the line \(y=\tfrac{x}{\sqrt3}\)."],
   chk=[("Matrix([[cos(pi/3),-sin(pi/3)],[sin(pi/3),cos(pi/3)]])*Matrix([2,0])","Matrix([1,sqrt(3)])")],
   s=A(r"\text{a}\quad R&="+M([[r"\tfrac12",r"-\tfrac{\sqrt3}2"],[r"\tfrac{\sqrt3}2",r"\tfrac12"]])+r",\quad R"+M([[2],[0]])+"="+M([[1],[r"\sqrt3"]])+r"\Rightarrow\boxed{(1,\sqrt3)}",
@@ -796,7 +796,7 @@ X.append(dict(ch=20, focus="Extra exam-style practice on Chapter 20: matrices of
   s=r"<p>Dilate by factor 2 from the \(x\)-axis, then translate 3 right and 1 up:</p>"+A(r"&\boxed{(x,y)\to(x+3,\ 2y+1)}",r"\text{check: }y'=2y+1&=2x^2+1=2(x'-3)^2+1")),
  dict(id="d79q9",sec="Mixed",kind="mc",tech="TF",q=r"The determinant of the matrix of any reflection in a line through the origin is",opts=[r"\(-2\)",r"\(-1\)",r"\(0\)",r"\(1\)",r"\(2\)"],chk=[("Matrix([[cos(2*t),sin(2*t)],[sin(2*t),-cos(2*t)]]).det().simplify()","-1")],
   s=r"<p>\(-\cos^22\theta-\sin^22\theta=-1\). Reflections keep area but reverse orientation. \(\boxed{\text{B}}\)</p>"),
- dict(id="d79q10",sec="Mixed",kind="mc",tech="TF",q=r"The matrix "+r"\("+M([[0,-1],[1,0]])+r"\)"+" represents",opts=[r"a reflection in \(y=x\)",r"a rotation of \(90^\circ\) clockwise",r"a rotation of \(90^\circ\) anticlockwise",r"a rotation of \(180^\circ\)",r"a reflection in \(y=-x\)"],
+ dict(id="d79q10",chk=[("Matrix([[cos(pi/2),-sin(pi/2)],[sin(pi/2),cos(pi/2)]])","Matrix([[0,-1],[1,0]])")],sec="Mixed",kind="mc",tech="TF",q=r"The matrix "+r"\("+M([[0,-1],[1,0]])+r"\)"+" represents",opts=[r"a reflection in \(y=x\)",r"a rotation of \(90^\circ\) clockwise",r"a rotation of \(90^\circ\) anticlockwise",r"a rotation of \(180^\circ\)",r"a reflection in \(y=-x\)"],
   s=r"<p>\((1,0)\to(0,1)\) and \((0,1)\to(-1,0)\): a quarter turn anticlockwise. \(\boxed{\text{C}}\)</p>"),
  dict(id="d79q11",sec="Mixed",kind="mc",tech="TF",q=r"The unit square is transformed by "+r"\("+M([[2,0],[0,3]])+r"\)"+". The area of the image is",opts=[r"\(1\)",r"\(5\)",r"\(6\)",r"\(9\)",r"\(13\)"],chk=[("Matrix([[2,0],[0,3]]).det()","6")],
   s=r"<p>\(|\det|\times1=6\). \(\boxed{\text{C}}\)</p>"),
@@ -841,7 +841,7 @@ X.append(dict(ch=21, focus="Extra exam-style practice on Chapter 21: components 
   s=A(r"\mathbf F_3&=-(\mathbf F_1+\mathbf F_2)=-(-2\mathbf i+6\mathbf j)=\boxed{2\mathbf i-6\mathbf j}",r"|\mathbf F_3|&=\sqrt{40}=\boxed{2\sqrt{10}\text{ N}}")),
  dict(id="d80q10",sec="Mixed",kind="mc",tech="TF",q=r"The unit vector in the direction of \(5\mathbf i+12\mathbf j\) is",opts=[r"\(5\mathbf i+12\mathbf j\)",r"\(\tfrac1{17}(5\mathbf i+12\mathbf j)\)",r"\(\tfrac1{13}(5\mathbf i+12\mathbf j)\)",r"\(\tfrac1{169}(5\mathbf i+12\mathbf j)\)",r"\(\mathbf i+\mathbf j\)"],chk=[("sqrt(25+144)","13")],
   s=r"<p>\(|5\mathbf i+12\mathbf j|=13\). \(\boxed{\text{C}}\)</p>"),
- dict(id="d80q11",sec="Mixed",kind="mc",tech="TF",q=r"If \(\mathbf a\cdot\mathbf a=9\), then \(|\mathbf a|\) equals",opts=[r"\(3\)",r"\(9\)",r"\(81\)",r"\(\sqrt3\)",r"\(\pm3\)"],
+ dict(id="d80q11",chk=[("sqrt(9)","3")],sec="Mixed",kind="mc",tech="TF",q=r"If \(\mathbf a\cdot\mathbf a=9\), then \(|\mathbf a|\) equals",opts=[r"\(3\)",r"\(9\)",r"\(81\)",r"\(\sqrt3\)",r"\(\pm3\)"],
   s=r"<p>\(\mathbf a\cdot\mathbf a=|\mathbf a|^2\), and a magnitude is non-negative: \(3\). \(\boxed{\text{A}}\)</p>"),
  dict(id="d80q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"In triangle \(OAB\), \(\overrightarrow{OA}=\mathbf a\) and \(\overrightarrow{OB}=\mathbf b\). \(M\) is the midpoint of \(AB\), \(N\) is the midpoint of \(OB\), and \(P\) lies on \(OM\) with \(OP=\tfrac23OM\).",
   parts=[r"Express \(\overrightarrow{OM}\) and \(\overrightarrow{OP}\) in terms of \(\mathbf a\) and \(\mathbf b\).",r"Express \(\overrightarrow{AP}\) and \(\overrightarrow{AN}\) in terms of \(\mathbf a\) and \(\mathbf b\).",r"Hence show that \(A\), \(P\) and \(N\) are collinear.",r"If \(\mathbf a=4\mathbf i\) and \(\mathbf b=2\mathbf i+6\mathbf j\), find \(|\overrightarrow{OP}|\)."],
@@ -924,7 +924,7 @@ X.append(dict(ch=1, focus="Second extra set for Chapter 1: harder index equation
   s=A(r"\frac{x^2/3}{x^{-1}}&=\frac{x^3}{3}")+r"<p>\(\boxed{\text{A}}\)</p>"),
  dict(id="d82q10",sec="Mixed",kind="mc",tech="TF",q=r"The solution of \(\dfrac{2x}3-1=\dfrac x4+4\) is",opts=[r"\(x=5\)",r"\(x=10\)",r"\(x=12\)",r"\(x=15\)",r"\(x=60\)"],chk=[("2*12/Rational(3)-1-(Rational(12,4)+4)","0")],
   s=A(r"8x-12&=3x+48\Rightarrow5x=60\Rightarrow x=12")+r"<p>\(\boxed{\text{C}}\)</p>"),
- dict(id="d82q11",sec="Mixed",kind="mc",tech="TF",q=r"The equations \(2x+3y=5\) and \(4x+ky=1\) have no solution when \(k\) equals",opts=[r"\(-6\)",r"\(1\)",r"\(3\)",r"\(6\)",r"\(10\)"],
+ dict(id="d82q11",chk=[("solve(Matrix([[2,3],[4,k]]).det(),k)","[6]")],sec="Mixed",kind="mc",tech="TF",q=r"The equations \(2x+3y=5\) and \(4x+ky=1\) have no solution when \(k\) equals",opts=[r"\(-6\)",r"\(1\)",r"\(3\)",r"\(6\)",r"\(10\)"],
   s=r"<p>Parallel lines need \(\tfrac42=\tfrac k3\), so \(k=6\); then \(4x+6y=10\) and \(4x+6y=1\) never meet. \(\boxed{\text{D}}\)</p>"),
  dict(id="d82q12",sec="Mixed",kind="ext",tech="TF",min=16,q=r"Phone plan A costs $20 a month plus 15c a minute. Plan B costs $35 a month plus 5c a minute. Let \(m\) be the minutes used in a month.",
   parts=[r"Write the monthly cost of each plan in terms of \(m\).",r"For what number of minutes do the plans cost the same?",r"Which plan is cheaper for 200 minutes, and by how much?",r"Plan C costs a flat $45. For which values of \(m\) is Plan C the cheapest of the three?"],
@@ -935,7 +935,7 @@ X.append(dict(ch=1, focus="Second extra set for Chapter 1: harder index equation
 
 # ---------------- Chapter 2, set 2 ----------------
 X.append(dict(ch=2, focus="Second extra set for Chapter 2: interval notation, recurring decimals, surd manipulation, the Euclidean algorithm and divisibility proofs.", qs=[
- dict(id="d83q1",sec="2A",kind="drill",tech="TF",q=r"Write in interval notation.",parts=[r"\(\{x:-2<x\le5\}\)",r"The complement of \([1,\infty)\) in \(\mathbb R\)",r"\((-3,4)\cap[2,7]\)"],
+ dict(id="d83q1",chk=[("Interval.Lopen(-2,5)==Interval(-2,5,left_open=True)","True"),("Complement(S.Reals,Interval(1,oo))==Interval.open(-oo,1)","True"),("Interval.open(-3,4).intersect(Interval(2,7))==Interval.Ropen(2,4)","True")],sec="2A",kind="drill",tech="TF",q=r"Write in interval notation.",parts=[r"\(\{x:-2<x\le5\}\)",r"The complement of \([1,\infty)\) in \(\mathbb R\)",r"\((-3,4)\cap[2,7]\)"],
   s=A(r"\text{a}&\ \boxed{(-2,5]}",r"\text{b}&\ \boxed{(-\infty,1)}",r"\text{c}&\ \boxed{[2,4)}")),
  dict(id="d83q2",sec="2B",kind="drill",tech="TF",q=r"Write \(2.\overline{45}\) as a fraction in simplest form.",chk=[("2+Rational(45,99)","Rational(27,11)")],
   s=A(r"x&=2.4545\dots,\quad100x=245.4545\dots",r"99x&=243\Rightarrow x=\frac{243}{99}=\boxed{\frac{27}{11}}")),
@@ -955,7 +955,7 @@ X.append(dict(ch=2, focus="Second extra set for Chapter 2: interval notation, re
   s=A(r"|A\cup B|&=50\Rightarrow|A\cap B|=35+30-50=15",r"\text{exactly one}&=(35-15)+(30-15)=\boxed{35}")),
  dict(id="d83q8",sec="2D",kind="worded",tech="TF",q=r"How many zeros are at the end of \(50!\)? Explain.",chk=[("floor(50/5)+floor(50/25)","12")],
   s=r"<p>Each trailing zero needs a factor \(10=2\times5\), and factors of 2 are plentiful, so count factors of 5.</p>"+A(r"\left\lfloor\tfrac{50}5\right\rfloor+\left\lfloor\tfrac{50}{25}\right\rfloor&=10+2=\boxed{12}")),
- dict(id="d83q9",sec="Mixed",kind="mc",tech="TF",q=r"Which number is in \(\mathbb Z\) but not in \(\mathbb N\)?",opts=[r"\(3\)",r"\(-3\)",r"\(\tfrac12\)",r"\(\sqrt4\)",r"\(\pi\)"],
+ dict(id="d83q9",chk=[("[v for v in (Integer(3),Integer(-3),Rational(1,2),sqrt(4),pi) if v.is_integer and not v.is_positive]","[-3]")],sec="Mixed",kind="mc",tech="TF",q=r"Which number is in \(\mathbb Z\) but not in \(\mathbb N\)?",opts=[r"\(3\)",r"\(-3\)",r"\(\tfrac12\)",r"\(\sqrt4\)",r"\(\pi\)"],
   s=r"<p>\(-3\) is an integer but not a natural number. \(\sqrt4=2\in\mathbb N\). \(\boxed{\text{B}}\)</p>"),
  dict(id="d83q10",sec="Mixed",kind="mc",tech="TF",q=r"\(\sqrt{12}\times\sqrt6\) equals",opts=[r"\(\sqrt{18}\)",r"\(6\sqrt2\)",r"\(2\sqrt{18}\)",r"\(3\sqrt8\)",r"\(72\)"],chk=[("sqrt(12)*sqrt(6)","6*sqrt(2)")],
   s=r"<p>\(\sqrt{72}=\sqrt{36\times2}=6\sqrt2\). (C and D also equal this but are not simplified; the simplest form is B.) \(\boxed{\text{B}}\)</p>"),
@@ -1005,7 +1005,7 @@ X.append(dict(ch=4, focus="Second extra set for Chapter 4: finding unknown coeff
   s=A(r"P(1)&=1+a+b-6=0\Rightarrow a+b=5",r"P(-2)&=-8+4a-2b-6=0\Rightarrow2a-b=7",r"3a&=12\Rightarrow\boxed{a=4,\ b=1}",r"x^3+4x^2+x-6&=\boxed{(x-1)(x+2)(x+3)}")),
  dict(id="d85q2",sec="4B",kind="drill",tech="TF",q=r"Solve.",parts=[r"\(x^4-5x^2+4=0\)",r"\(2x-7\sqrt x+3=0\)"],chk=[("[v**4-5*v**2+4 for v in (1,-1,2,-2)]","[0,0,0,0]"),("[2*v-7*sqrt(v)+3 for v in (9,Rational(1,4))]","[0,0]")],
   s=A(r"\text{a}\quad(x^2-1)(x^2-4)&=0\Rightarrow\boxed{x=\pm1,\ \pm2}",r"\text{b}\quad u=\sqrt x:\ 2u^2-7u+3&=0\Rightarrow(2u-1)(u-3)=0",r"u=\tfrac12\text{ or }3&\Rightarrow\boxed{x=\tfrac14\text{ or }9}")),
- dict(id="d85q3",sec="4B",kind="drill",tech="TF",q=r"For which values of \(k\) does the line \(y=kx-1\) meet the parabola \(y=x^2+3\) at two points?",
+ dict(id="d85q3",chk=[("solve_univariate_inequality(m**2-16>0,m)","(m<-4)|(m>4)")],sec="4B",kind="drill",tech="TF",q=r"For which values of \(k\) does the line \(y=kx-1\) meet the parabola \(y=x^2+3\) at two points?",
   s=A(r"x^2+3&=kx-1\Rightarrow x^2-kx+4=0",r"\Delta&=k^2-16>0\Rightarrow\boxed{k<-4\text{ or }k>4}")),
  dict(id="d85q4",sec="4C",kind="worded",tech="TF",q=r"A plane flies 1200 km. Into a headwind its speed drops by 100 km/h and the trip takes 1 hour longer. Find the plane's speed in still air.",chk=[("1200/300-1200/400","1")],
   s=A(r"\frac{1200}{v-100}-\frac{1200}{v}&=1",r"1200v-1200(v-100)&=v(v-100)",r"v^2-100v-120\,000&=0\Rightarrow(v-400)(v+300)=0")+r"<p>\(\boxed{400\text{ km/h}}\)</p>"),
@@ -1019,7 +1019,7 @@ X.append(dict(ch=4, focus="Second extra set for Chapter 4: finding unknown coeff
   s=A(r"\text{a}\quad x(5-x)&=6\Rightarrow x^2-5x+6=0",r"&\boxed{(2,3),\ (3,2)}",r"\text{b}\quad x^2+(x+1)^2&=13\Rightarrow x^2+x-6=0",r"&\boxed{(2,3),\ (-3,-2)}")),
  dict(id="d85q8",sec="4E",kind="drill",tech="TF",q=r"Show that the line \(x+3y=10\) is a tangent to the circle \(x^2+y^2=10\), and find the point of contact.",chk=[("discriminant(expand((10-3*y)**2+y**2-10),y)","0")],
   s=A(r"(10-3y)^2+y^2&=10",r"10y^2-60y+90&=0\Rightarrow(y-3)^2=0")+r"<p>One repeated solution, so the line is a tangent, touching at \(\boxed{(1,3)}\).</p>"),
- dict(id="d85q9",sec="Mixed",kind="mc",tech="TF",q=r"\(x^2+bx+9\) is a perfect square when \(b\) equals",opts=[r"\(3\)",r"\(\pm3\)",r"\(6\)",r"\(\pm6\)",r"\(\pm9\)"],
+ dict(id="d85q9",chk=[("solve(m**2-4*9,m)","[-6,6]")],sec="Mixed",kind="mc",tech="TF",q=r"\(x^2+bx+9\) is a perfect square when \(b\) equals",opts=[r"\(3\)",r"\(\pm3\)",r"\(6\)",r"\(\pm6\)",r"\(\pm9\)"],
   s=r"<p>\((x\pm3)^2=x^2\pm6x+9\). \(\boxed{\text{D}}\)</p>"),
  dict(id="d85q10",sec="Mixed",kind="mc",tech="TF",q=r"The remainder when \(x^3-2x+5\) is divided by \(x+2\) is",opts=[r"\(-7\)",r"\(1\)",r"\(5\)",r"\(9\)",r"\(17\)"],chk=[("(-2)**3-2*(-2)+5","1")],
   s=r"<p>\(P(-2)=-8+4+5=1\). \(\boxed{\text{B}}\)</p>"),
@@ -1112,7 +1112,7 @@ while a ≠ b
 end while
 print a"""),chk=[("gcd(48,18)","6")],
   s=r"<p>\((48,18)\to(30,18)\to(12,18)\to(12,6)\to(6,6)\). Output \(\boxed{6}\): the highest common factor, found by repeated subtraction.</p>"),
- dict(id="d88q2",sec="8B",kind="drill",tech="TF",q=r"A grading algorithm:"+PRE("""
+ dict(id="d88q2",chk=[("''.join((lambda g: 'A' if g>=80 else 'B' if g>=65 else 'C' if g>=50 else 'N')(g) for g in (79,50,49))=='BCN'","True")],sec="8B",kind="drill",tech="TF",q=r"A grading algorithm:"+PRE("""
 input mark
 if mark ≥ 80 then grade ← "A"
 else if mark ≥ 65 then grade ← "B"
@@ -1121,7 +1121,7 @@ else grade ← "N"
 end if
 print grade"""),parts=[r"Find the output for marks 79, 50 and 49.",r"What goes wrong if the test “mark ≥ 50” is moved to the top?"],
   s=r"<p>a B, C, N.</p><p>b Every mark of 50 or more would get C, because the first true branch is the only one that runs.</p>"),
- dict(id="d88q3",sec="8C",kind="worded",tech="TF",q=r"Write pseudocode that inputs a list \(L\) of \(n\) numbers and prints the largest. Trace it for \(L=[4,9,2,9,7]\).",
+ dict(id="d88q3",chk=[("max([4,9,2,9,7])","9")],sec="8C",kind="worded",tech="TF",q=r"Write pseudocode that inputs a list \(L\) of \(n\) numbers and prints the largest. Trace it for \(L=[4,9,2,9,7]\).",
   s=PRE("""
 input L, n
 max ← L[1]
@@ -1241,11 +1241,11 @@ X.append(dict(ch=11, focus="Second extra set for Chapter 11: matrix equations, p
   chk=[("Matrix([[1,1,1],[2,-1,1],[3,0,2]]).det()","0"),("simplify((5-2*t)/3+(4-t)/3+t)","3")],
   s=r"<p>Equation 3 is the sum of equations 1 and 2, so there are only two independent equations (the determinant is 0) and infinitely many solutions.</p>"+
    A(r"z=t:\ 3x&=5-2t\Rightarrow x=\tfrac{5-2t}3",r"y&=3-x-t=\tfrac{4-t}3")+r"<p>\(\boxed{(x,y,z)=\left(\tfrac{5-2t}3,\ \tfrac{4-t}3,\ t\right),\ t\in\mathbb R}\)</p>"),
- dict(id="d90q9",sec="Mixed",kind="mc",tech="TF",q=r"For invertible matrices \(A\) and \(B\) of the same order, \((AB)^{-1}\) equals",opts=[r"\(A^{-1}B^{-1}\)",r"\(B^{-1}A^{-1}\)",r"\(BA\)",r"\((BA)^{-1}\)",r"\(A^{-1}+B^{-1}\)"],
+ dict(id="d90q9",chk=[("(Matrix([[1,2],[3,5]])*Matrix([[2,1],[1,1]])).inv()-Matrix([[2,1],[1,1]]).inv()*Matrix([[1,2],[3,5]]).inv()","zeros(2)")],sec="Mixed",kind="mc",tech="TF",q=r"For invertible matrices \(A\) and \(B\) of the same order, \((AB)^{-1}\) equals",opts=[r"\(A^{-1}B^{-1}\)",r"\(B^{-1}A^{-1}\)",r"\(BA\)",r"\((BA)^{-1}\)",r"\(A^{-1}+B^{-1}\)"],
   s=r"<p>\((AB)(B^{-1}A^{-1})=AIA^{-1}=I\). \(\boxed{\text{B}}\)</p>"),
- dict(id="d90q10",sec="Mixed",kind="mc",tech="TF",q=r"\("+M([[2,3],[1,"k"]])+r"\) has no inverse when \(k\) equals",opts=[r"\(-\tfrac32\)",r"\(\tfrac23\)",r"\(\tfrac32\)",r"\(3\)",r"\(6\)"],
+ dict(id="d90q10",chk=[("solve(Matrix([[2,3],[1,k]]).det(),k)","[Rational(3,2)]")],sec="Mixed",kind="mc",tech="TF",q=r"\("+M([[2,3],[1,"k"]])+r"\) has no inverse when \(k\) equals",opts=[r"\(-\tfrac32\)",r"\(\tfrac23\)",r"\(\tfrac32\)",r"\(3\)",r"\(6\)"],
   s=r"<p>\(2k-3=0\Rightarrow k=\tfrac32\). \(\boxed{\text{C}}\)</p>"),
- dict(id="d90q11",sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is \(3\times2\) and \(B\) is \(2\times3\). The order of \(BA\) is",opts=[r"\(2\times2\)",r"\(3\times3\)",r"\(2\times3\)",r"\(3\times2\)",r"not defined"],
+ dict(id="d90q11",chk=[("Matrix((ones(2,3)*ones(3,2)).shape)","Matrix([2,2])")],sec="Mixed",kind="mc",tech="TF",q=r"\(A\) is \(3\times2\) and \(B\) is \(2\times3\). The order of \(BA\) is",opts=[r"\(2\times2\)",r"\(3\times3\)",r"\(2\times3\)",r"\(3\times2\)",r"not defined"],
   s=r"<p>\((2\times3)(3\times2)\) gives \(2\times2\). \(\boxed{\text{A}}\)</p>"),
  dict(id="d90q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"Each year 10% of the people in town A move to town B and 20% of those in B move to A; nobody else moves. Now A has 5000 people and B has 4000. Let \(T="+M([[0.9,0.2],[0.1,0.8]])+r"\) and \(S_0="+M([[5000],[4000]])+r"\).",
   parts=[r"Find \(S_1=TS_0\) and explain what it represents.",r"Find \(S_2\).",r"Find the steady state, where \(TS=S\).",r"Check your answer to part c."],
@@ -1262,14 +1262,14 @@ _w3 = G({"A":(10,10),"B":(90,10),"C":(90,90),"D":(10,90)},[("A","B",5),("B","C",
 X.append(dict(ch=12, focus="Second extra set for Chapter 12: graphs from adjacency matrices, Euler and Hamilton, walks, bipartite and regular graphs, Kruskal's algorithm, Platonic solids, leaves of trees and a route-inspection problem.", qs=[
  dict(id="d91q1",sec="12A",kind="drill",tech="TF",q=r"Draw the graph with adjacency matrix "+r"\("+M([[0,1,0,1],[1,0,1,1],[0,1,0,1],[1,1,1,0]])+r"\)"+" (vertices A, B, C, D in order). Give the number of edges and each degree.",chk=[("(2+3+2+3)/2","5")],
   s=r"<p>Edges AB, AD, BC, BD, CD (drawn as a square ABCD with diagonal BD):</p>"+_g2+r"<p>\(\boxed{5}\) edges; degrees \(A=2,\ B=3,\ C=2,\ D=3\).</p>"),
- dict(id="d91q2",sec="12B",kind="drill",tech="TF",q=r"For the graph of question 1, explain why there is no Euler circuit, and give an Euler trail.",
+ dict(id="d91q2",chk=[("sorted(''.join(sorted(e)) for e in zip('BADCBD','ADCBD'))==sorted({'AB','AD','BC','BD','CD'})","True"),("[sum(v in e for e in {'AB','AD','BC','BD','CD'}) % 2 for v in 'ABCD']","[0,1,0,1]")],sec="12B",kind="drill",tech="TF",q=r"For the graph of question 1, explain why there is no Euler circuit, and give an Euler trail.",
   s=r"<p>B and D have odd degree, so there is no Euler circuit. An Euler trail must run between them: \(\boxed{B\,A\,D\,C\,B\,D}\) (edges BA, AD, DC, CB, BD).</p>"),
- dict(id="d91q3",sec="12C",kind="drill",tech="TF",q=r"Find a Hamiltonian cycle in the graph of question 1. Is it also an Euler circuit?",
+ dict(id="d91q3",chk=[("set(sorted(''.join(sorted(e)) for e in zip('ABCDA','BCDA')))<={'AB','AD','BC','BD','CD'} and 'BD' not in set(sorted(''.join(sorted(e)) for e in zip('ABCDA','BCDA')))","True")],sec="12C",kind="drill",tech="TF",q=r"Find a Hamiltonian cycle in the graph of question 1. Is it also an Euler circuit?",
   s=r"<p>\(\boxed{A\,B\,C\,D\,A}\). It misses edge BD, so it is not an Euler circuit (which must use every edge).</p>"),
  dict(id="d91q4",sec="12D",kind="drill",tech="CAS",q=r"Let \(M\) be the adjacency matrix from question 1.",parts=[r"Without CAS, find the number of walks of length 2 from B to D.",r"Use CAS to find the number of walks of length 3 from A to C."],
   chk=[("(Matrix([[0,1,0,1],[1,0,1,1],[0,1,0,1],[1,1,1,0]])**2)[1,3]","2"),("(Matrix([[0,1,0,1],[1,0,1,1],[0,1,0,1],[1,1,1,0]])**3)[0,2]","2")],
   s=r"<p>a Walks B–?–D need a common neighbour of B and D: A or C. \(\boxed{2}\)</p><p>b The \((A,C)\) entry of \(M^3\) is \(\boxed{2}\): A–B–D–C and A–D–B–C.</p>"),
- dict(id="d91q5",sec="12E",kind="drill",tech="TF",q=r"Special graphs.",parts=[r"How many edges does \(K_{m,n}\) have, and when is it regular?",r"How many edges and what degree does the cycle \(C_7\) have?",r"Explain why a cycle with an odd number of vertices is not bipartite."],
+ dict(id="d91q5",chk=[("(m*n+n*m)/2","m*n"),("7*2/2","7")],sec="12E",kind="drill",tech="TF",q=r"Special graphs.",parts=[r"How many edges does \(K_{m,n}\) have, and when is it regular?",r"How many edges and what degree does the cycle \(C_7\) have?",r"Explain why a cycle with an odd number of vertices is not bipartite."],
   s=r"<p>a \(\boxed{mn}\) edges. Vertices have degree \(n\) or \(m\), so it is regular exactly when \(m=n\).</p><p>b \(\boxed{7}\) edges, every vertex degree \(\boxed{2}\).</p><p>c Colour the vertices alternately around the cycle; with an odd number, the last vertex is next to the first and gets the same colour, so no 2-colouring exists.</p>"),
  dict(id="d91q6",sec="12F",kind="worded",tech="TF",q=r"Use Kruskal's algorithm to find a minimum spanning tree and its weight."+_w2,chk=[("1+2+3+5","11")],
   s=A(r"PR(1),\ ST(2),\ PQ(3)&\ \text{added}",r"QR(4)&\ \text{skipped (cycle P–Q–R)}",r"RS(5)&\ \text{added, joining }\{P,Q,R\}\text{ to }\{S,T\}")+r"<p>Weight \(\boxed{11}\).</p>"),
@@ -1281,7 +1281,7 @@ X.append(dict(ch=12, focus="Second extra set for Chapter 12: graphs from adjacen
   s=r"<p>\(\binom{10}2=45\). \(\boxed{\text{C}}\)</p>"),
  dict(id="d91q10",sec="Mixed",kind="mc",tech="TF",q=r"A connected planar graph has 8 vertices and 12 edges. A planar drawing of it has how many faces?",opts=[r"\(4\)",r"\(5\)",r"\(6\)",r"\(7\)",r"\(22\)"],chk=[("2-8+12","6")],
   s=r"<p>\(f=2-v+e=6\). \(\boxed{\text{C}}\)</p>"),
- dict(id="d91q11",sec="Mixed",kind="mc",tech="TF",q=r"A graph has 9 edges. The sum of its vertex degrees is",opts=[r"\(9\)",r"\(10\)",r"\(18\)",r"\(27\)",r"it depends on the graph"],
+ dict(id="d91q11",chk=[("2*9","18")],sec="Mixed",kind="mc",tech="TF",q=r"A graph has 9 edges. The sum of its vertex degrees is",opts=[r"\(9\)",r"\(10\)",r"\(18\)",r"\(27\)",r"it depends on the graph"],
   s=r"<p>Handshaking lemma: \(2e=18\). \(\boxed{\text{C}}\)</p>"),
  dict(id="d91q12",sec="Mixed",kind="ext",tech="TF",min=18,q=r"A council worker must walk along every street below (lengths in km), starting and finishing at A."+_w3,
   parts=[r"Find the degree of each vertex.",r"Explain why the worker cannot walk each street exactly once and return to A.",r"Which street should be walked twice to make the shortest possible route? Find the length of that route.",r"If the worker may finish anywhere, how long is the shortest route that covers every street?"],
@@ -1307,7 +1307,7 @@ X.append(dict(ch=14, focus="Second extra set for Chapter 14: distributions with 
   s=r"<p>a \(\Pr(X=0,1,2)=\tfrac14,\tfrac12,\tfrac14\); \(\mathrm E(X)=\boxed{1}\), \(\mathrm{Var}(X)=\tfrac32-1=\boxed{\tfrac12}\).</p><p>b \(\mathrm E(S)=\boxed{2}\), \(\mathrm{Var}(S)=\boxed{1}\).</p>"),
  dict(id="d92q6",sec="14A",kind="worded",tech="TF",q=r"A trial succeeds with probability \(p\); \(X=1\) for success and 0 for failure. Find \(\mathrm E(X)\) and \(\mathrm{Var}(X)\), and find the value of \(p\) that makes the variance largest.",chk=[("expand(p*(1-p))","p-p**2")],
   s=A(r"\mathrm E(X)&=\boxed{p},\quad\mathrm E(X^2)=p",r"\mathrm{Var}(X)&=p-p^2=\boxed{p(1-p)}=\tfrac14-\left(p-\tfrac12\right)^2")+r"<p>Largest when \(\boxed{p=\tfrac12}\) (variance \(\tfrac14\)).</p>"),
- dict(id="d92q7",sec="14C",kind="worded",tech="TF",q=r"A school of 900 students (300 in each of Years 10, 11 and 12) wants a sample of 60. Describe how to take a simple random sample, a stratified sample, and a systematic sample.",
+ dict(id="d92q7",chk=[("Rational(900,60)","15"),("Rational(60,3)","20")],sec="14C",kind="worded",tech="TF",q=r"A school of 900 students (300 in each of Years 10, 11 and 12) wants a sample of 60. Describe how to take a simple random sample, a stratified sample, and a systematic sample.",
   s=r"<p>Simple random: number the students 1 to 900 and use a random number generator to pick 60 different numbers.</p><p>Stratified: randomly pick 20 from each year level, in proportion to the 300 in each.</p><p>Systematic: from the roll, pick a random start between 1 and 15, then every 15th student (\(900\div60=15\)).</p>"),
  dict(id="d92q8",sec="14D",kind="drill",tech="TF",q=r"A population has standard deviation 15. What is the smallest sample size \(n\) with \(\mathrm{sd}(\bar X)\le2\)?",chk=[("ceiling(Rational(15,2)**2)","57")],
   s=A(r"\frac{15}{\sqrt n}&\le2\Rightarrow\sqrt n\ge7.5\Rightarrow n\ge56.25")+r"<p>\(\boxed{n=57}\)</p>"),
@@ -1352,7 +1352,7 @@ X.append(dict(ch=15, focus="Second extra set for Chapter 15: trigonometric equat
  dict(id="d93q9",sec="15G",kind="drill",tech="TF",q=r"A square-based pyramid has base edge 10 m and its apex is 12 m directly above the centre of the base.",parts=[r"Find the length of a sloping edge, to two decimal places.",r"Find the angle between a triangular face and the base, to one decimal place."],
   chk=[("sqrt(144+50)","13.93"),("deg(atan(Rational(12,5)))","67.4")],
   s=A(r"\text{a}\quad\text{centre to corner}&=5\sqrt2,\quad\sqrt{12^2+50}=\sqrt{194}\approx\boxed{13.93\text{ m}}",r"\text{b}\quad\text{centre to edge midpoint}&=5,\quad\tan\theta=\tfrac{12}5\Rightarrow\theta\approx\boxed{67.4^\circ}")),
- dict(id="d93q10",sec="Mixed",kind="mc",tech="TF",q=r"The solutions of \(\cos\theta=-0.5\) for \(\theta\in[0^\circ,360^\circ]\) are",opts=[r"\(60^\circ,\ 300^\circ\)",r"\(120^\circ,\ 240^\circ\)",r"\(120^\circ,\ 300^\circ\)",r"\(150^\circ,\ 210^\circ\)",r"\(240^\circ,\ 300^\circ\)"],
+ dict(id="d93q10",chk=[("[cos(120*pi/180),cos(240*pi/180)]","[-Rational(1,2),-Rational(1,2)]")],sec="Mixed",kind="mc",tech="TF",q=r"The solutions of \(\cos\theta=-0.5\) for \(\theta\in[0^\circ,360^\circ]\) are",opts=[r"\(60^\circ,\ 300^\circ\)",r"\(120^\circ,\ 240^\circ\)",r"\(120^\circ,\ 300^\circ\)",r"\(150^\circ,\ 210^\circ\)",r"\(240^\circ,\ 300^\circ\)"],
   s=r"<p>Cosine is negative in quadrants 2 and 3, reference \(60^\circ\). \(\boxed{\text{B}}\)</p>"),
  dict(id="d93q11",sec="Mixed",kind="mc",tech="TF",q=r"A sector of a circle of radius 6 has angle \(\tfrac\pi3\). Its area is",opts=[r"\(2\pi\)",r"\(3\pi\)",r"\(6\pi\)",r"\(12\pi\)",r"\(36\pi\)"],chk=[("Rational(1,2)*36*pi/3","6*pi")],
   s=r"<p>\(\tfrac12(36)\tfrac\pi3=6\pi\). \(\boxed{\text{C}}\)</p>"),
@@ -1418,7 +1418,7 @@ X.append(dict(ch=17, focus="Second extra set for Chapter 17: inverse circular co
   chk=[("sin(acos(-Rational(4,5)))","Rational(3,5)"),("tan(asin(Rational(5,13)))","Rational(5,12)"),("acos(cos(5*pi/3))","pi/3"),("asin(sin(3*pi/4))","pi/4")],
   s=A(r"\text{a}&\ \cos^{-1}\!\left(-\tfrac45\right)\in\left(\tfrac\pi2,\pi\right),\text{ so sine is positive: }\boxed{\tfrac35}",r"\text{b}&\ \text{opposite 5, hypotenuse 13, adjacent 12: }\boxed{\tfrac5{12}}",
      r"\text{c}&\ \cos\tfrac{5\pi}3=\tfrac12\Rightarrow\boxed{\tfrac\pi3}&&\text{not }\tfrac{5\pi}3\text{, which is outside }[0,\pi]",r"\text{d}&\ \sin\tfrac{3\pi}4=\tfrac{\sqrt2}2\Rightarrow\boxed{\tfrac\pi4}")),
- dict(id="d95q2",sec="17A",kind="drill",tech="TF",q=r"State the maximal domain and the range of \(y=3\sin^{-1}(2x)+\tfrac\pi2\).",
+ dict(id="d95q2",chk=[("[3*asin(2*X)+pi/2 for X in (-Rational(1,2),Rational(1,2))]","[-pi,2*pi]")],sec="17A",kind="drill",tech="TF",q=r"State the maximal domain and the range of \(y=3\sin^{-1}(2x)+\tfrac\pi2\).",
   s=A(r"-1\le2x\le1&\Rightarrow\boxed{\text{domain }\left[-\tfrac12,\tfrac12\right]}",r"-\tfrac{3\pi}2\le3\sin^{-1}(2x)\le\tfrac{3\pi}2&\Rightarrow\boxed{\text{range }[-\pi,2\pi]}")),
  dict(id="d95q3",sec="17B",kind="drill",tech="TF",q=r"For \(y=\dfrac1{x^2+2x-3}\), give the equations of the asymptotes and the coordinates of the turning point.",
   chk=[("factor(x**2+2*x-3)","(x+3)*(x-1)"),("1/((-1)**2+2*(-1)-3)","-Rational(1,4)")],
@@ -1443,7 +1443,7 @@ X.append(dict(ch=17, focus="Second extra set for Chapter 17: inverse circular co
   chk=[("2*cos(-5*pi/6)","-sqrt(3)"),("2*sin(-5*pi/6)","-1"),("expand(x**2+(y-3)**2-9)","x**2+y**2-6*y")],
   s=A(r"\text{a}\quad r=2,\ \theta&=-\tfrac{5\pi}6\ (\text{quadrant 3})\Rightarrow\boxed{\left[2,-\tfrac{5\pi}6\right]}",r"\text{b}\quad r^2=6r\sin\theta&\Rightarrow x^2+y^2=6y\Rightarrow\boxed{x^2+(y-3)^2=9}",r"\text{c}\quad r\cos\theta=2&\Rightarrow\boxed{x=2}")+
    r"<p>Part b is a circle with centre \((0,3)\) and radius 3; part c is a vertical line.</p>"),
- dict(id="d95q10",sec="Mixed",kind="mc",tech="TF",q=r"The maximal domain of \(y=\cos^{-1}\!\left(\tfrac x2-1\right)\) is",opts=[r"\([-1,1]\)",r"\([0,2]\)",r"\([0,4]\)",r"\([-2,2]\)",r"\([0,\pi]\)"],
+ dict(id="d95q10",chk=[("[Rational(X,2)-1 for X in (0,4)]","[-1,1]")],sec="Mixed",kind="mc",tech="TF",q=r"The maximal domain of \(y=\cos^{-1}\!\left(\tfrac x2-1\right)\) is",opts=[r"\([-1,1]\)",r"\([0,2]\)",r"\([0,4]\)",r"\([-2,2]\)",r"\([0,\pi]\)"],
   s=r"<p>\(-1\le\tfrac x2-1\le1\Rightarrow0\le x\le4\). \(\boxed{\text{C}}\)</p>"),
  dict(id="d95q11",sec="Mixed",kind="mc",tech="TF",q=r"The curve \(x=2+3\cos t\), \(y=3\sin t-1\) is a circle with",opts=[r"centre \((2,-1)\), radius 3",r"centre \((-2,1)\), radius 3",r"centre \((2,-1)\), radius 9",r"centre \((3,3)\), radius 2",r"centre \((2,1)\), radius 3"],
   chk=[("simplify((3*cos(t))**2+(3*sin(t))**2)","9")],
@@ -1504,8 +1504,8 @@ X.append(dict(ch=20, focus="Second extra set for Chapter 20: transformation matr
  dict(id="d97q1",sec="20A",kind="drill",tech="TF",q=r"A linear transformation maps \((1,0)\) to \((3,-1)\) and \((0,1)\) to \((1,2)\).",parts=[r"Write its matrix.",r"Find the image of \((-2,4)\).",r"Find the point whose image is \((7,0)\)."],
   chk=[("Matrix([[3,1],[-1,2]])*Matrix([-2,4])","Matrix([-2,10])"),("Matrix([[3,1],[-1,2]])*Matrix([2,1])","Matrix([7,0])")],
   s=A(r"\text{a}\quad T&=\boxed{"+M([[3,1],[-1,2]])+"}",r"\text{b}\quad T"+M([[-2],[4]])+"&="+M([[-2],[10]])+r"\Rightarrow\boxed{(-2,10)}",r"\text{c}\quad3x+y=7,\ -x+2y&=0\Rightarrow x=2y,\ 7y=7\Rightarrow\boxed{(2,1)}")),
- dict(id="d97q2",sec="20B",kind="drill",tech="TF",q=r"Write the matrix of each transformation.",parts=[r"Reflection in the \(y\)-axis.",r"Dilation of factor 2 from the \(x\)-axis.",r"Shear of factor \(-3\) parallel to the \(y\)-axis."],
-  s=A(r"\text{a}&\ \boxed{"+M([[-1,0],[0,1]])+"}",r"\text{b}&\ \boxed{"+M([[1,0],[0,2]])+"}&&y\text{ values are doubled}",r"\text{c}&\ \boxed{"+M([[1,0],[-3,1]])+"}&&(x,y)\to(x,y-3x)")),
+ dict(id="d97q2",chk=[("Matrix([[-1,0],[0,1]])*Matrix([2,5])","Matrix([-2,5])"),("Matrix([[1,0],[0,2]])*Matrix([2,5])","Matrix([2,10])"),("Matrix([[1,0],[-3,1]])*Matrix([2,5])","Matrix([2,-1])")],sec="20B",kind="drill",tech="TF",q=r"Write the matrix of each transformation.",parts=[r"Reflection in the \(y\)-axis.",r"Dilation of factor 2 from the \(x\)-axis.",r"Shear of factor \(-3\) parallel to the \(y\)-axis."],
+  s=A(r"\text{a}&\ \boxed{"+M([[-1,0],[0,1]])+"}",r"\text{b}&\ \boxed{"+M([[1,0],[0,2]])+r"}&&y\text{ values are doubled}",r"\text{c}&\ \boxed{"+M([[1,0],[-3,1]])+r"}&&(x,y)\to(x,y-3x)")),
  dict(id="d97q3",sec="20C",kind="drill",tech="TF",q=r"Rotations and reflections.",parts=[r"Write the matrix of the rotation of \(120^\circ\) anticlockwise about the origin.",r"Write the matrix of the reflection in the line \(y=\sqrt3\,x\).",r"Find the image of \((2,0)\) under the reflection in part b."],
   chk=[("Matrix([[cos(2*pi/3),sin(2*pi/3)],[sin(2*pi/3),-cos(2*pi/3)]])*Matrix([2,0])","Matrix([-1,sqrt(3)])")],
   s=A(r"\text{a}\quad"+M([[r"\cos120^\circ",r"-\sin120^\circ"],[r"\sin120^\circ",r"\cos120^\circ"]])+"&=\\boxed{"+M([[r"-\tfrac12",r"-\tfrac{\sqrt3}2"],[r"\tfrac{\sqrt3}2",r"-\tfrac12"]])+"}",
