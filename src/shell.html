@@ -519,6 +519,11 @@ $('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return
   const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
 $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
 wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}notesCount();all()});
+// Another tab (or an older version of the site still open) saved progress: take it in before this tab saves again,
+// so a stale tab can never write over ticks made elsewhere. Only the ticks and counts are refreshed, not the view.
+addEventListener('storage',e=>{if(e.key!==SUBJECTS[SUBJ].key&&e.key!==null)return;S=loadSubj(SUBJ);
+  document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!S[c.dataset.k]?.[c.dataset.id];if(c.dataset.k==='wrong')c.closest('.q')?.classList.toggle('flag',c.checked)});
+  const rb=$('#ratebox');if(rb&&cur)rb.innerHTML=rateHTML(DAYS[cur-1]);renderProgress();notesCount()});
 addEventListener('hashchange',route);
 
 if(DATA.rules)$('#rulesbtn').hidden=false;if(DATA.exams)$('#examsbtn').hidden=false;

@@ -1026,6 +1026,24 @@ let canStore=true;
 function loadSubj(subj){try{const raw=localStorage.getItem(SUBJECTS[subj].key);const o=raw?JSON.parse(raw):{};const old=subj==='methods'&&raw&&o.v!==2;
   const S=clean(subj,o);if(old)saveSubj(subj,S);return S}catch(e){canStore=false;return clean(subj,{})}}
 function saveSubj(subj,S){if(!canStore)return false;try{localStorage.setItem(SUBJECTS[subj].key,JSON.stringify(S));return true}catch(e){canStore=false;return false}}
+
+// Restore point: Tian's completed progress (the old claude.ai planner and the live site, merged on 18 Dec 2026), shipped with every build. The first time a
+// browser opens a version carrying a new restore point, these ticks are merged into what that browser has saved
+// (a new phone, a cleared browser, a private window all start with them). Merging only adds: nothing saved is
+// removed or changed, and a tick unticked after the restore stays unticked. To ship a newer restore point, paste
+// an Export file's two subjects in and change `at`.
+const RESTORE={at:'2026-12-18b',
+ specialist:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d2q1:1,d2q2:1,d2q3:1,d2q4:1,d2q5:1,d2q6:1,d2q7:1,d2q8:1,d2q9:1,d2q10:1,d2q11:1,d3q1:1,d3q2:1,d3q3:1,d3q4:1,d3q5:1,d3q6:1,d3q7:1,d3q8:1,d4q1:1,d4q2:1,d4q3:1,d4q4:1,d4q5:1,d4q6:1,d4q7:1,d4q8:1,d4q9:1,d4q10:1,d4q11:1,d5q1:1,d5q2:1,d5q3:1,d5q4:1,d5q5:1,d5q6:1,d5q7:1,d5q8:1,d5q9:1,d6q1:1,d6q2:1,d6q3:1,d6q4:1,d6q5:1,d6q6:1,d6q7:1,d6q8:1,d6q9:1,d8q1:1,d8q2:1,d8q3:1,d8q4:1,d8q5:1,d8q6:1,d8q7:1,d8q8:1,d8q9:1,d8q10:1,d8q11:1},wrong:{d3q6:1},redo:{}},
+ methods:{done:{d1q1:1,d1q2:1,d1q3:1,d1q4:1,d1q5:1,d1q6:1,d1q7:1,d1q8:1,d1q9:1,d1q10:1,d1q11:1,d1q12:1,d1q13:1,d2q1:1,d2q2:1,d2q3:1,d2q4:1,d2q5:1,d2q6:1,d2q7:1,d2q8:1,d2q9:1,d2q10:1,d2q11:1,d2q12:1,d2q13:1,d3q1:1,d3q2:1,d3q3:1,d3q4:1,d3q5:1,d3q6:1,d3q7:1,d3q8:1,d3q9:1,d3q10:1,d3q11:1,d3q12:1,d4q1:1,d4q2:1,d4q3:1,d4q4:1,d4q5:1,d4q6:1,d4q7:1,d4q8:1,d4q9:1,d4q10:1,d4q11:1,d4q12:1,d5q1:1,d5q2:1,d5q3:1,d5q4:1,d5q5:1,d5q6:1,d5q7:1,d5q8:1,d5q9:1,d5q10:1,d5q11:1},wrong:{},redo:{},v:2}};
+const RESTORED_KEY='vce-maths-restored'; // the `at` of the last restore point merged into this browser
+function applyRestore(){
+ try{if(localStorage.getItem(RESTORED_KEY)===RESTORE.at)return}catch(e){return}
+ for(const k in SUBJECTS){const b=clean(k,JSON.parse(JSON.stringify(RESTORE[k]||{}))),a=loadSubj(k);let n=0;
+  for(const f of['done','wrong','redo'])for(const id in b[f])if(!(id in a[f])){a[f][id]=b[f][id];n++}
+  for(const f of['rate','notes'])for(const d in b[f]||{})if(!(a[f]&&d in a[f])){(a[f]||(a[f]={}))[d]=b[f][d];n++}
+  if(n&&!saveSubj(k,a))return}
+ try{localStorage.setItem(RESTORED_KEY,RESTORE.at)}catch(e){}}
+applyRestore();
 const STORE_MSG='Browser storage is unavailable here, so progress lives in memory only. Use Export progress before closing this page.';
 
 // Export/Import: one file for every subject. Old single-subject files from the separate sites still load.
@@ -1542,6 +1560,11 @@ $('#page').addEventListener('change',e=>{const c=e.target;if(!c.dataset.k)return
   const art=c.closest('.q');if(c.dataset.k==='wrong'&&art)art.classList.toggle('flag',c.checked)});
 $('#cont').addEventListener('click',()=>{location.hash='#day-'+nextLesson()});
 wireBackup($,()=>({[SUBJ]:S}),got=>{if(got[SUBJ]){S=got[SUBJ]}notesCount();all()});
+// Another tab (or an older version of the site still open) saved progress: take it in before this tab saves again,
+// so a stale tab can never write over ticks made elsewhere. Only the ticks and counts are refreshed, not the view.
+addEventListener('storage',e=>{if(e.key!==SUBJECTS[SUBJ].key&&e.key!==null)return;S=loadSubj(SUBJ);
+  document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!S[c.dataset.k]?.[c.dataset.id];if(c.dataset.k==='wrong')c.closest('.q')?.classList.toggle('flag',c.checked)});
+  const rb=$('#ratebox');if(rb&&cur)rb.innerHTML=rateHTML(DAYS[cur-1]);renderProgress();notesCount()});
 addEventListener('hashchange',route);
 
 if(DATA.rules)$('#rulesbtn').hidden=false;if(DATA.exams)$('#examsbtn').hidden=false;
