@@ -2,20 +2,20 @@
 
 Written by `python3 verify_answers.py` (in `src/specialist`). It recomputes answers with SymPy and changes no question.
 
-1098 questions: **707 checked** (707 matched, 0 mismatched), 391 skipped.
+1098 questions: **738 checked** (738 matched, 0 mismatched), 360 skipped.
 
 | Skipped because | Questions |
 |---|---|
-| no machine-checkable form | 179 |
-| multiple choice: worked value not readable | 109 |
+| no machine-checkable form | 167 |
+| multiple choice: worked value not readable | 97 |
 | proof | 54 |
-| answer in words | 36 |
+| answer in words | 33 |
 | graph or diagram | 8 |
-| no boxed answer | 5 |
+| no boxed answer | 1 |
 
 | Check | Passed | Failed | Not confirmed |
 |---|---|---|---|
-| chk | 812 | 0 | 0 |
+| chk | 858 | 0 | 0 |
 | rewrite | 60 | 0 | 0 |
 | solve | 4 | 0 | 0 |
 | mc | 102 | 0 | 0 |
