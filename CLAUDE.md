@@ -112,6 +112,21 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 - Methods lessons 1-63 can't be rebuilt without wolframscript. To fix their content, edit BOTH the
   `d0*.js` source and `src/methods/data.js`; a test fails if their questions drift apart.
 
+## Token savers
+
+**caveman** (`.claude/skills/caveman/`, v5.1.0) is on by default: follow that skill's rules for chat replies, from the first
+one, until Tian says "normal mode". It never applies to anything saved: lesson text, solutions, code, comments, commits, PRs
+and docs keep the conventions above. Only the skill file is here, not caveman's CLI, which sends usage stats.
+
+**rtk** shortens the output of commands like `git log`, `git diff`, `ls` and `grep`, through a hook in `.claude/settings.json`.
+Without rtk installed the hook does nothing: work normally. Its usage stats are off by default, and `RTK_TELEMETRY_DISABLED` keeps them off.
+
+- Install: `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/v0.52.0/install.sh | RTK_VERSION=v0.52.0 sh`.
+  Don't run `rtk init`: the hook is already set up, and it would add a second one.
+- The hook leaves test commands alone. With rtk installed, `rtk test npm test` and `rtk test bash tests/check.sh` print only the
+  last lines and keep the exit code. On a failure, run the `rtk recall ...` command it prints to see which test failed.
+- For a command's exact output (a full patch, say), use `rtk proxy <command>`.
+
 ## Working in this repo
 
 - Tian wants no fixed day order: topics in any order, finish the course fast. Don't add dates or pacing.
