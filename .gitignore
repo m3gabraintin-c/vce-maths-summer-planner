@@ -3,6 +3,8 @@ node_modules/
 __pycache__/
 src/methods/.run.wl
 .claude/*
+!.claude/settings.json
+!.claude/CLAUDE.md
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/graphify/
