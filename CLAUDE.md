@@ -100,6 +100,10 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 - Maths is KaTeX: `\(...\)` inline, `\[...\]` display. Write `\lt`/`\gt` inside maths, never a bare `<` or `>`
   (it would be read as an HTML tag; the Specialist generator converts them, testprep.py doesn't).
 - Australian spelling (factorise, analyse). Plain, direct wording; no filler.
+- Solutions follow VCAA's step-by-step layout (Tian, 23 Dec 2026): one step per line, no `\Rightarrow` chains; each part starts with
+  `<p><b>a.</b></p>`; the rule or reason goes on the right as `&&\text{product rule}`; name the method first when there's a choice; "show that"
+  answers end with "as required"; stationary points show how the nature was found; multiple choice shows working, then the boxed letter.
+  Final answers stay in `\boxed{}`. Methods lessons 33-49 and 64-71 are done; the rest still use the older, shorter layout.
 - Methods lessons 1-63 keep their checks in Mathematica (`chk:[lhs, rhs]`). `src/methods/sympy_check.py` translates and runs them
   without Wolfram (289 of 297; the rest are listed in chk_report.md). A new `chk` there must pass it, so stick to the functions it
   handles (D, Integrate, Solve, Limit, Sum, CDF/PDF/InverseCDF of Normal/Binomial, MaxValue, ...).
