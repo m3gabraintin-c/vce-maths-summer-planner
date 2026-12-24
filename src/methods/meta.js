@@ -13,6 +13,6 @@ DATA.sections={
 DATA.notes=["Three topics only: differentiation (Parts 1 to 3), integration (Parts 4 and 5) and probability (Parts 6 to 10). Probability starts from zero: Part 6 assumes you have never studied it.",
 "Each new-content day has a summary, a step-by-step method, the common mistakes to avoid, three worked examples and twelve questions. The days build on each other, so take them in order.",
 "Weeks 8 and 9 are revision: mixed technology-free and CAS-active sets, a practice Exam 1 (no technology), a practice Exam 2 (CAS) and a final consolidation day.",
-"CAS code is written for Mathematica, as in the Specialist plan, and every Mathematica block was run to produce the outputs shown. On a TI-Nspire or ClassPad the same steps use solve, d/dx, the integral template, binomPdf/binomCdf and normCdf/invNorm.",
+"CAS code is written for Mathematica, as in the Specialist plan, and every Mathematica block was run to produce the outputs shown.",
 "Minutes: about 4 per routine part, 10 per worded or multi-step problem, plus 20 for a day's summary and examples, 10 for a review checklist and about 15 for flagged redos on consolidation days.",
 "Your ticks and flags are saved in this browser only, separately from the Specialist plan. Use Export progress now and then to keep a backup file."];
