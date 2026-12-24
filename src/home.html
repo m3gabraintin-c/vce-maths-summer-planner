@@ -56,6 +56,7 @@ function render(){
 }
 wireBackup($,()=>({}),render);
 addEventListener('pageshow',render);
+addEventListener('storage',render); // progress saved in another tab
 render();
 }
 </script>

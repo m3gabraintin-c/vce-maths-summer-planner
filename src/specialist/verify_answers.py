@@ -291,9 +291,12 @@ def check_arith(q, out):
     for mm in maths(q['s']) + maths(q['q']):
         mm = re.sub(r'(?<=\d)\\,(?=\d)', '', mm)  # 87\,500 is one number
         mm = unwrap(mm.replace('\\begin{aligned}', '').replace('\\end{aligned}', ''), 'boxed')
-        for line in split_top(mm, r'\\\\'):
-            line = re.sub(r'&&.*', '', line).replace('&', '')
-            line = text_to_sep(line)
+        last = ''
+        for line in split_top(mm, r'\\\\')[::2]:
+            line = re.sub(r'&&.*', '', line)
+            if re.match(r'\s*&\s*(=|\\approx)', line): line = last + line  # "&=60" continues the row above
+            line = text_to_sep(line.replace('&', ''))
+            last = split_top(line, r'=|\\approx')[-1]
             for seg in split_top(line, r';;|\\quad|\\qquad|,\\ |\\Rightarrow|\\implies|\\iff|;|,'):
                 if '=' not in seg and '\\approx' not in seg: continue
                 seg = seg.split(':')[-1]  # "x=1:\ 5-1=4" -> "5-1=4"

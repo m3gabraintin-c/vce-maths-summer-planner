@@ -79,6 +79,11 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   so lesson numbers never shift. `testprep.js` throws unless 63 Methods lessons come before it, `drills.js` unless 68 do.
 - Import merges into saved progress and never drops a tick; only the "Replace with the file instead" button
   overwrites. Keep it that way.
+- `RESTORE` in common.js is a restore point of Tian's completed progress (since 18 Dec 2026). Each browser merges it
+  once per `at` value (recorded under the `vce-maths-restored` key); it only adds ticks. To refresh it, paste in an
+  Export file's two subjects and change `at`. Tests start with it marked as merged; pass `restore: true` to test it.
+- Pages listen for `storage` events and reload the save, so a tab left open (even an older version) doesn't write
+  over ticks made in another tab.
 - Anything that changes how progress is stored needs old saves and old Export files to keep loading.
   The tests in `tests/progress.test.mjs` cover today's formats; add a case for any new one.
 
@@ -95,6 +100,12 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
 - Maths is KaTeX: `\(...\)` inline, `\[...\]` display. Write `\lt`/`\gt` inside maths, never a bare `<` or `>`
   (it would be read as an HTML tag; the Specialist generator converts them, testprep.py doesn't).
 - Australian spelling (factorise, analyse). Plain, direct wording; no filler.
+- Solutions follow VCAA's step-by-step layout (Tian, 23 Dec 2026): one step per line, no `\Rightarrow` chains; each part starts with
+  `<p><b>a.</b></p>`; the rule or reason goes on the right as `&&\text{product rule}`; name the method first when there's a choice; "show that"
+  answers end with "as required"; stationary points show how the nature was found; multiple choice shows working, then the boxed letter.
+  Final answers stay in `\boxed{}`. Every question in all three subjects uses this layout.
+- Normal and binomial answers show real Mathematica commands (Tian, 24 Dec 2026): `CDF` / `InverseCDF` (and `PDF`) with `NormalDistribution[μ, σ]` or
+  `BinomialDistribution[n, p]`, never `normCdf`/`invNorm`/`binomCdf`. Wrap in `N[...]` when every number is exact. In formulas use `\texttt{...}`; in ch15_16.py use `MMA(...)`.
 - Methods lessons 1-63 keep their checks in Mathematica (`chk:[lhs, rhs]`). `src/methods/sympy_check.py` translates and runs them
   without Wolfram (289 of 297; the rest are listed in chk_report.md). A new `chk` there must pass it, so stick to the functions it
   handles (D, Integrate, Solve, Limit, Sum, CDF/PDF/InverseCDF of Normal/Binomial, MaxValue, ...).
@@ -114,6 +125,19 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   changes sw.js's version, and open pages offer a Reload rather than switching mid-question.
 - The cloud container can't reach `*.github.io` or `cdn.jsdelivr.net`; the page tests serve the files
   locally and run without KaTeX.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+If the `graphify` command isn't installed, skip these rules and work normally with grep and file reads; the hooks in `.claude/settings.json` do nothing then either. To install it: `uv tool install graphifyy==0.9.132`.
+
+Rules:
+- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 
 ## How to work
 

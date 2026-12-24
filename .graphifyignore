@@ -1,0 +1,8 @@
+# Built files: their sources are in src/
+/*.html
+/sw.js
+src/**/data.js
+src/methods/testprep.js
+src/methods/drills.js
+src/methods/rules.js
+.claude/
