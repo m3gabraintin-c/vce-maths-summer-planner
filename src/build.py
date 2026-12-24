@@ -30,7 +30,7 @@ SUBJ = {
    search='Self-study lessons for VCE Mathematical Methods Units 3 and 4 (differentiation, integration, probability): concept summaries, worked examples and practice questions with hidden step-by-step solutions, done in any order.',
    notes=["Three topics: probability (Parts 6 to 10, starting from zero), integration (Parts 4 and 5) and differentiation (Parts 1 to 3). Integration uses differentiation, so if you've never differentiated, do Parts 1 to 3 before Parts 4 and 5.",
           "Part 11 is prep for the technology-free Orientation Test on differentiation: coordinate geometry, domain and range, the chain, product and quotient rules, exponential, log and circular derivatives, and applications, ending with a timed 50-minute practice test. Book practice: Cambridge exercises 9A to 9K, 10A and 10C.",
-          "CAS code is written for Mathematica and every block was run to produce the outputs shown. On a TI-Nspire or ClassPad the same steps use solve, d/dx, the integral template and binomPdf/binomCdf."]),
+          "CAS code is written for Mathematica and every block was run to produce the outputs shown."]),
  'specialist34': dict(title='Specialist Maths 3&4', h1='Specialist Maths Units 3&amp;4', unit='Ch', unitword='chapter',
    tests=[],
    blurb='Proof, circular functions, vectors, lines and planes, complex numbers, calculus, differential equations, kinematics and statistical inference, chapter by chapter.',

@@ -1368,10 +1368,11 @@ const DIST={title:'Binomial and normal probabilities',
       const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Bar chart of the binomial distribution, with the bars from '+a+' to '+b+' shaded">'+
         P.slice(lo,hi+1).map((v,i)=>{const k=lo+i,h=v/top*(H-10);return '<rect x="'+(i*bw+bw*.1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+(bw*.8).toFixed(1)+'" height="'+h.toFixed(1)+'" class="'+(k>=a&&k<=b?'din':'dout')+'"/>'}).join('')+
         '<line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/><text x="2" y="'+(H+15)+'">'+lo+'</text><text x="'+(W-2)+'" y="'+(H+15)+'" text-anchor="end">'+hi+'</text></svg>';
+      const cdf=v=>'CDF[BinomialDistribution['+n+', '+num(p)+'], '+v+']';
       o.innerHTML='<p><b>X ~ Bi('+n+', '+num(p)+'):&nbsp; Pr('+a+' ≤ X ≤ '+b+') = '+f4(pr)+'</b></p>'+svg+
         '<p>E(X) = np = '+num(n*p)+', &nbsp;sd(X) = √(np(1 − p)) = '+num(Math.sqrt(n*p*(1-p)))+'</p>'+
-        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>binomCdf('+n+','+num(p).replace('−','-')+','+a+','+b+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>binomialCDf('+a+','+b+','+n+','+num(p).replace('−','-')+')</code></td></tr></tbody></table>'+
-        '<p class="meta">For one value, Pr(X = k), use binomPdf(n, p, k). For "more than 4" use a lower end of 5: binomial counts are whole numbers.</p>'}
+        (a>b?'':'<table class="tt"><tbody><tr><th scope="row">Mathematica</th><td><code>'+cdf(b)+(a>0?' - '+cdf(a-1):'')+'</code></td></tr></tbody></table>')+
+        '<p class="meta">For one value, Pr(X = k), use <code>PDF[BinomialDistribution[n, p], k]</code>. For "more than 4" use a lower end of 5: binomial counts are whole numbers.</p>'}
     else{const m=rd('dm'),s=rd('ds');if(m===null||!Number.isFinite(m))return bad('μ must be a number.');if(!(s>0))return bad('σ must be a positive number.');
       const A=a===null?-Infinity:a,B=b===null?Infinity:b,pr=A>=B?0:prob.normBetween(A,B,m,s),x0=m-4*s,x1=m+4*s,X=x=>(x-x0)/(x1-x0)*W,top=prob.normPdf(m,m,s),Y=y=>H-y/top*(H-10);
       const pts=[];for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;pts.push([x,prob.normPdf(x,m,s)])}
