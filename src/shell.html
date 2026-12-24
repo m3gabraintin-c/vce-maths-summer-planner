@@ -326,10 +326,11 @@ const DIST={title:'Binomial and normal probabilities',
       const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Bar chart of the binomial distribution, with the bars from '+a+' to '+b+' shaded">'+
         P.slice(lo,hi+1).map((v,i)=>{const k=lo+i,h=v/top*(H-10);return '<rect x="'+(i*bw+bw*.1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+(bw*.8).toFixed(1)+'" height="'+h.toFixed(1)+'" class="'+(k>=a&&k<=b?'din':'dout')+'"/>'}).join('')+
         '<line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/><text x="2" y="'+(H+15)+'">'+lo+'</text><text x="'+(W-2)+'" y="'+(H+15)+'" text-anchor="end">'+hi+'</text></svg>';
+      const cdf=v=>'CDF[BinomialDistribution['+n+', '+num(p)+'], '+v+']';
       o.innerHTML='<p><b>X ~ Bi('+n+', '+num(p)+'):&nbsp; Pr('+a+' ≤ X ≤ '+b+') = '+f4(pr)+'</b></p>'+svg+
         '<p>E(X) = np = '+num(n*p)+', &nbsp;sd(X) = √(np(1 − p)) = '+num(Math.sqrt(n*p*(1-p)))+'</p>'+
-        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>binomCdf('+n+','+num(p).replace('−','-')+','+a+','+b+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>binomialCDf('+a+','+b+','+n+','+num(p).replace('−','-')+')</code></td></tr></tbody></table>'+
-        '<p class="meta">For one value, Pr(X = k), use binomPdf(n, p, k). For "more than 4" use a lower end of 5: binomial counts are whole numbers.</p>'}
+        (a>b?'':'<table class="tt"><tbody><tr><th scope="row">Mathematica</th><td><code>'+cdf(b)+(a>0?' - '+cdf(a-1):'')+'</code></td></tr></tbody></table>')+
+        '<p class="meta">For one value, Pr(X = k), use <code>PDF[BinomialDistribution[n, p], k]</code>. For "more than 4" use a lower end of 5: binomial counts are whole numbers.</p>'}
     else{const m=rd('dm'),s=rd('ds');if(m===null||!Number.isFinite(m))return bad('μ must be a number.');if(!(s>0))return bad('σ must be a positive number.');
       const A=a===null?-Infinity:a,B=b===null?Infinity:b,pr=A>=B?0:prob.normBetween(A,B,m,s),x0=m-4*s,x1=m+4*s,X=x=>(x-x0)/(x1-x0)*W,top=prob.normPdf(m,m,s),Y=y=>H-y/top*(H-10);
       const pts=[];for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;pts.push([x,prob.normPdf(x,m,s)])}
@@ -338,11 +339,12 @@ const DIST={title:'Binomial and normal probabilities',
       const svg='<svg viewBox="0 0 '+W+' '+(H+18)+'" class="argand graph" role="img" aria-label="Normal curve with the region from '+(a===null?'minus infinity':num(a))+' to '+(b===null?'infinity':num(b))+' shaded">'+area+
         '<path class="gfn" d="'+pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')+'"/><line x1="0" y1="'+H+'" x2="'+W+'" y2="'+H+'" class="ax"/>'+
         [-2,0,2].map(k=>'<text x="'+X(m+k*s)+'" y="'+(H+15)+'" text-anchor="middle">'+num(m+k*s)+'</text>').join('')+'</svg>';
-      const lim=v=>v===null?'':num(v).replace('−','-'),tl=a===null?'-∞':lim(a),tu=b===null?'∞':lim(b);
+      const lim=v=>v===null?'':num(v).replace('−','-'),cdf=v=>'CDF[NormalDistribution['+lim(m)+', '+lim(s)+'], '+lim(v)+']',
+        cmd=A>=B||a===null&&b===null?'':'N['+(b===null?'1 - '+cdf(a):cdf(b)+(a===null?'':' - '+cdf(a)))+']';
       o.innerHTML='<p><b>X ~ N('+num(m)+', '+num(s)+'²):&nbsp; Pr('+(a===null&&b===null?'−∞ &lt; X &lt; ∞':a===null?'X &lt; '+num(b):b===null?'X &gt; '+num(a):num(a)+' &lt; X &lt; '+num(b))+') = '+f4(pr)+'</b></p>'+svg+
         (a!==null&&b!==null?'<p>Standardised: Pr('+num((a-m)/s)+' &lt; Z &lt; '+num((b-m)/s)+')</p>':'')+
-        '<table class="tt"><tbody><tr><th scope="row">TI-Nspire</th><td><code>normCdf('+tl+','+tu+','+lim(m)+','+lim(s)+')</code></td></tr><tr><th scope="row">ClassPad</th><td><code>normCDf('+tl+','+tu+','+lim(s)+','+lim(m)+')</code></td></tr></tbody></table>'+
-        '<p class="meta">For a normal variable, &lt; and ≤ give the same probability. To go the other way (a value from a probability), use invNorm on the calculator.</p>'}}};
+        (cmd?'<table class="tt"><tbody><tr><th scope="row">Mathematica</th><td><code>'+cmd+'</code></td></tr></tbody></table>':'')+
+        '<p class="meta">For a normal variable, &lt; and ≤ give the same probability. To go the other way (a value from a probability), use <code>InverseCDF[NormalDistribution[μ, σ], p]</code>, where p is the area to the left.</p>'}}};
 TOOLS.methods[7]=TOOLS.methods[9]=TOOLS.methods[10]=DIST; // binomial, normal, sample proportions
 const toolFor=d=>topical(d)&&TOOLS[SUBJ]?.[d.ch];
 function toolHTML(d){const t=toolFor(d);return t?'<details class="block tool" id="tool"><summary><b>'+t.title+'</b>&nbsp;· interactive</summary><div id="toolbody">'+t.html()+'</div></details>':''}
