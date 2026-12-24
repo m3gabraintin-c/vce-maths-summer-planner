@@ -104,6 +104,8 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   `<p><b>a.</b></p>`; the rule or reason goes on the right as `&&\text{product rule}`; name the method first when there's a choice; "show that"
   answers end with "as required"; stationary points show how the nature was found; multiple choice shows working, then the boxed letter.
   Final answers stay in `\boxed{}`. Every question in all three subjects uses this layout.
+- Normal distribution answers show real Mathematica commands (Tian, 24 Dec 2026): `CDF` / `InverseCDF` with `NormalDistribution[μ, σ]`, never
+  `normCdf`/`invNorm`. Wrap in `N[...]` when every number is exact. In formulas use `\texttt{...}`; in ch15_16.py use `MMA(...)`.
 - Methods lessons 1-63 keep their checks in Mathematica (`chk:[lhs, rhs]`). `src/methods/sympy_check.py` translates and runs them
   without Wolfram (289 of 297; the rest are listed in chk_report.md). A new `chk` there must pass it, so stick to the functions it
   handles (D, Integrate, Solve, Limit, Sum, CDF/PDF/InverseCDF of Normal/Binomial, MaxValue, ...).

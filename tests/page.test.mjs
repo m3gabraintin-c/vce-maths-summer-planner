@@ -201,9 +201,10 @@ test('methods.html: binomial and normal tool matches SymPy', { skip }, async t =
   assert.ok(await page.locator('#dpb').isHidden(), 'binomial inputs hide for the normal');
   await page.fill('#da', '45'); await page.fill('#db', '65');
   assert.match(await first(), /N\(50, 10²\):\s+Pr\(45 < X < 65\) = 0\.6247$/);
-  assert.match(await page.locator('#dout').innerText(), /normCdf\(45,65,50,10\)/);
+  assert.match(await page.locator('#dout').innerText(), /N\[CDF\[NormalDistribution\[50, 10\], 65\] - CDF\[NormalDistribution\[50, 10\], 45\]\]/);
   await page.fill('#da', '70'); await page.fill('#db', '');
   assert.match(await first(), /Pr\(X > 70\) = 0\.0228$/);
+  assert.match(await page.locator('#dout').innerText(), /N\[1 - CDF\[NormalDistribution\[50, 10\], 70\]\]/);
   await page.fill('#ds', '0');
   assert.match(await page.locator('#dout').innerText(), /σ must be a positive number/);
 });

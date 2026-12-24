@@ -10,6 +10,10 @@ def CAS(nspire, classpad=None):
     return ("<p><b>CAS</b> (TI-Nspire): <code>" + nspire + "</code>" +
             ("<br>ClassPad: <code>" + classpad + "</code>" if classpad else "") + "</p>")
 
+def MMA(*lines):
+    """Mathematica commands for a CAS question (used for the normal distribution)."""
+    return "<p><b>CAS</b> (Mathematica): " + "<br>".join("<code>" + l + "</code>" for l in lines) + "</p>"
+
 W = {}
 
 # ---------------- Lesson 1: Preliminary topics ----------------
