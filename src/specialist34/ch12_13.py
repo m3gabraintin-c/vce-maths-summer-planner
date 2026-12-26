@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 39-45: kinematics, vector calculus, calculus revision.
 # Same conventions as ch01_03.py.
-from ch01_03 import A, P, CAS
+from ch01_03 import A, P
 
 W = {}
 
@@ -331,8 +331,7 @@ qs=[
     A(r"x&=\int_0^{10}49\left(1-e^{-t/5}\right)dt",
       r"&=49\left[t+5e^{-t/5}\right]_0^{10}",
       r"&=490-245(1-e^{-2})",
-      r"&\approx\boxed{278.2\text{ m}}")+
-    CAS("deSolve(v'=9.8-0.2v and v(0)=0,t,v) then ∫(v,t,0,10)")),
+      r"&\approx\boxed{278.2\text{ m}}")),
 ])
 
 # ---------------- Lesson 42: Vector functions and motion along a curve ----------------
@@ -444,8 +443,7 @@ qs=[
       r"|\boldsymbol v|&=\sqrt{1+4t^2}",
       r"\text{distance}&=\int_0^1|\boldsymbol v|\,dt",
       r"&=\int_0^1\sqrt{1+4t^2}\,dt",
-      r"&\approx\boxed{1.479}&&\text{CAS}")+
-    CAS("∫(√(1+4t^2),t,0,1)")),
+      r"&\approx\boxed{1.479}&&\text{CAS}")),
 ])
 
 # ---------------- Lesson 43: Redo flagged + mixed set, DEs, kinematics, vector calculus ----------------
@@ -610,8 +608,7 @@ qs=[
       r"\text{distance}&=\int_0^{2\pi}2\sin\tfrac t2\,dt",
       r"&=\left[-4\cos\tfrac t2\right]_0^{2\pi}",
       r"&=4+4",
-      r"&=\boxed{8}")+
-    CAS("∫(√(2-2cos(t)),t,0,2π)")),
+      r"&=\boxed{8}")),
 ])
 
 # ---------------- Lesson 45: Mixed calculus revision, Chapters 8-13 ----------------

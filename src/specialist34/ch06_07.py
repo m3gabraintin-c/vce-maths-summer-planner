@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 16-21: complex numbers, then revision of Chapters 1-6.
 # Same conventions as ch01_03.py. In chk, I is the imaginary unit and w is an unrestricted (complex) symbol.
-from ch01_03 import A, P, CAS
+from ch01_03 import A, P
 
 W = {}
 cis = lambda t: r"\operatorname{cis}\left(" + t + r"\right)"
@@ -606,8 +606,7 @@ qs=[
   s=P(r"Place the unit cube with a vertex at the origin. Two diagonals: \(\boldsymbol i+\boldsymbol j+\boldsymbol k\) (from \(O\)) and \(-\boldsymbol i+\boldsymbol j+\boldsymbol k\) (from \((1,0,0)\)).")+
     A(r"\cos\theta&=\frac{-1+1+1}{\sqrt3\sqrt3}",
       r"&=\frac13",
-      r"&\boxed{\theta\approx70.53^\circ}")+
-    CAS("cos⁻¹(1/3) (Degree mode)")),
+      r"&\boxed{\theta\approx70.53^\circ}")),
  dict(id="d21q4",sec="5D",kind="worded",tech="TF",q=r"A plane cuts the axes at \((2,0,0)\), \((0,4,0)\) and \((0,0,4)\). Find its Cartesian equation and a unit normal.",
   chk=[("[Matrix(p).dot(Matrix([2,1,1])) for p in ([2,0,0],[0,4,0],[0,0,4])]","[4,4,4]"),("Matrix([2,1,1]).norm()","sqrt(6)")],
   s=A(r"\frac x2+\frac y4+\frac z4&=1",

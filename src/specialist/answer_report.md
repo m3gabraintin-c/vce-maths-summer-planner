@@ -20,7 +20,7 @@ Written by `python3 verify_answers.py` (in `src/specialist`). It recomputes answ
 | solve | 4 | 0 | 0 |
 | mc | 146 | 0 | 0 |
 | arith | 1196 | 0 | 0 |
-| mma | 62 | 0 | 0 |
+| mma | 109 | 0 | 2 |
 
 See the top of `verify_answers.py` for what each check does.
 
@@ -31,4 +31,7 @@ None.
 
 A boxed number in a CAS answer that doesn't appear among the numbers Mathematica printed for that question. Often fine (the number comes from a later hand step), but worth a glance.
 
-None.
+| Question | Boxed answer | Number |
+|---|---|---|
+| Lesson 90 Q7 (`d90q7`) | `3\text{ of }\$1,\ 6\text{ of }\$2,\ 3\text{ of }\$5` | 2 |
+| Lesson 90 Q7 (`d90q7`) | `3\text{ of }\$1,\ 6\text{ of }\$2,\ 3\text{ of }\$5` | 5 |

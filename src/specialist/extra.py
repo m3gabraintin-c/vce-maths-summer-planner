@@ -4885,9 +4885,7 @@ X.append(dict(ch=4, focus=TEST+"Part 2 of 4: partial fractions (4D) with distinc
  dict(id="d101q5",sec="4D",kind="drill",tech="CAS",q=r"Use CAS to express as partial fractions, then check one coefficient by hand.",
   parts=[r"\(\dfrac{x^4+2}{x^3-x}\)",r"\(\dfrac{2x^3-3x^2+x+4}{(x^2+1)(x-2)^2}\)"],
   chk=[("x-2/x+Rational(3,2)/(x-1)+Rational(3,2)/(x+1)","(x**4+2)/(x**3-x)"),("1/(x-2)+2/(x-2)**2+(x+1)/(x**2+1)","(2*x**3-3*x**2+x+4)/((x**2+1)*(x-2)**2)")],
-  s=r"<p><b>Mathematica</b></p>"+
-    PRE("Apart[(x^4 + 2)/(x^3 - x)]\nApart[(2x^3 - 3x^2 + x + 4)/((x^2 + 1)(x - 2)^2)]")+
-    r"<p><b>a.</b></p>"+
+  s=r"<p><b>a.</b></p>"+
     r"<p>The numerator has the higher degree, so there's a polynomial part.</p>"+
     A(r"&\boxed{x-\frac2x+\frac{3}{2(x-1)}+\frac{3}{2(x+1)}}")+
     r"<p>Check the coefficient of \(\dfrac1x\) by hand. Divide first.</p>"+
@@ -4901,8 +4899,7 @@ X.append(dict(ch=4, focus=TEST+"Part 2 of 4: partial fractions (4D) with distinc
     r"<p>Check the coefficient of \(\dfrac1{(x-2)^2}\) by hand. Call it \(C\), multiply through by \((x^2+1)(x-2)^2\) and put \(x=2\). Every other term becomes \(0\).</p>"+
     A(r"2(2)^3-3(2)^2+2+4&=C(2^2+1)",
       r"10&=5C",
-      r"C&=2&&\text{matches}")+
-    r"<p>On a TI-Nspire use <i>expand</i> (or <i>propFrac</i> for the division); on a ClassPad use <i>partial fraction</i> in the Interactive menu.</p>"),
+      r"C&=2&&\text{matches}")),
  dict(id="d101q6",sec="4D",kind="worded",tech="TF",q=r"Given that \(\dfrac{ax+b}{(x+1)(x-3)}\equiv\dfrac{2}{x+1}+\dfrac{3}{x-3}\), find \(a\) and \(b\).",
   chk=[("2*(x-3)+3*(x+1)","5*x-3")],
   s=r"<p>Combine the right side into one fraction.</p>"+
@@ -5004,9 +5001,7 @@ X.append(dict(ch=4, timed=30, focus=TEST+"Part 3 of 4: a timed 30-minute mixed t
  dict(id="d102q5",sec="4A",kind="drill",tech="CAS",min=6,q=r"<b>Section B (CAS).</b> \(P(x)=x^4+ax^3+bx^2-4x+4\). The remainder when \(P(x)\) is divided by \(x-1\) is 3, and the remainder when it is divided by \(x+2\) is 48.",
   parts=[r"Find \(a\) and \(b\).",r"Find the remainder when \(P(x)\) is divided by \(x^2-1\)."],
   chk=[("[v**4-v**3+3*v**2-4*v+4 for v in (1,-2)]","[3,48]"),("(x**2-1)*(x**2-x+4)+8-5*x","x**4-x**3+3*x**2-4*x+4")],
-  s=r"<p><b>Mathematica</b></p>"+
-    PRE("p[x_] := x^4 + a x^3 + b x^2 - 4x + 4\nSolve[{p[1] == 3, p[-2] == 48}, {a, b}]\nPolynomialRemainder[p[x] /. {a -> -1, b -> 3}, x^2 - 1, x]")+
-    r"<p><b>a.</b></p>"+
+  s=r"<p><b>a.</b></p>"+
     r"<p>Use the remainder theorem twice.</p>"+
     A(r"P(1)&=3",
       r"1+a+b-4+4&=3",
@@ -5583,14 +5578,11 @@ X.append(dict(ch=4, focus=PACK+"Set 4 of 4: partial fractions (4D) with repeated
     r"<p>(Here the quotient is \(x-1\), \(C=\tfrac12\), \(D=-\tfrac12\) and \(E=\tfrac12\).)</p>"),
  dict(id="d107q6",sec="4D",kind="worded",tech="CAS",q=r"Use CAS to express \(\dfrac{3x^3-2x^2-x-3}{(x-1)^2(x^2+2)}\) as partial fractions. Then check the coefficient of \(\dfrac{1}{(x-1)^2}\) by hand.",
   chk=[("2/(x-1)-1/(x-1)**2+(x+3)/(x**2+2)","(3*x**3-2*x**2-x-3)/((x-1)**2*(x**2+2))"),("(3-2-1-3)/Integer(3)","-1")],
-  s=r"<p><b>Mathematica</b></p>"+
-    PRE("Apart[(3x^3 - 2x^2 - x - 3)/((x - 1)^2 (x^2 + 2))]")+
-    A(r"&\boxed{\frac{2}{x-1}-\frac{1}{(x-1)^2}+\frac{x+3}{x^2+2}}")+
+  s=A(r"&\boxed{\frac{2}{x-1}-\frac{1}{(x-1)^2}+\frac{x+3}{x^2+2}}")+
     r"<p>Check the coefficient of \(\dfrac1{(x-1)^2}\) by hand. Call it \(B\), multiply through by \((x-1)^2(x^2+2)\) and put \(x=1\). Every other term becomes \(0\).</p>"+
     A(r"3(1)^3-2(1)^2-1-3&=B(1^2+2)",
       r"-3&=3B",
-      r"B&=-1&&\text{matches}")+
-    r"<p>On a TI-Nspire use <i>expand</i>; on a ClassPad use <i>partial fraction</i> in the Interactive menu.</p>"),
+      r"B&=-1&&\text{matches}")),
  dict(id="d107q7",sec="4D",kind="worded",tech="TF",q=r"Express \(\dfrac{x^2+x+6}{(x+2)(x^2+4)}\) as partial fractions, and explain why one of the constants is zero.",
   chk=[("1/(x+2)+1/(x**2+4)","(x**2+x+6)/((x+2)*(x**2+4))")],
   s=A(r"x^2+x+6&=A(x^2+4)+(Bx+C)(x+2)",

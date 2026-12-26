@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 9-15: vectors, vector equations of lines and planes.
 # Same conventions as ch01_03.py. In chk, Matrix([x, y, z]) is a column vector; .dot, .cross and .norm work on it.
-from ch01_03 import A, P, CAS
+from ch01_03 import A, P
 
 def V(*c):
     """Column vector in TeX."""
@@ -75,8 +75,7 @@ qs=[
     A(r"\cos\alpha&=\tfrac23",
       r"\cos\beta&=-\tfrac13",
       r"\cos\gamma&=\tfrac23")+
-    P(r"\(\boxed{\alpha=\gamma\approx48.19^\circ,\ \beta\approx109.47^\circ}\)")+
-    CAS("cos⁻¹(2/3), cos⁻¹(−1/3) (Degree mode)")),
+    P(r"\(\boxed{\alpha=\gamma\approx48.19^\circ,\ \beta\approx109.47^\circ}\)")),
  dict(id="d9q6",sec="4C",kind="drill",tech="TF",q=r"Let \(\boldsymbol a=\boldsymbol i+2\boldsymbol j-2\boldsymbol k\) and \(\boldsymbol b=3\boldsymbol i-\boldsymbol j+\boldsymbol k\).",
   parts=[r"Find \(\boldsymbol a\cdot\boldsymbol b\).", r"Find the exact value of the cosine of the angle between them, and say whether the angle is acute or obtuse."],
   chk=[("Matrix([1,2,-2]).dot(Matrix([3,-1,1]))","-1"),("-1/(Matrix([1,2,-2]).norm()*Matrix([3,-1,1]).norm())","-1/(3*sqrt(11))")],
@@ -117,8 +116,7 @@ qs=[
       r"\overrightarrow{BC}&=-2\boldsymbol i+2\boldsymbol j+\boldsymbol k&&\text{both from }B",
       r"\overrightarrow{BA}\cdot\overrightarrow{BC}&=2-2+2=2",
       r"\cos\angle ABC&=\frac{2}{\sqrt6\times3}",
-      r"&\boxed{\angle ABC\approx74.21^\circ}")+
-    CAS("cos⁻¹(dotP([-1,-1,2],[-2,2,1])/(norm([-1,-1,2])·norm([-2,2,1])))", "cos⁻¹(dotP([-1,-1,2],[-2,2,1])/(norm([-1,-1,2])×norm([-2,2,1])))")),
+      r"&\boxed{\angle ABC\approx74.21^\circ}")),
 ])
 
 # ---------------- Lesson 10: Projections, collinearity, vector proofs ----------------
@@ -340,8 +338,7 @@ qs=[
       r"&=\tfrac49(\boldsymbol i+2\boldsymbol j+2\boldsymbol k)",
       r"\overrightarrow{OF}&=\overrightarrow{OA}+\overrightarrow{AF}",
       r"&=\left(2+\tfrac49\right)\boldsymbol i+\left(1+\tfrac89\right)\boldsymbol j+\left(-1+\tfrac89\right)\boldsymbol k",
-      r"F&=\boxed{\left(\tfrac{22}9,\tfrac{17}9,-\tfrac19\right)}")+
-    CAS("cos⁻¹(4/9) (Degree mode)")),
+      r"F&=\boxed{\left(\tfrac{22}9,\tfrac{17}9,-\tfrac19\right)}")),
 ])
 
 # ---------------- Lesson 12: Lines, intersections, the vector product ----------------
@@ -529,8 +526,7 @@ qs=[
     A(r"\sin\phi&=\frac{|\boldsymbol d\cdot\boldsymbol n|}{|\boldsymbol d||\boldsymbol n|}",
       r"&=\frac{|(1)(2)+(2)(-1)+(2)(2)|}{3\times3}",
       r"&=\frac49")+
-    P(r"\(\boxed{\left(\tfrac52,4,3\right),\ \phi\approx26.39^\circ}\)")+
-    CAS("sin⁻¹(4/9) (Degree mode)")),
+    P(r"\(\boxed{\left(\tfrac52,4,3\right),\ \phi\approx26.39^\circ}\)")),
  dict(id="d13q5",sec="5E",kind="worded",tech="TF",q=r"Find a vector equation of the line of intersection of the planes \(x+y+z=3\) and \(x-y+2z=1\).",
   chk=[("Matrix([1,1,1]).cross(Matrix([1,-1,2]))","Matrix([3,-1,-2])"),("solve([x+y-3,x-y-1],[x,y],dict=True)","[{x:2,y:1}]")],
   s=P(r"The line is perpendicular to both normals, so its direction is their cross product.")+
@@ -551,8 +547,7 @@ qs=[
   s=A(r"\cos\theta&=\frac{|1-1+2|}{\sqrt3\sqrt6}",
       r"&=\frac{2}{3\sqrt2}",
       r"&=\frac{\sqrt2}{3}",
-      r"&\boxed{\theta\approx61.87^\circ}")+
-    CAS("cos⁻¹(√2/3) (Degree mode)")),
+      r"&\boxed{\theta\approx61.87^\circ}")),
  dict(id="d13q7",sec="5E",kind="worded",tech="TF",q=r"Find the foot of the perpendicular from \(P(3,3,3)\) to the plane \(x+2y+2z=6\), and hence the distance from \(P\) to the plane.",
   chk=[("solve((3+m)+2*(3+2*m)+2*(3+2*m)-6,m)","[-1]"),("Matrix([3,3,3])-Matrix([1,2,2])","Matrix([2,1,1])")],
   s=P(r"The line through \(P\) along the normal is \(\boldsymbol r=3\boldsymbol i+3\boldsymbol j+3\boldsymbol k+t(\boldsymbol i+2\boldsymbol j+2\boldsymbol k)\). Substitute into the plane.")+
@@ -672,8 +667,7 @@ qs=[
       r"&\boxed{3x-2y-z=3}")+
     P(r"<b>d.</b>")+
     A(r"\text{distance}&=\frac{|1-1+2-6|}{\sqrt{1+1+1}}",
-      r"&=\boxed{\tfrac{4}{\sqrt3}=\tfrac{4\sqrt3}{3}}")+
-    CAS("sin⁻¹(2/(√6·√3)) (Degree mode)")),
+      r"&=\boxed{\tfrac{4}{\sqrt3}=\tfrac{4\sqrt3}{3}}")),
  dict(id="d14q9",sec="5E",kind="ext",tech="TF",min=15,q=r"A tetrahedron has vertices \(O(0,0,0)\), \(A(2,0,0)\), \(B(0,3,0)\) and \(C(0,0,6)\).",
   parts=[r"Find the Cartesian equation of the plane \(ABC\).", r"Find the distance from \(O\) to the plane \(ABC\).", r"Find the area of triangle \(ABC\).", r"The volume of a tetrahedron is \(\frac13\times\) base area \(\times\) height. Use parts b and c to find the volume, and check it using base \(OAB\)."],
   chk=[("Matrix([-2,3,0]).cross(Matrix([-2,0,6]))","Matrix([18,12,6])"),("6/sqrt(14)","6/sqrt(14)"),("Matrix([18,12,6]).norm()/2","3*sqrt(14)"),("Rational(1,3)*3*sqrt(14)*6/sqrt(14)","6"),("Rational(1,3)*Rational(1,2)*2*3*6","6")],

@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 46-53: linear combinations of random variables, the sample mean, statistical inference.
 # Same conventions as ch01_03.py. Normal probabilities are checked with erf: Pr(Z < z) = (1 + erf(z/sqrt 2))/2.
-from ch01_03 import A, P, MMA
+from ch01_03 import A, P
 
 W = {}
 def Phi(z):
@@ -90,8 +90,7 @@ qs=[
       r"\mathrm{Var}(M-W)&=7^2+6^2&&\text{variances add}",
       r"&=85",
       r"\Pr(M-W\gt0)&=\Pr\left(Z\gt\tfrac{0-13}{\sqrt{85}}\right)",
-      r"&\approx\boxed{0.9207}")+
-    MMA("N[1 - CDF[NormalDistribution[13, Sqrt[85]], 0]]")),
+      r"&\approx\boxed{0.9207}")),
  dict(id="d46q7",sec="15C",kind="worded",tech="CAS",q=r"Bolts have length \(N(50,0.2^2)\) mm and fit into nuts of depth \(N(50.5,0.3^2)\) mm. Find the probability a randomly chosen bolt is longer than the nut is deep, correct to four decimal places.",
   chk=[(Phi("-0.5/sqrt(0.13)")+".evalf()","0.0828")],
   s=P(r"The bolt is longer when \(B-D\gt0\).")+
@@ -109,8 +108,7 @@ qs=[
       r"\mathrm{Var}(T)&=12\times12^2",
       r"&=1728",
       r"\Pr(T\gt1000)&=\Pr\left(Z\gt\tfrac{1000-960}{\sqrt{1728}}\right)",
-      r"&\approx\boxed{0.1680}")+
-    MMA("N[1 - CDF[NormalDistribution[960, Sqrt[1728]], 1000]]")),
+      r"&\approx\boxed{0.1680}")),
 ])
 
 # ---------------- Lesson 47: The sample mean ----------------
@@ -185,8 +183,7 @@ qs=[
       r"\Pr(Z\lt z)&=0.95",
       r"z&\approx1.6449&&\text{inverse normal}",
       r"c&=70+1.6449\times1.5",
-      r"&\approx\boxed{72.47}")+
-    MMA("InverseCDF[NormalDistribution[70, 1.5], 0.95]")),
+      r"&\approx\boxed{72.47}")),
  dict(id="d47q7",sec="15E",kind="worded",tech="TF",q=r"A class simulates 500 samples of size 9 from \(N(60,12^2)\) and draws a histogram of the sample means. Describe its expected centre, spread and shape, and say what changes with samples of size 36.",
   chk=[("12/sqrt(9)","4"),("12/sqrt(36)","2")],
   s=P(r"Centred at about \(60\), sd about \(\frac{12}{3}=\boxed{4}\), bell-shaped (normal, since the population is). With \(n=36\): same centre, sd about \(\boxed{2}\), so the histogram is half as wide.")),
@@ -371,8 +368,7 @@ qs=[
       r"&=\Pr(Z\ge2.25)",
       r"&\approx0.0122")+
     P(r"\(p\lt0.05\), so \(\boxed{\text{reject }H_0}\).")+
-    P(r"There's evidence at the \(5\%\) level that the mean fill has increased.")+
-    MMA("1 - CDF[NormalDistribution[500, 0.8], 501.8]")),
+    P(r"There's evidence at the \(5\%\) level that the mean fill has increased.")),
  dict(id="d49q6",sec="16B",kind="worded",tech="CAS",q=r"A brand claims its batteries last 20 hours on average, with sd 3 hours. A consumer group tests 36 and finds a mean of 19.3 hours. State hypotheses for testing whether the mean is lower than claimed, find the p-value, and conclude at the 5% level.",
   chk=[(Phi("-0.7/0.5")+".evalf()","0.0808")],
   s=A(r"H_0:\ \mu&=20",
@@ -392,8 +388,7 @@ qs=[
       r"\Pr(Z\gt z)&=0.05",
       r"z&\approx1.6449&&\text{inverse normal}",
       r"\bar x&=60+1.6449\times\frac{10}{\sqrt{40}}",
-      r"&\approx\boxed{62.60}")+
-    MMA("InverseCDF[NormalDistribution[60, 10/Sqrt[40]], 0.95]")),
+      r"&\approx\boxed{62.60}")),
  dict(id="d49q8",sec="16B",kind="mc",tech="TF",q=r"A test gives p-value \(0.03\). Which statement is correct?",
   opts=[r"\(H_0\) is true with probability \(0.03\)",r"Reject \(H_0\) at the 5% level but not at the 1% level",r"Reject \(H_0\) at the 1% level",r"\(H_1\) is true with probability \(0.97\)",r"Don't reject \(H_0\) at the 5% level"],chk=[("Rational(3,100) < Rational(5,100)","True"),("Rational(3,100) > Rational(1,100)","True")],
   s=P(r"Compare the p-value with each significance level.")+
@@ -509,8 +504,7 @@ qs=[
     P(r"A type II error is not rejecting \(H_0\) when \(\mu=210\).")+
     A(r"\Pr(\bar X\le206.579\mid\mu=210)&=\Pr\left(Z\le\tfrac{206.579-210}4\right)",
       r"&=\Pr(Z\le-0.855)",
-      r"&\approx\boxed{0.196}")+
-    MMA("c = InverseCDF[NormalDistribution[200, 4], 0.95]", "CDF[NormalDistribution[210, 4], c]")),
+      r"&\approx\boxed{0.196}")),
  dict(id="d51q7",sec="16E",kind="worded",tech="TF",q=r"For a fixed sample size, what happens to the probability of a type II error if the significance level is reduced from 5% to 1%? Explain briefly.",
   chk=[("Rational(1,100) < Rational(5,100)","True")],
   s=P(r"It \(\boxed{\text{increases}}\). A smaller \(\alpha\) shrinks the rejection region, so a false \(H_0\) is less likely to be rejected. Only a larger \(n\) lowers both.")),

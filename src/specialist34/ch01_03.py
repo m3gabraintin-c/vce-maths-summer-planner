@@ -5,15 +5,6 @@ def A(*lines):
     """Aligned working: one step per line."""
     return r"\[\begin{aligned}" + r"\\".join(lines) + r"\end{aligned}\]"
 def P(t): return "<p>" + t + "</p>"
-def CAS(nspire, classpad=None):
-    """Calculator steps for a CAS question."""
-    return ("<p><b>CAS</b> (TI-Nspire): <code>" + nspire + "</code>" +
-            ("<br>ClassPad: <code>" + classpad + "</code>" if classpad else "") + "</p>")
-
-def MMA(*lines):
-    """Mathematica commands for a CAS question (used for the normal distribution)."""
-    return "<p><b>CAS</b> (Mathematica): " + "<br>".join("<code>" + l + "</code>" for l in lines) + "</p>"
-
 W = {}
 
 # ---------------- Lesson 1: Preliminary topics ----------------
@@ -87,8 +78,7 @@ qs=[
       r"B&\approx58.99^\circ\ \text{or}\ 180^\circ-58.99^\circ=121.01^\circ",
       r"C&=180^\circ-40^\circ-B\approx81.01^\circ\ \text{or}\ 18.99^\circ",
       r"c&=\frac{6\sin C}{\sin40^\circ}\approx9.22\ \text{or}\ 3.04")+
-    P(r"\(\boxed{B\approx58.99^\circ,\ c\approx9.22\text{ cm};\ \ B\approx121.01^\circ,\ c\approx3.04\text{ cm}}\)")+
-    CAS("solve(6/sin(40°)=8/sin(b),b) | 0<b<180", "solve(6/sin(40)=8/sin(b),b) | 0<b<180 (Degree mode)")),
+    P(r"\(\boxed{B\approx58.99^\circ,\ c\approx9.22\text{ cm};\ \ B\approx121.01^\circ,\ c\approx3.04\text{ cm}}\)")),
  dict(id="d1q5",sec="1D",kind="drill",tech="TF",q=r"Modulus.",
   parts=[r"Solve \(|2x-3|=5\).", r"Solve \(|x-1|\lt 3\).", r"Give the coordinates of the vertex and the \(x\)-intercepts of \(y=|x+2|-1\)."],
   chk=[("abs(2*4-3)","5"),("abs(2*(-1)-3)","5"),("abs(-3+2)-1","0"),("abs(-1+2)-1","0")],
@@ -696,8 +686,7 @@ qs=[
   chk=[("nsolve(sin(2*m)-0.3*m,m,1.3)","1.361")],
   s=P(r"There's no exact method here, so use graphs and CAS.")+
     P(r"Graph \(y=\sin2x\) and \(y=0.3x\) on \([0,\pi]\). They meet at the origin and once more before \(x=\frac\pi2\). After that \(\sin2x\lt0\lt0.3x\) until \(x=\pi\), so there are no more solutions.")+
-    P(r"\(\boxed{x=0\ \text{and}\ x\approx1.361}\)")+
-    CAS("solve(sin(2x)=0.3x,x) | 0≤x≤π", "solve(sin(2x)=0.3x,x,0,π) (Radian mode)")),
+    P(r"\(\boxed{x=0\ \text{and}\ x\approx1.361}\)")),
 ])
 
 # ---------------- Lesson 7: Chapter 3 review ----------------
@@ -853,8 +842,7 @@ qs=[
       r"\theta&=\tan^{-1}\tfrac9{12}&&\text{angle at the start}",
       r"&\approx36.87^\circ",
       r"\text{bearing}&=50^\circ+36.87^\circ")+
-    P(r"\(\boxed{15\text{ km on a bearing of }086.87^\circ\text{T}}\)")+
-    CAS("tan⁻¹(9/12) (Degree mode)")),
+    P(r"\(\boxed{15\text{ km on a bearing of }086.87^\circ\text{T}}\)")),
  dict(id="d8q3",sec="2E",kind="proof",tech="TF",q=r"Prove by induction that \(\displaystyle\sum_{k=1}^{n}k\cdot2^k=(n-1)2^{n+1}+2\) for all \(n\in\mathbb N\).",
   chk=[("expand((k-1)*2**(k+1)+2+(k+1)*2**(k+1)-(k*2**(k+2)+2))","0")],
   s=P(r"Base case \(n=1\): \(1\cdot2=2\) and \(0\cdot4+2=2\). True.")+

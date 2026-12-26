@@ -1,8 +1,8 @@
 # Runs every snippet in mma.py with wolframscript and writes mma_out.json:
-# {key: code with each output appended as a (* = ... *) comment}.
+# {key: code with each output appended as a (* = ... *) comment}. No Wolfram? Use src/run_mathics.py specialist.
 import json, subprocess, re
-from mma import MMA, MMA_EX
-MMA = {**MMA, **MMA_EX}
+from mma import MMA, MMA_X, MMA_EX
+MMA = {**MMA, **MMA_X, **MMA_EX}
 
 prog = []
 for key, code in MMA.items():
