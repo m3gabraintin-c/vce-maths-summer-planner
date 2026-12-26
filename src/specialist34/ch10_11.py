@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 31-38: applications of integration, differential equations.
 # Same conventions as ch01_03.py. Antiderivatives are checked by differentiating them back.
-from ch01_03 import A, P, CAS
+from ch01_03 import A, P
 
 W = {}
 
@@ -103,15 +103,13 @@ qs=[
       r"x&\approx\pm0.753",
       r"\text{area}&=\int_{-0.753}^{0.753}(e^{-x^2}-x^2)\,dx",
       r"&\approx\boxed{0.979}")+
-    P(r"There's no elementary antiderivative of \(e^{-x^2}\), so this one is CAS only.")+
-    CAS("solve(e^(-x^2)=x^2,x) then ∫(e^(-x^2)-x^2,x,-0.753…,0.753…)", "solve(e^(-x^2)=x^2,x) then ∫(e^(-x^2)-x^2,x,a,b) with the stored roots")),
+    P(r"There's no elementary antiderivative of \(e^{-x^2}\), so this one is CAS only.")),
  dict(id="d31q9",sec="10C",kind="worded",tech="CAS",q=r"Find the area enclosed by \(y=\ln x\), \(y=x-2\), correct to three decimal places (the curves meet twice).",
   chk=[("nsolve(log(x)-x+2,x,0.15)","0.159"),("nsolve(log(x)-x+2,x,3.1)","3.146"),("Integral(log(x)-x+2,(x,nsolve(log(x)-x+2,x,0.15),nsolve(log(x)-x+2,x,3.1))).evalf()","1.949")],
   s=A(r"\ln x&=x-2",
       r"x&\approx0.159,\ 3.146",
       r"\text{area}&=\int_{0.159}^{3.146}(\ln x-x+2)\,dx",
-      r"&\approx\boxed{1.949}")+
-    CAS("solve(ln(x)=x-2,x) | x>0, then ∫(ln(x)-(x-2),x,a,b)", "solve(ln(x)=x-2,x), then ∫ with the stored roots")),
+      r"&\approx\boxed{1.949}")),
 ])
 
 # ---------------- Lesson 32: Volumes, arc length, surface area ----------------
@@ -185,8 +183,7 @@ qs=[
   s=A(r"\frac{dy}{dx}&=2x",
       r"s&=\int_0^2\sqrt{1+\left(\tfrac{dy}{dx}\right)^2}\,dx&&\text{arc length}",
       r"&=\int_0^2\sqrt{1+4x^2}\,dx",
-      r"&\approx\boxed{4.647}&&\text{CAS}")+
-    CAS("∫(√(1+(d/dx(x^2))^2),x,0,2)", "∫(√(1+(diff(x^2,x))^2),x,0,2)")),
+      r"&\approx\boxed{4.647}&&\text{CAS}")),
  dict(id="d32q8",sec="10E",kind="worded",tech="TF",q=r"A curve is given by \(x=3\cos t\), \(y=3\sin t\), \(0\le t\le\frac\pi2\). Use the parametric arc length formula to find its length, and check your answer geometrically.",
   chk=[("integrate(sqrt(simplify(diff(3*cos(t),t)**2+diff(3*sin(t),t)**2)),(t,0,pi/2))","3*pi/2")],
   s=A(r"\dot x&=-3\sin t",
@@ -214,8 +211,7 @@ qs=[
     P(r"By hand, let \(u=1+9x^4\), so \(du=36x^3\,dx\).")+
     A(r"S&=\tfrac{2\pi}{36}\int_1^{10}\sqrt u\,du",
       r"&=\tfrac{\pi}{18}\left[\tfrac23u^{\frac32}\right]_1^{10}",
-      r"&=\tfrac{\pi}{27}\left(10\sqrt{10}-1\right)")+
-    CAS("2π·∫(x^3·√(1+(3x^2)^2),x,0,1)")),
+      r"&=\tfrac{\pi}{27}\left(10\sqrt{10}-1\right)")),
 ])
 
 # ---------------- Lesson 33: Chapter 10 review ----------------
@@ -314,8 +310,7 @@ qs=[
   s=A(r"\cos x&=x^2",
       r"x&\approx\pm0.824",
       r"\text{area}&=\int_{-0.824}^{0.824}(\cos x-x^2)\,dx",
-      r"&\approx\boxed{1.095}")+
-    CAS("solve(cos(x)=x^2,x), then ∫(cos(x)-x^2,x,-a,a)")),
+      r"&\approx\boxed{1.095}")),
 ])
 
 # ---------------- Lesson 34: Intro to DEs, dy/dx = f(x), dy/dx = g(y), growth and decay ----------------
@@ -420,8 +415,7 @@ qs=[
       r"40&=20+70e^{-kt}&&\text{find $t$ when $T=40$}",
       r"e^{-kt}&=\tfrac27",
       r"t&=\frac{\ln\frac72}{k}")+
-    P(r"\(\boxed{t\approx18.6\text{ minutes}}\)")+
-    CAS("solve(20+70·e^(-k·5)=70,k) then solve(20+70·e^(-k·t)=40,t)")),
+    P(r"\(\boxed{t\approx18.6\text{ minutes}}\)")),
  dict(id="d34q9",sec="11D",kind="worded",tech="TF",q=r"A population grows so that \(\dfrac{dP}{dt}=0.04P\), with \(P=2000\) at \(t=0\). Find \(P\) in terms of \(t\) and the time for it to double.",
   chk=[("simplify(exp(Rational(4,100)*25*log(2)))","2")],
   s=A(r"\frac{dt}{dP}&=\frac1{0.04P}",
@@ -528,8 +522,7 @@ qs=[
       r"e^{-0.5t}&=\tfrac1{36}",
       r"0.5t&=\ln36",
       r"t&=2\ln36",
-      r"&\approx\boxed{7.17}")+
-    CAS("solve(1000/(1+4·e^(-0.5t))=900,t)")),
+      r"&\approx\boxed{7.17}")),
  dict(id="d36q4",sec="11F",kind="worded",tech="TF",q=r"Solve \(\dfrac{dy}{dx}=\dfrac{x}{y}\), given \(y(0)=2\), \(y\gt0\).",
   chk=[("simplify(diff(sqrt(x**2+4),x)-x/sqrt(x**2+4))","0")],
   s=A(r"y\frac{dy}{dx}&=x&&\text{separate the variables}",
@@ -603,15 +596,13 @@ qs=[
     A(r"y&=y(0)+\int_0^x\sin(t^2)\,dt",
       r"&=2+\int_0^x\sin(t^2)\,dt",
       r"y(1)&=2+\int_0^1\sin(t^2)\,dt",
-      r"&\approx\boxed{2.310}&&\text{CAS}")+
-    CAS("2+∫(sin(t^2),t,0,1)")),
+      r"&\approx\boxed{2.310}&&\text{CAS}")),
  dict(id="d37q2",sec="11H",kind="worded",tech="CAS",q=r"Given \(\dfrac{dy}{dx}=\sqrt{1+x^3}\) and \(y(2)=5\), find \(y(0)\) correct to three decimal places.",
   chk=[("(5-Integral(sqrt(1+x**3),(x,0,2))).evalf()","1.759")],
   s=A(r"y(x)&=y(2)+\int_2^x\sqrt{1+t^3}\,dt",
       r"y(0)&=5+\int_2^0\sqrt{1+t^3}\,dt",
       r"&=5-\int_0^2\sqrt{1+t^3}\,dt&&\text{swap the limits}",
-      r"&\approx\boxed{1.759}&&\text{CAS}")+
-    CAS("5-∫(√(1+t^3),t,0,2)")),
+      r"&\approx\boxed{1.759}&&\text{CAS}")),
  dict(id="d37q3",sec="11I",kind="drill",tech="TF",q=r"Use Euler's method with the given step to estimate the value.",
   parts=[r"\(\dfrac{dy}{dx}=2x\), \(y(1)=1\), \(h=0.5\): estimate \(y(2)\).", r"\(\dfrac{dy}{dx}=y\), \(y(0)=1\), \(h=0.5\): estimate \(y(1)\).", r"\(\dfrac{dy}{dx}=\dfrac{1}{x}\), \(y(1)=0\), \(h=0.5\): estimate \(y(2)\)."],
   chk=[("1+Rational(1,2)*2*1+Rational(1,2)*2*Rational(3,2)","Rational(7,2)"),("(1+Rational(1,2))**2","Rational(9,4)"),("0+Rational(1,2)*1+Rational(1,2)/Rational(3,2)","Rational(5,6)")],
@@ -677,8 +668,7 @@ qs=[
       r"x_2=0.5:\ y_3&\approx1.556+0.25\sqrt{0.5+1.556}",
       r"&\approx1.915",
       r"x_3=0.75:\ y_4&\approx1.915+0.25\sqrt{0.75+1.915}",
-      r"&\approx\boxed{2.323}")+
-    CAS("In a Lists & Spreadsheet page: x: =a1+0.25, y: =b1+0.25·√(a1+b1), fill down", "Sequence: an+1 = an + 0.25√(0.25n + an), a0 = 1")),
+      r"&\approx\boxed{2.323}")),
 ])
 
 # ---------------- Lesson 38: Chapter 11 review ----------------
@@ -796,6 +786,5 @@ qs=[
   s=P(r"\(\dfrac1{\ln x}\) has no antiderivative in terms of standard functions, so use a definite integral.")+
     A(r"y(5)&=y(2)+\int_2^5\frac{1}{\ln t}\,dt",
       r"&=0+\int_2^5\frac1{\ln t}\,dt",
-      r"&\approx\boxed{2.589}&&\text{CAS}")+
-    CAS("∫(1/ln(t),t,2,5)")),
+      r"&\approx\boxed{2.589}&&\text{CAS}")),
 ])

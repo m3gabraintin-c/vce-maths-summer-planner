@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 22-30: differentiation and rational functions, techniques of integration.
 # Same conventions as ch01_03.py. Antiderivatives are checked by differentiating them back.
-from ch01_03 import A, P, CAS
+from ch01_03 import A, P
 
 W = {}
 D = lambda f: r"\dfrac{d}{dx}\left(" + f + r"\right)"
@@ -344,8 +344,7 @@ qs=[
       r"&\approx2.678",
       r"f(2.678)&\approx94.743")+
     P(r"\(f'(x)\) changes from positive to negative there, so it's a local maximum.")+
-    P(r"\(\boxed{(2.678,\ 94.743),\ \text{a local max}}\)")+
-    CAS("solve(d/dx(e^(2x)·sin(x))=0,x) | 0≤x≤π", "solve(diff(e^(2x)×sin(x),x)=0,x,0,π)")),
+    P(r"\(\boxed{(2.678,\ 94.743),\ \text{a local max}}\)")),
 ])
 
 # ---------------- Lesson 25: Chapter 8 review ----------------

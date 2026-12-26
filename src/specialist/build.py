@@ -1,12 +1,12 @@
 import json, re, sys
-sys.path.insert(0, '.')
+sys.path.insert(0, '.'); sys.path.insert(1, '..')
 from plan import P, CH, SEC, QN, EST, refs_for
 import importlib, os
 WEEKS = {}
 for i in range(1, 10):
     if os.path.exists(f'week{i}.py'):
         WEEKS.update(importlib.import_module(f'week{i}').W)
-# Mathematica code for every CAS question, with outputs from a real run (run_mma.py -> mma_out.json)
+# Mathematica code for every CAS question, with outputs (run_mma.py or ../run_mathics.py -> mma_out.json)
 from week3 import PRE
 MMA = json.load(open('mma_out.json'))
 # Every question carries a permanent id (saved ticks and flags are keyed by it), so moving a question
@@ -16,9 +16,17 @@ assert all(isinstance(i, str) and re.fullmatch(r'd\d+q\d+', i) for i in ids), [i
 assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
 cas = {q['id']: q for v in WEEKS.values() for q in v.get('qs', []) if q['tech'] == 'CAS'}
 ex = {f'd{d}e{i+1}': e for d, v in WEEKS.items() for i, e in enumerate(v.get('examples', []))}
-assert set(cas) | set(ex) >= set(MMA) and set(cas) <= set(MMA), (set(MMA) - set(cas) - set(ex), set(cas) - set(MMA))
+from extra import X
+import mma as MMA_SRC
+from run_mathics import strip_out
+xcas = {q['id']: q for les in X for q in les['qs'] if q['tech'] == 'CAS'}
+want = set(cas) | set(xcas)
+assert want <= set(MMA) <= want | set(ex), ('mma.py keys', set(MMA) - want - set(ex), 'CAS questions with no Mathematica code', want - set(MMA))
+code_of = {**MMA_SRC.MMA, **MMA_SRC.MMA_X, **MMA_SRC.MMA_EX}
+stale = [k for k in {**code_of, **MMA} if strip_out(MMA.get(k, '')) != code_of.get(k, '').strip()]
+assert not stale, f'mma_out.json is behind mma.py for {stale}: run python3 src/run_mathics.py specialist'
 for k, code in MMA.items():
-    (cas.get(k) or ex[k])['s'] += '<p><b>Mathematica</b></p>' + PRE(code)
+    (cas.get(k) or xcas.get(k) or ex[k])['s'] += '<p><b>Mathematica</b></p>' + PRE(code)
 
 MATH = re.compile(r'(\\\[.*?\\\]|\\\(.*?\\\))', re.S)
 def safe(s):
@@ -74,7 +82,6 @@ for i, (t, ch, ss, focus) in enumerate(P, 1):
 
 
 # extra practice lessons (extra.py) come after the 63 planned days; their answers are checked with SymPy
-from extra import X
 from answer_check import check
 nchk = 0
 TIMED = {}  # timed test lessons: question minutes must add up to the test length

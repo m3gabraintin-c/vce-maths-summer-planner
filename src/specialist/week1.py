@@ -16,7 +16,7 @@ summary=r"""
 <li><b>Transposition</b> (1F): undo the operations on the required variable in reverse order. State any restriction, such as a square root needing a positive value.</li>
 <li><b>Algebraic fractions</b> (1G): factorise first, cancel common factors only, and add over the lowest common denominator.</li>
 <li><b>Literal equations</b> (1H): solve for \(x\) and treat the other letters as constants. Collect the \(x\) terms, factor out \(x\), then divide, noting what must be non-zero.</li>
-<li><b>CAS</b> (1I): use <code>solve</code> for messy literal systems, but write the equations you entered.</li>
+<li><b>CAS</b> (1I): use <code>Solve</code> for messy literal systems, but write the equations you entered.</li>
 </ul>""",
 examples=[
  dict(q=r"Simplify \(\dfrac{(2a^2b)^3}{4a^{-1}b^2}\), giving your answer with positive indices.",

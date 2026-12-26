@@ -30,6 +30,7 @@ never edit them by hand.
 ```
 index.html, methods.html, specialist.html, specialist34.html   built pages (generated, committed, served by Pages)
 src/build.py        wraps each subject's data in shell.html/home.html with style.css + common.js
+src/run_mathics.py  runs Mathematica snippets without Wolfram (needs Mathics3) and adds their outputs
 src/shell.html      subject page: lesson list, lesson view, practice sets, redo pile, print (all the page JS)
 src/home.html       home page: progress for every subject
 src/common.js       saved progress (localStorage), Methods day-order remap, Export/Import
@@ -43,12 +44,13 @@ src/specialist/     Python generator -> data.js
   rules.py            the Formulas page (DATA.rules): rules by topic, each tied to a textbook section
   answer_check.py     the chk evaluator shared by build.py and verify_answers.py
   verify_answers.py   recomputes every answer it can read; writes answer_report.md
-  mma_out.json        cached Mathematica output (run_mma.py needs wolframscript: not available here)
+  mma.py              Mathematica code for every CAS question -> mma_out.json (run_mma.py needs wolframscript; ../run_mathics.py doesn't)
 src/specialist34/    Specialist 3&4 (Python generator -> data.js), all 58 lessons
   plan.py             chapters, sections, the 58-lesson plan (order is permanent)
   ch*.py              lesson content W[n]; build.py writes lessons 1..K with no gaps, so unwritten ones don't show
   selfcheck.py        three self-check questions per learn lesson (required)
   rules.py            Formulas page (DATA.rules) and Past exams page (DATA.exams, VCAA links only)
+  mma.py              Mathematica code for every CAS question -> mma_out.json
   build.py            every question needs chk (proof questions may skip it; nochk=True for pure-logic or wording-only answers)
 src/methods/        lessons 1-63: meta.js + d01-d09.js -> data.js (needs wolframscript to rebuild)
   sympy_check.py      runs lessons 1-63's Mathematica chk checks in SymPy (no Wolfram) -> chk_report.md
@@ -105,7 +107,11 @@ Build order (check.sh does all of it): `cd src/specialist && python3 build.py`, 
   answers end with "as required"; stationary points show how the nature was found; multiple choice shows working, then the boxed letter.
   Final answers stay in `\boxed{}`. Every question in all three subjects uses this layout.
 - Normal and binomial answers show real Mathematica commands (Tian, 24 Dec 2026): `CDF` / `InverseCDF` (and `PDF`) with `NormalDistribution[μ, σ]` or
-  `BinomialDistribution[n, p]`, never `normCdf`/`invNorm`/`binomCdf`. Wrap in `N[...]` when every number is exact. In formulas use `\texttt{...}`; in ch15_16.py use `MMA(...)`.
+  `BinomialDistribution[n, p]`, never `normCdf`/`invNorm`/`binomCdf`. Wrap in `N[...]` when every number is exact. In formulas use `\texttt{...}`.
+- Every CAS question's answer ends with a Mathematica block Tian can run to cross-check it (Tian, 26 Dec 2026), never TI-Nspire or ClassPad steps. Specialist: add
+  the code to that subject's `mma.py`, run `python3 src/run_mathics.py specialist` (or `specialist34`), then compare each output with the answer; the build stops
+  if a CAS question has none. Methods 1-63: `+MM(...)` in `d0*.js`, and the block with outputs (`run_mathics.py - < code.txt`) in data.js.
+  Mathics isn't Mathematica: `FindRoot` can land on a different root, so start it close to the answer.
 - Methods lessons 1-63 keep their checks in Mathematica (`chk:[lhs, rhs]`). `src/methods/sympy_check.py` translates and runs them
   without Wolfram (289 of 297; the rest are listed in chk_report.md). A new `chk` there must pass it, so stick to the functions it
   handles (D, Integrate, Solve, Limit, Sum, CDF/PDF/InverseCDF of Normal/Binomial, MaxValue, ...).

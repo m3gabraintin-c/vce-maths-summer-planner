@@ -9,10 +9,12 @@ Usage: cd src/specialist34 && python3 build.py
 """
 import glob, importlib, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, here); sys.path.insert(1, os.path.join(here, '..', 'specialist'))
+sys.path.insert(0, here); sys.path.insert(1, os.path.join(here, '..', 'specialist')); sys.path.insert(2, os.path.join(here, '..'))
 from plan import P, CH, SEC, EST
 from answer_check import check  # shared with Specialist 1&2
 from selfcheck import SC
+from mma import MMA
+from run_mathics import strip_out, block_html
 
 W = {}
 for f in sorted(glob.glob(os.path.join(here, 'ch*.py'))):
@@ -40,6 +42,13 @@ def js(v):
 base = {'learn': 20, 'review': 10, 'consol': 15, 'revise': 10, 'exam': 0}
 def qmin(q): return q.get('min') or (4 * max(1, len(q.get('parts', []))) if q['kind'] == 'drill' else 4 if q['kind'] == 'mc' else 10)
 
+# Mathematica code under every CAS answer: mma.py, with outputs in mma_out.json
+OUT = json.load(open(os.path.join(here, 'mma_out.json')))
+stale = [k for k in {**MMA, **OUT} if strip_out(OUT.get(k, '')) != MMA.get(k, '').strip()]
+assert not stale, f'mma_out.json is behind mma.py for {stale}: run python3 src/run_mathics.py specialist34'
+cas = {q['id'] for i in range(1, K + 1) for q in W[i]['qs'] if q['tech'] == 'CAS'}
+assert cas == set(OUT), f'CAS questions with no Mathematica code: {cas - set(OUT)}; code for no CAS question: {set(OUT) - cas}'
+
 days, nchk, ids = [], 0, []
 for i in range(1, K + 1):
     t, ch, ss, focus = P[i - 1]; w = W[i]
@@ -54,6 +63,7 @@ for i in range(1, K + 1):
         assert chk or q['kind'] == 'proof' or q.pop('nochk', False), where + ': every question needs a chk answer check'
         q.pop('nochk', None)
         for lhs, rhs in chk: check(lhs, rhs, where); nchk += 1
+        if q['tech'] == 'CAS': q['s'] += block_html(OUT[q['id']])
         qs.append(q); ids.append(q['id'])
     m = base[t] + sum(qmin(q) for q in qs)
     if 'timed' in w: assert m - base[t] == w['timed'], f'lesson {i}: question minutes must add to {w["timed"]}'

@@ -122,6 +122,7 @@ Checks: `npm install --no-save katex@0.16.11` in the repo root, then `node src/s
 CI (`.github/workflows/tests.yml`) runs `bash tests/check.sh` on every push and pull request: every SymPy answer check, the
 tests in `tests/`, the KaTeX check, and a check that committed outputs match a fresh build.
 `src/specialist/run_mma.py` reruns the Specialist Mathematica snippets (needs wolframscript).
+`src/run_mathics.py` runs new snippets without Wolfram, using Mathics3 (`pip install Mathics3`).
 
 ## History
 

@@ -120,3 +120,13 @@ test('specialist34: every formula-page rule links to a learn lesson that teaches
     assert.match(r.f, /^\\\(.*\\\)$/s, `${r.n}: formula must be one inline-maths expression`);
   }
 });
+
+for (const subject of ['methods', 'specialist', 'specialist34']) {
+  test(`${subject}: every CAS question's answer has Mathematica code with output`, () => {
+    const cas = pageData(subject).days.flatMap(d => d.qs).filter(q => q.tech === 'CAS');
+    assert.ok(cas.length > 50, 'found the CAS questions');
+    const bad = cas.filter(q => !/<b>Mathematica<\/b><\/p>\s*<pre[^>]*>[^]*?\(\* = [^]*?<\/pre>/.test(q.s));
+    assert.deepEqual(bad.map(q => q.id), [], 'no Mathematica block');
+    assert.deepEqual(cas.filter(q => /Nspire|ClassPad/.test(q.s)).map(q => q.id), [], 'steps for another calculator');
+  });
+}

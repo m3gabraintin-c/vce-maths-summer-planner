@@ -1,6 +1,6 @@
 # Specialist 3&4 lessons 54-58: whole-course revision, two timed practice exams, final redo.
 # Same conventions as ch01_03.py. Exams use timed=N: their question minutes add up to N.
-from ch01_03 import A, P, CAS
+from ch01_03 import A, P
 from ch15_16 import Phi, zq
 
 W = {}

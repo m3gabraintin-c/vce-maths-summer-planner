@@ -235,6 +235,139 @@ Integrate[Abs[v[t]], {t, 0, 5}]
 """,
 }
 
+# CAS questions in the extra lessons (64+). run_mathics.py works out their outputs without Wolfram.
+MMA_X = {
+"d66q6": """
+32000*0.85^5
+SelectFirst[Range[50], 32000*0.85^# < 10000 &]
+""",
+"d66q12": """
+Sum[100 + 10 (k - 1), {k, 1, 12}]
+Sum[50*1.05^(k - 1), {k, 1, 12}]
+SelectFirst[Range[200], 50*1.05^(# - 1) > 100 + 10 (# - 1) &]
+SelectFirst[Range[200], 1000 (1.05^# - 1) > #/2 (200 + 10 (# - 1)) &]
+""",
+"d72q7": """
+P = {{1, 2, 0}, {3, -1, 4}, {2, 0, 1}};
+Det[P]
+Inverse[P]
+""",
+"d72q8": """
+A = {{1, 1, 1}, {2, -1, 1}, {1, 2, -1}};
+Inverse[A] . {6, 3, 2}
+""",
+"d72q12": """
+A = {{2, 1, 3}, {1, 2, 1}, {3, 1, 2}};
+Det[A]
+Inverse[A] . {22, 17, 23}
+1.1*22
+""",
+"d73q4": """
+M = {{0, 1, 1, 0}, {1, 0, 1, 1}, {1, 1, 0, 1}, {0, 1, 1, 0}};
+MatrixPower[M, 2][[1, 4]]
+MatrixPower[M, 3][[1, 1]]
+(* row and column 1 is A, 2 is B, 3 is C and so on *)
+""",
+"d74q12": """
+p = {-4800, -800, 200};
+pr = {0.02, 0.05, 0.93};
+mu = p . pr
+var = p^2 . pr - mu^2
+Sqrt[var]
+{1000 mu, Sqrt[1000 var]}
+""",
+"d75q2": """
+N[12 Sin[65 Degree]/Sin[40 Degree]]
+N[12 Sin[75 Degree]/Sin[40 Degree]]
+""",
+"d75q3": """
+b = N[ArcSin[10 Sin[35 Degree]/8]/Degree]
+180 - b
+""",
+"d75q8": """
+N[50 Sin[32 Degree] Sin[48 Degree]/Sin[16 Degree]]
+""",
+"d75q12": """
+ac = N[Sqrt[120^2 + 90^2 - 2*120*90 Cos[110 Degree]]]
+area = N[1/2*120*90 Sin[110 Degree]]
+N[ArcSin[90 Sin[110 Degree]/ac]/Degree]
+2 area/ac
+""",
+"d76q12": """
+{Sqrt[5^2 + 12^2], N[ArcTan[12/5]]}
+a = ArcTan[12/5];
+N[{a - Pi/3, a + Pi/3}]
+g[x_] := 5 Cos[x] + 12 Sin[x];
+g[N[{a - Pi/3, a + Pi/3}]]
+{1/(13 + 15), 1/(-13 + 15)}
+""",
+"d84q8": """
+Log[1.6]/Log[1.04]
+SelectFirst[Range[50], 5000*1.04^# > 8000 &]
+""",
+"d84q12": """
+NestList[1.01 # - 500 &, 10000, 2]
+b[n_] := 50000 - 40000 (101/100)^n;
+{b[0], Simplify[101/100 b[n] - 500 - b[n + 1]]}
+(* the 0 shows the formula fits the recurrence *)
+SelectFirst[Range[100], b[#] <= 0 &]
+1.01*10000 - 100
+""",
+"d90q7": """
+Solve[{x + y + z == 12, x + 2 y + 5 z == 30, y == 2 z}, {x, y, z}]
+""",
+"d91q4": """
+M = {{0, 1, 0, 1}, {1, 0, 1, 1}, {0, 1, 0, 1}, {1, 1, 1, 0}};
+MatrixPower[M, 2][[2, 4]]
+MatrixPower[M, 3][[1, 3]]
+(* row and column 1 is A, 2 is B, 3 is C and 4 is D *)
+""",
+"d92q12": """
+g = {995, 195, 45, -5};
+pr = {1, 2, 5, 492}/500;
+mu = g . pr
+N[mu]
+N[Sqrt[g^2 . pr - mu^2]]
+500*5 - (1000 + 2*200 + 5*50)
+""",
+"d93q2": """
+b1 = N[ArcSin[12 Sin[50 Degree]/10]/Degree];
+b2 = 180 - b1;
+{b1, 130 - b1, 10 Sin[(130 - b1) Degree]/Sin[50 Degree]}
+{b2, 130 - b2, 10 Sin[(130 - b2) Degree]/Sin[50 Degree]}
+(* each list is {B, C, c} *)
+""",
+"d93q7": """
+a = 30 {Sin[40 Degree], Cos[40 Degree]};
+b = 40 {Sin[130 Degree], Cos[130 Degree]};
+ab = N[b - a]
+Norm[ab]
+ArcTan[ab[[2]], ab[[1]]]/Degree
+(* {east, north}; ArcTan[north, east] gives the bearing *)
+""",
+"d98q7": """
+{Sqrt[2^2 + 1^2], 60/2, 1*60/2}
+N[ArcSin[1/2]/Degree]
+N[60/(2 Cos[30 Degree])]
+""",
+"d99q8": """
+Solve[3/2 (t - 2)^2 == 15 t, t]
+N[{7 + 3 Sqrt[5], 15 (7 + 3 Sqrt[5])}]
+""",
+"d101q5": """
+Apart[(x^4 + 2)/(x^3 - x)]
+Apart[(2 x^3 - 3 x^2 + x + 4)/((x^2 + 1) (x - 2)^2)]
+""",
+"d102q5": """
+p[x_] := x^4 + a x^3 + b x^2 - 4 x + 4;
+Solve[{p[1] == 3, p[-2] == 48}, {a, b}]
+PolynomialRemainder[p[x] /. {a -> -1, b -> 3}, x^2 - 1, x]
+""",
+"d107q6": """
+Apart[(3 x^3 - 2 x^2 - x - 3)/((x - 1)^2 (x^2 + 2))]
+""",
+}
+
 # Worked examples, keyed d{day}e{n}. Pure proofs (d11e1, d11e2, d22e2) are left out: code can only check cases.
 MMA_EX = {
 "d1e1": """
